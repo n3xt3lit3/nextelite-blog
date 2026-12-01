@@ -1,0 +1,13 @@
+# GitHub Pages replaces `exclude` when _config.yml sets it. This is
+# Jekyll 3.10's default exclude, plus CNAME (added by github-pages 232
+# only when exclude is left untouched), plus docs.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - CNAME
+  - docs
