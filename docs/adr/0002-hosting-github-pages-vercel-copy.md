@@ -1,6 +1,6 @@
 # 0002. GitHub Pages is the site, Vercel is a copy
 
-Status: accepted
+Status: accepted (Nemine, 2026-12-01)
 
 ## Decision
 

@@ -14,12 +14,12 @@ From 2026-12-01 the NextElite dev rules are binding:
 
 ## Why it isn't obvious
 
-These rules are not in the site code.
+The full rule file lives in the NextElite workspace, not in this repo.
 
 ## Conditions
 
-Binding from 2026-12-01.
+This governs the Dev bot's pull request workflow. It does not replace the review chain in AGENTS.md.
 
 ## Source
 
-Nemine, 2026-12-01.
+Nemine card yes, 2026-12-01 15:13 Europe/Oslo ("Yes, make the Vercel dev rules binding for Dev"); full rule file lives in the NextElite workspace, not in this repo.

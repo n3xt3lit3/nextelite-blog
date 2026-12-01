@@ -1,6 +1,6 @@
 # 0004. Design lock is unset
 
-Status: accepted (standing rule)
+Status: accepted (Nemine, standing rule, documented 2026-12-01)
 
 ## Decision
 
@@ -16,4 +16,4 @@ Standing rule.
 
 ## Source
 
-Standing rule.
+Nemine, standing NextElite fleet rule (design lock unset); documented 2026-12-01; not otherwise recorded in this repo.
