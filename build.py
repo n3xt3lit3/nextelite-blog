@@ -8,7 +8,7 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - index.html         forsiden = nyeste post + post-nav (dagens semantikk)
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
-  - sitemap.xml        alle poster + arkiv + boxing/legal-seksjoner
+  - sitemap.xml        alle poster + arkiv + boxing/medlemskap
   - feed.xml           RSS 2.0
 
 To markup-varianter, bevart 1:1 fra de to originale JS-rendererne:
@@ -55,13 +55,11 @@ SITE_PLAYLIST = {
 # horisontal luft for jevn animasjon uten hakk (enc0re REVIEW-260709 LOW).
 MARQUEE_LOOP_COPIES = 6
 
-# Statisk innhold utenfor bloggen — inn i sitemap (Krav 7d)
+# Statisk innhold utenfor bloggen — inn i sitemap (Krav 7d).
+# personvern/ og salgsbetingelser/ er fjernet fra nettstedet.
 STATIC_SECTIONS = [
     "/boxing/",
     "/medlemskap/",
-    "/personvern/",
-    "/personvern/historikk/",
-    "/salgsbetingelser/",
 ]
 
 
@@ -214,7 +212,6 @@ def nav_html(variant, page, root=""):
         return f'''<nav>
   <div class="nav-left">
     <a href="{root}index.html" class="nav-link" data-no="blogg" data-en="blog">blogg</a>
-    <a href="https://nextelite.no/boxing/" class="nav-link" target="_blank" rel="noopener">gloves on</a>
   </div>
   <a href="{root}index.html" class="nav-logo">nextelite</a>
   <div class="nav-right">

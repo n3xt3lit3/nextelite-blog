@@ -9,7 +9,7 @@ Sjekker (Krav 7 / dvl:// catch):
       JS-innholdsarrayene (git show main:...) OG mot content/posts/*.md
   (c) canonical / og:url / JSON-LD korrekt per side
       (selv-canonical, BlogPosting på alle poster)
-  (d) sitemap.xml komplett inkl. boxing/legal-seksjoner
+  (d) sitemap.xml komplett inkl. boxing/ og medlemskap/
   (e) feed.xml er well-formed XML med riktig antall items
 
 Exit 0 = alle PASS. Exit 1 = minst én FAIL.
@@ -127,8 +127,7 @@ def git_show(ref_path):
 print("(a) Dagens URL-stier finnes som filer")
 for relpath in [
     "index.html", "forste-kamp.html", "pakken-kom.html", "fotball.html",
-    "boxing/index.html", "medlemskap/index.html", "personvern/index.html",
-    "personvern/historikk/index.html", "salgsbetingelser/index.html",
+    "boxing/index.html", "medlemskap/index.html",
     "CNAME", "robots.txt", "sitemap.xml", "feed.xml",
     "lang.js", "lang-toggle.css",
     "arkiv/index.html", "arkiv/2026.html",
@@ -380,8 +379,7 @@ locs = {el.text for el in sm.getroot().findall(".//s:url/s:loc", ns)}
 for required in [
     f"{SITE}/", f"{SITE}/forste-kamp", f"{SITE}/pakken-kom", f"{SITE}/fotball",
     f"{SITE}/arkiv/", f"{SITE}/arkiv/2026",
-    f"{SITE}/boxing/", f"{SITE}/medlemskap/", f"{SITE}/personvern/",
-    f"{SITE}/personvern/historikk/", f"{SITE}/salgsbetingelser/",
+    f"{SITE}/boxing/", f"{SITE}/medlemskap/",
 ]:
     check(required in locs, f"sitemap: {required}")
 

@@ -78,22 +78,4 @@
     <priority>0.5</priority>
   </url>
 
-  <url>
-    <loc>https://nextelite.no/personvern/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://nextelite.no/personvern/historikk/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://nextelite.no/salgsbetingelser/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
 </urlset>
