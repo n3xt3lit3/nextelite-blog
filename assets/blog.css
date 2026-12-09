@@ -783,6 +783,47 @@ footer .tagline {
   align-items: center;
 }
 
+.umami-optout {
+  display: none;
+  margin-top: 12px;
+  text-align: left;
+}
+html.js .umami-optout {
+  display: block;
+}
+.article-body .umami-optout {
+  margin: 24px 0;
+}
+.umami-optout-btn {
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-light);
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.umami-optout-btn:hover,
+.umami-optout-btn:focus-visible {
+  color: var(--text-dark);
+}
+.umami-optout-status {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+.umami-optout-status .umami-optout-btn {
+  margin-left: 12px;
+}
+
 .tagline-code {
   font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
   font-size: 12px;

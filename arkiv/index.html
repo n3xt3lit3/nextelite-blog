@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>document.documentElement.classList.add("js");</script>
 <meta name="description" content="Alle innlegg fra nextelite-bloggen.">
 <meta name="author" content="Neminee">
 <link rel="canonical" href="https://nextelite.no/arkiv/">
@@ -19,7 +18,7 @@
 <!-- generert av build.py — rediger content/posts/, ikke denne fila -->
 <link rel="stylesheet" href="../assets/ds/design-tokens.css">
 <link rel="stylesheet" href="../assets/ds/nextelite-base.css">
-<link rel="stylesheet" href="../assets/blog.css?v=audit-20261209">
+<link rel="stylesheet" href="../assets/blog.css?v=audit-20261209b">
 <script defer src="https://umami-alpha-gilt.vercel.app/script.js" data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"></script>
 </head>
 <body data-lang="no" class="has-marquee">
@@ -98,11 +97,23 @@
     <a href="/kontakt/"><span class="l-no">kontakt</span><span class="l-en">contact</span></a>
     <a href="/personvern/"><span class="l-no">personvern</span><span class="l-en">privacy</span></a>
   </div>
+  <div class="umami-optout" data-umami-optout>
+    <button type="button" class="umami-optout-btn" data-umami-off>
+      <span class="l-no">Slå av besøksstatistikk</span><span class="l-en">Turn off visitor stats</span>
+    </button>
+    <p class="umami-optout-status" data-umami-status hidden aria-live="polite">
+      <span class="l-no">Besøksstatistikk er slått av i denne nettleseren.</span>
+      <span class="l-en">Visitor stats are off in this browser.</span>
+      <button type="button" class="umami-optout-btn" data-umami-on>
+        <span class="l-no">Slå på igjen</span><span class="l-en">Turn back on</span>
+      </button>
+    </p>
+  </div>
   <p class="footer-legal">
     <span class="footer-legal-name">Neminee Steffensen ENK · org.nr. 926 490 486</span>
   </p>
 </footer>
 
-<script src="../assets/blog.js?v=audit-20261209" defer></script>
+<script src="../assets/blog.js?v=audit-20261209b" defer></script>
 </body>
 </html>

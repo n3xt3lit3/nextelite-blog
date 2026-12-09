@@ -426,22 +426,41 @@ check("Skriv gjerne. Blue og Kriger svarer sjelden på e-post." in kontakt
       "kontakt: hundevits i brødteksten")
 
 pv = read("personvern/index.html")
-check("UTKAST, til juridisk sjekk" in pv and "DRAFT, pending legal review" in pv,
-      "personvern: utkast-banner")
-check("[PLACEHOLDER:" in pv and "[TIL JURIDISK SJEKK:" in pv and "[FOR LEGAL REVIEW:" in pv,
-      "personvern: markører synlige")
+check("UTKAST, til juridisk sjekk" not in pv and "DRAFT, pending legal review" not in pv,
+      "personvern: ingen utkast-banner")
+check("[PLACEHOLDER: dato]" in pv and "[PLACEHOLDER: date]" in pv,
+      "personvern: dato er fortsatt en synlig placeholder")
+pv_article = pv.split("<article", 1)[-1].split("</article>", 1)[0]
+check("TIL JURIDISK SJEKK" not in pv_article and "FOR LEGAL REVIEW" not in pv_article
+      and "FOR LEGAL CHECK" not in pv_article and "NEMINE" not in pv_article
+      and "<!--" not in pv_article,
+      "personvern: ingen juridiske markører eller kommentarer")
+check("Derfor har nettsiden ikke noe cookie-banner." in pv
+      and "That's why the site has no cookie banner." in pv,
+      "personvern: setningen om cookie-banner er med")
 check("Ansvarlig for dataene er Neminee Steffensen ENK, org.nr. 926 490 486." in pv
-      and "The data controller is Neminee Steffensen ENK, org. no. 926 490 486." in pv
-      and "[PLACEHOLDER: org" not in pv,
+      and "The data controller is Neminee Steffensen ENK, org. no. 926 490 486." in pv,
       "personvern: behandlingsansvarlig er fylt ut")
-check("12 måneder etter at samtalen er avsluttet" in pv
-      and "[TIL JURIDISK SJEKK: 12 måneder]" in pv
-      and "12 months after the conversation ends" in pv
-      and "[FOR LEGAL CHECK: 12 months]" in pv
-      and "[PLACEHOLDER: lagringstid for e-post]" not in pv,
-      "personvern: e-postlagring fylt ut, juridisk markør synlig")
-check("TIL NEMINE OG DEV" not in pv and "/boxing/" not in pv,
+check("12 måneder etter at samtalen er avsluttet. Vi beholder den lenger bare hvis" in pv
+      and "12 months after the conversation ends. We keep it longer only if" in pv,
+      "personvern: e-postlagring er den ferdigsjekkede setningen")
+check("/boxing/" not in pv and "boksesidene" not in pv,
       "personvern: bokseavsnitt fjernet")
+check(pv.count('data-umami-optout') == 2, "personvern: egen av-knapp pluss footer")
+check('aria-live="polite"' in pv and "Slå av besøksstatistikk" in pv
+      and "Turn off visitor stats" in pv and "Slå på igjen" in pv,
+      "personvern: umami-avmelding med bekreftelse")
+check("classList.add(\"js\")" not in read("index.html")
+      and "classList.add('js')" in read("assets/blog.js"),
+      "js-klasse settes i blog.js etter at menyen er bundet")
+check('href="/snake-oil.html"' in read("404.html")
+      and 'href="snake-oil.html"' not in read("404.html"),
+      "404: marquee-lenke er rot-absolutt")
+for loc in ("/om/", "/kontakt/", "/personvern/"):
+    check(f"<loc>{SITE}{loc}</loc>\n    <lastmod>" in read("sitemap.xml"),
+          f"sitemap lastmod {loc}")
+check("umami.disabled" in read("assets/blog.js") and "localStorage" in read("assets/blog.js"),
+      "blog.js setter umami.disabled")
 
 redirects = [
     "boxing/index.html", "boxing/boxing.html", "boxing/schedule.html",

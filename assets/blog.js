@@ -69,6 +69,51 @@
     });
   }
 
+  function umamiDisabled() {
+    try {
+      return window.localStorage.getItem('umami.disabled') === '1';
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function setUmamiDisabled(off) {
+    try {
+      if (off) window.localStorage.setItem('umami.disabled', '1');
+      else window.localStorage.removeItem('umami.disabled');
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function syncUmamiOptouts() {
+    var off = umamiDisabled();
+    document.querySelectorAll('[data-umami-optout]').forEach(function (root) {
+      var offBtn = root.querySelector('[data-umami-off]');
+      var status = root.querySelector('[data-umami-status]');
+      if (offBtn) offBtn.hidden = off;
+      if (status) status.hidden = !off;
+    });
+  }
+
+  document.querySelectorAll('[data-umami-optout]').forEach(function (root) {
+    var offBtn = root.querySelector('[data-umami-off]');
+    var onBtn = root.querySelector('[data-umami-on]');
+    if (offBtn) {
+      offBtn.addEventListener('click', function () {
+        if (setUmamiDisabled(true)) syncUmamiOptouts();
+      });
+    }
+    if (onBtn) {
+      onBtn.addEventListener('click', function () {
+        if (setUmamiDisabled(false)) syncUmamiOptouts();
+      });
+    }
+  });
+  syncUmamiOptouts();
+  document.documentElement.classList.add('js');
+
   // ═══════════════════════════════════════
   // INTERSECTION OBSERVER — fade-in on scroll
   // (index-sider: threshold 0.1 + rootMargin; vega-sider: 0.15)

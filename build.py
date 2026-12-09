@@ -958,7 +958,7 @@ def build_sitemap(posts):
     for y in years:
         url(f"{SITE}/arkiv/{y}", latest_mod, "monthly", "0.3", hreflang=True)
     for path in STATIC_SECTIONS:
-        url(f"{SITE}{path}", None, "monthly", "0.5")
+        url(f"{SITE}{path}", latest_mod, "monthly", "0.5")
 
     out = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1095,8 +1095,14 @@ def build_info_pages(latest):
         robots = ""
         if meta.get("robots"):
             robots = f'<meta name="robots" content="{attr(meta["robots"])}">\n'
-        # Sider i en undermappe (om/index.html) må lenke opp til postene.
-        link_root = "../" if os.path.dirname(dest) else ""
+        # 404.html serves for unknown paths, so its marquee link must be
+        # root-absolute. Other pages can stay relative to their folder.
+        if dest == "404.html":
+            link_root = "/"
+        elif os.path.dirname(dest):
+            link_root = "../"
+        else:
+            link_root = ""
         repl = {
             "{{DESCRIPTION}}": attr(meta["description"]),
             "{{CANONICAL}}": canonical,
