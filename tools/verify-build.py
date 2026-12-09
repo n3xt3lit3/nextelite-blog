@@ -450,9 +450,11 @@ check(pv.count('data-umami-optout') == 2, "personvern: egen av-knapp pluss foote
 check('aria-live="polite"' in pv and "Slå av besøksstatistikk" in pv
       and "Turn off visitor stats" in pv and "Slå på igjen" in pv,
       "personvern: umami-avmelding med bekreftelse")
-check("classList.add(\"js\")" not in read("index.html")
-      and "classList.add('js')" in read("assets/blog.js"),
-      "js-klasse settes i blog.js etter at menyen er bundet")
+check('classList.add("js")' in read("index.html")
+      and 'contains("menu-ready")' in read("index.html")
+      and ",3000)" in read("index.html")
+      and "classList.add('menu-ready')" in read("assets/blog.js"),
+      "head setter js med en gang og slipper den hvis menyen ikke blir klar")
 check('href="/snake-oil.html"' in read("404.html")
       and 'href="snake-oil.html"' not in read("404.html"),
       "404: marquee-lenke er rot-absolutt")

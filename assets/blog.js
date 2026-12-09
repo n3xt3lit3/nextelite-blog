@@ -112,6 +112,7 @@
     }
   });
   syncUmamiOptouts();
+  document.documentElement.classList.add('menu-ready');
   document.documentElement.classList.add('js');
 
   // ═══════════════════════════════════════
