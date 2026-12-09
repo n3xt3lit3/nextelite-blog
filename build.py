@@ -8,7 +8,7 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - index.html         forsiden = nyeste post + post-nav (dagens semantikk)
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
-  - sitemap.xml        alle poster + arkiv + boxing/medlemskap
+  - sitemap.xml        alle poster + arkiv + om/kontakt/personvern
   - feed.xml           RSS 2.0
 
 To markup-varianter, bevart 1:1 fra de to originale JS-rendererne:
@@ -55,11 +55,13 @@ SITE_PLAYLIST = {
 # horisontal luft for jevn animasjon uten hakk (enc0re REVIEW-260709 LOW).
 MARQUEE_LOOP_COPIES = 6
 
-# Statisk innhold utenfor bloggen — inn i sitemap (Krav 7d).
-# personvern/ og salgsbetingelser/ er fjernet fra nettstedet.
+# Statisk innhold utenfor bloggen — inn i sitemap.
+# /boxing/ og /medlemskap/ er pensjonert (redirect til /). om, kontakt
+# og personvern er de levende sidene.
 STATIC_SECTIONS = [
-    "/boxing/",
-    "/medlemskap/",
+    "/om/",
+    "/kontakt/",
+    "/personvern/",
 ]
 
 
@@ -206,34 +208,25 @@ def write_out(relpath, content):
 # Markup-varianter: nav
 # ─────────────────────────────────────────────
 
-def nav_html(variant, page, root=""):
-    """Site-nav. variant: 'index' | 'vega'. page: 'home' | 'post' | 'arkiv'."""
-    if variant == "vega":
-        return f'''<nav>
+def nav_html(_variant, page, root=""):
+    """Site-nav. Index og vega deler samme nav.
+
+    Blogg peker alltid til /arkiv/. Under 768px skjules lenkene bak en knapp
+    (aria-expanded + aria-controls). Uten JS viser CSS lenkene direkte.
+    """
+    if page in ("home", "site"):
+        logo_href = "/"
+    else:
+        logo_href = f"{root}index.html"
+    return f'''<nav aria-label="Hovedmeny" data-aria-no="Hovedmeny" data-aria-en="Main">
   <div class="nav-left">
-    <a href="{root}index.html" class="nav-link" data-no="blogg" data-en="blog">blogg</a>
-  </div>
-  <a href="{root}index.html" class="nav-logo">nextelite</a>
-  <div class="nav-right">
-    <div class="lang-toggle desktop-lang">
-      <button class="lang-btn active" data-lang-btn="no">NO</button>
-      <span class="lang-sep">/</span>
-      <button class="lang-btn" data-lang-btn="en">EN</button>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" data-no="meny" data-en="menu">meny</button>
+    <div id="site-menu" class="nav-menu">
+      <a href="/arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>
+      <a href="/om/" class="nav-link nav-link--extra" data-no="om" data-en="about">om</a>
+      <a href="/kontakt/" class="nav-link nav-link--extra" data-no="kontakt" data-en="contact">kontakt</a>
+      <a href="/personvern/" class="nav-link nav-link--extra" data-no="personvern" data-en="privacy">personvern</a>
     </div>
-  </div>
-  <div class="lang-toggle mobile-lang">
-    <button class="lang-btn active" data-lang-btn="no">NO</button>
-    <span class="lang-sep">/</span>
-    <button class="lang-btn" data-lang-btn="en">EN</button>
-  </div>
-</nav>'''
-    # index-varianten. Forsiden: blogg → arkiv/.
-    # Logo peker til forsiden. protokoll og om er fjernet: ingen sider finnes.
-    blogg_href = "arkiv/" if page == "home" else f"{root}index.html"
-    logo_href = "/" if page == "home" else f"{root}index.html"
-    return f'''<nav>
-  <div class="nav-left">
-    <a href="{blogg_href}" class="nav-link" data-no="blogg" data-en="blog">blogg</a>
   </div>
   <a href="{logo_href}" class="nav-logo">nextelite</a>
   <div class="nav-right">
@@ -377,6 +370,18 @@ def render_editorial_block(b, escape_all=False, chapter_index=False):
     raise ValueError(f"unsupported editorial block: {b['type']}")
 
 
+def ad_line_markup(post, escape_all=False):
+    """Egen reklame-linje øverst i byline-området. Tom streng når posten
+    ikke har ad_line_no/ad_line_en. Samme element og klasse som byline
+    på snake-oil og pakken-kom (p.article-meta + l-no/l-en)."""
+    no = post.get("ad_line_no", "")
+    en = post.get("ad_line_en", "")
+    if not no and not en:
+        return ""
+    text = bi_esc if escape_all else bi_text
+    return f'<p class="article-meta">{text(no, en)}</p>\n          '
+
+
 def render_index_body(post, other):
     """Artikkelkropp, index-varianten (renderBlog 1:1, statisk tospråklig)."""
     m = post
@@ -412,12 +417,12 @@ def render_index_body(post, other):
         combined_no = " · ".join(no_parts)
         combined_en = " · ".join(en_parts)
         html.append(f'''<div class="fade-in">
-          <p class="article-meta">{bi_text(combined_no, combined_en)}</p>
+          {ad_line_markup(m)}<p class="article-meta">{bi_text(combined_no, combined_en)}</p>
           <h1 class="article-title">{bi_text(m["title_no"], m["title_en"])}</h1>
         </div>''')
     else:
         html.append(f'''<div class="fade-in">
-          <p class="article-meta">{bi_text(m["kicker_no"], m["kicker_en"])}</p>
+          {ad_line_markup(m)}<p class="article-meta">{bi_text(m["kicker_no"], m["kicker_en"])}</p>
           <h1 class="article-title">{bi_text(m["title_no"], m["title_en"])}</h1>
           <p class="article-meta article-meta--date">{bi_text(m["date_label_no"], m["date_label_en"])}</p>
         </div>''')
@@ -643,7 +648,7 @@ def render_vega_body(post, other):
 
     # hero (fra frontmatter)
     html.append(f'''<div class="fade-in">
-          <p class="article-meta">{bi_esc(m["kicker_no"], m["kicker_en"])}</p>
+          {ad_line_markup(m, escape_all=True)}<p class="article-meta">{bi_esc(m["kicker_no"], m["kicker_en"])}</p>
           <h1 class="article-title">{bi_esc(m["title_no"], m["title_en"])}</h1>
           <p class="article-meta article-meta--date">{bi_esc(m["date_label_no"], m["date_label_en"])}</p>
         </div>''')
@@ -953,7 +958,7 @@ def build_sitemap(posts):
     for y in years:
         url(f"{SITE}/arkiv/{y}", latest_mod, "monthly", "0.3", hreflang=True)
     for path in STATIC_SECTIONS:
-        url(f"{SITE}{path}", None, "monthly", "0.5")
+        url(f"{SITE}{path}", latest_mod, "monthly", "0.5")
 
     out = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1014,6 +1019,111 @@ def build_feed(posts):
 
 
 # ─────────────────────────────────────────────
+# Infosider, 404 og pensjonerte stier
+# ─────────────────────────────────────────────
+
+# Boksing sluttet 27. okt 2026. Disse URL-ene blir stående som statiske
+# redirect-sider (meta refresh, ikke jekyll-redirect-from) så både GitHub
+# Pages og Vercel-previewen lander på forsiden. Mobilvariantene er med så
+# gateadresse og koordinater ikke blir liggende i publisert HTML.
+REDIRECT_HTML = """<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nextelite</title>
+<meta http-equiv="refresh" content="0; url=/">
+<link rel="canonical" href="https://nextelite.no/">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<p><a href="/">nextelite.no</a></p>
+</body>
+</html>
+"""
+
+REDIRECT_PATHS = [
+    "boxing/index.html",
+    "boxing/boxing.html",
+    "boxing/schedule.html",
+    "boxing/the-space.html",
+    "boxing/tagteach.html",
+    "boxing/n3xt3lit3.html",
+    "boxing/index-mobile.html",
+    "boxing/boxing-mobile.html",
+    "boxing/schedule-mobile.html",
+    "boxing/the-space-mobile.html",
+    "boxing/tagteach-mobile.html",
+    "boxing/n3xt3lit3-mobile.html",
+    "medlemskap/index.html",
+]
+
+INFO_PAGES = [
+    ("content/pages/om.html", "om/index.html", f"{SITE}/om/"),
+    ("content/pages/kontakt.html", "kontakt/index.html", f"{SITE}/kontakt/"),
+    ("content/pages/personvern.html", "personvern/index.html", f"{SITE}/personvern/"),
+    ("content/pages/404.html", "404.html", f"{SITE}/404.html"),
+]
+
+
+def parse_info_page(path):
+    """Én fil per side: 'title' og 'description' over en ---, deretter HTML.
+    Editor-kommentarer skal ikke ligge i HTML-en."""
+    with open(path, encoding="utf-8") as f:
+        raw = f.read()
+    if "\n---\n" not in raw:
+        sys.exit(f"{path}: mangler '---' mellom tittelblokk og HTML")
+    head, body = raw.split("\n---\n", 1)
+    meta = {}
+    for lineno, line in enumerate(head.splitlines(), 1):
+        if not line.strip():
+            continue
+        if ": " not in line:
+            sys.exit(f"{path}:{lineno}: forventet 'key: value'")
+        key, value = line.split(": ", 1)
+        meta[key] = value
+    for key in ("title", "description"):
+        if key not in meta:
+            sys.exit(f"{path}: mangler {key}")
+    return meta, body.strip() + "\n"
+
+
+def build_info_pages(latest):
+    tpl = read_template("page.html")
+    for src, dest, canonical in INFO_PAGES:
+        meta, content = parse_info_page(os.path.join(ROOT, src))
+        robots = ""
+        if meta.get("robots"):
+            robots = f'<meta name="robots" content="{attr(meta["robots"])}">\n'
+        # 404.html serves for unknown paths, so its marquee link must be
+        # root-absolute. Other pages can stay relative to their folder.
+        if dest == "404.html":
+            link_root = "/"
+        elif os.path.dirname(dest):
+            link_root = "../"
+        else:
+            link_root = ""
+        repl = {
+            "{{DESCRIPTION}}": attr(meta["description"]),
+            "{{CANONICAL}}": canonical,
+            "{{OG_TITLE}}": attr(meta["title"]),
+            "{{ROBOTS}}": robots,
+            "{{MARQUEE}}": marquee_html(latest, root=link_root),
+            "{{NAV}}": nav_html("index", "site"),
+            "{{CONTENT}}": content,
+        }
+        out = tpl
+        for key, value in repl.items():
+            out = out.replace(key, value)
+        write_out(dest, out)
+
+
+def write_redirects():
+    for relpath in REDIRECT_PATHS:
+        write_out(relpath, REDIRECT_HTML)
+
+
+# ─────────────────────────────────────────────
 # Main
 # ─────────────────────────────────────────────
 
@@ -1056,6 +1166,8 @@ def main():
 
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
+    build_info_pages(posts[0])
+    write_redirects()
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")

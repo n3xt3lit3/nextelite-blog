@@ -27,7 +27,9 @@ Repoet inneholder alltid ferdigbygd HTML — GitHub Pages serverer roten direkte
 | `build.py` | Generatoren. `python3 build.py`, ingen avhengigheter. |
 | `tools/verify-build.py` | Beviser URL- og innholds-bevaring. Exit 0 = trygt. |
 | `*.html`, `arkiv/`, `sitemap.xml`, `feed.xml` | Generert output — ikke rediger for hånd. |
-| `boxing/`, `medlemskap/` | Egne seksjoner, urørt av build. |
+| `boxing/`, `medlemskap/` | Pensjonert. `build.py` skriver statiske redirect-sider til `/`. |
+| `content/pages/` | Om, kontakt, personvern og 404. Én fil per side. |
+| `om/`, `kontakt/`, `personvern/`, `404.html` | Generert av `build.py` fra `content/pages/`. |
 
 Innholdsformat: frontmatter mellom `---`-linjer, deretter blokker som starter
 med `::paragraph`, `::image`, `::video`, `::section-label`, `::pull-quote` osv.

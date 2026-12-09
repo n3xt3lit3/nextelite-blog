@@ -140,6 +140,69 @@ nav {
   color: var(--text-dark);
 }
 
+.nav-menu {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.nav-link--extra {
+  display: none;
+}
+
+.nav-toggle {
+  display: none;
+  font-family: var(--heading);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 10px 8px;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible,
+.nav-toggle[aria-expanded="true"] {
+  color: var(--heading-color);
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--heading-color);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: 8px;
+  z-index: 200;
+  transform: translateY(-200%);
+  background: var(--bg);
+  color: var(--heading-color);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--heading);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 .nav-logo {
   font-family: var(--heading);
   font-size: 18px;
@@ -290,6 +353,49 @@ main {
   margin-bottom: 0;
   font-weight: 400;
   line-height: 1.85;
+}
+
+.article-body a:not(.post-nav-link) {
+  color: var(--heading-color);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.article-body a:not(.post-nav-link):hover,
+.article-body a:not(.post-nav-link):focus-visible {
+  color: var(--text);
+}
+
+.article-body ul {
+  margin: 16px 0;
+  padding-left: 1.25em;
+}
+
+.article-body li + li {
+  margin-top: 8px;
+}
+
+.copy-placeholder,
+.draft-banner {
+  background: var(--bg-warm);
+  outline: 1px solid var(--heading-color);
+}
+
+.copy-placeholder {
+  padding: 0.05em 0.35em;
+}
+
+.draft-banner {
+  display: block;
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  color: var(--heading-color);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  text-transform: none;
 }
 
 .article-body .fade-in + .fade-in {
@@ -664,7 +770,9 @@ footer .tagline {
 .footer-legal-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-start;
   gap: 8px 20px;
+  margin-top: 12px;
 }
 .footer-legal-links a {
   color: inherit;
@@ -673,6 +781,47 @@ footer .tagline {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+}
+
+.umami-optout {
+  display: none;
+  margin-top: 12px;
+  text-align: left;
+}
+html.js .umami-optout {
+  display: block;
+}
+.article-body .umami-optout {
+  margin: 24px 0;
+}
+.umami-optout-btn {
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-light);
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.umami-optout-btn:hover,
+.umami-optout-btn:focus-visible {
+  color: var(--text-dark);
+}
+.umami-optout-status {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+.umami-optout-status .umami-optout-btn {
+  margin-left: 12px;
 }
 
 .tagline-code {
@@ -865,7 +1014,46 @@ footer {
   }
 
   .nav-left {
+    display: block;
+    flex: 0 0 0;
+    width: 0;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  html.js .nav-toggle {
+    display: inline-flex;
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 4px 20px 12px;
+  }
+
+  html.js .nav-menu {
     display: none;
+  }
+
+  html.js .nav-menu.is-open,
+  html:not(.js) .nav-menu {
+    display: flex;
+  }
+
+  .nav-link--extra {
+    display: flex;
   }
 
   .nav-right {

@@ -15,6 +15,8 @@ og_image: img/boxing-bodo-ring-purple.jpg
 section: Boxing
 keywords: boksing, første kamp, arctic boxing, bodø, nextelite, norway
 footer_label: april 2026
+ad_line_no: Inneholder reklame
+ad_line_en: Contains advertising
 variant: vega
 escape_html: true
 header_image: img/boxing-bodo-ring-purple.jpg
