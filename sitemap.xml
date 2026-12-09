@@ -67,13 +67,19 @@
   </url>
 
   <url>
-    <loc>https://nextelite.no/boxing/</loc>
+    <loc>https://nextelite.no/om/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://nextelite.no/medlemskap/</loc>
+    <loc>https://nextelite.no/kontakt/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://nextelite.no/personvern/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

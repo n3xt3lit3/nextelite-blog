@@ -35,11 +35,6 @@
     if (sidebarCta) {
       sidebarCta.innerHTML = (lang === 'no' ? 'Se mer' : 'See more') + ' <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
     }
-
-    // boxing promo links carry current language — Mission Babel
-    document.querySelectorAll('[data-boxing-link]').forEach(function (link) {
-      link.href = 'https://nextelite.no/boxing/?lang=' + lang;
-    });
   }
 
   langBtns.forEach(function (btn) {
@@ -48,6 +43,31 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+
+  var navToggle = document.querySelector('.nav-toggle');
+  var siteMenu = document.getElementById('site-menu');
+
+  function menuIsOpen() {
+    return !!(navToggle && navToggle.getAttribute('aria-expanded') === 'true');
+  }
+
+  function setMenuOpen(open) {
+    if (!navToggle || !siteMenu) return;
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    siteMenu.classList.toggle('is-open', open);
+  }
+
+  if (navToggle && siteMenu) {
+    navToggle.addEventListener('click', function () {
+      setMenuOpen(!menuIsOpen());
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menuIsOpen()) {
+        setMenuOpen(false);
+        navToggle.focus();
+      }
+    });
+  }
 
   // ═══════════════════════════════════════
   // INTERSECTION OBSERVER — fade-in on scroll
@@ -112,7 +132,7 @@
   var navEl = document.querySelector('nav');
   window.addEventListener('scroll', function () {
     var current = window.scrollY;
-    var hide = current > lastScroll && current > 100;
+    var hide = !menuIsOpen() && current > lastScroll && current > 100;
     if (navEl) navEl.style.transform = hide ? 'translateY(-100%)' : 'translateY(0)';
     if (marqueeEl) marqueeEl.style.transform = hide ? 'translateY(-100%)' : 'translateY(0)';
     lastScroll = current;

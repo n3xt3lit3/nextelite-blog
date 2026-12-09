@@ -69,7 +69,7 @@
       en: 'A garage gym above the arctic circle. Mirrors for shadowboxing, not for show. The bags, the weights — we take care of them, they take care of us.',
       no: 'Et garasjelokale over polarsirkelen. Speil for skyggeboksing, ikke for show. Sekkene, vektene — vi tar vare på dem, de tar vare på oss.'
     },
-    'space-location': { en: 'Myre, Vesterålen.', no: 'Myre, Vesterålen.' },
+    'space-location': { en: 'Vesterålen.', no: 'Vesterålen.' },
     'space-coords': { en: '68 degrees north.', no: '68 grader nord.' },
     // Equipment labels
     'equip-full-space': { en: 'The full space', no: 'Hele lokalet' },
@@ -94,7 +94,7 @@
       no: 'Den tyngste runden er den før du begynner. Åpne døra.'
     },
     'schedule-contact': { en: 'CONTACT', no: 'KONTAKT' },
-    'schedule-location': { en: 'Myre, Vesterålen', no: 'Myre, Vesterålen' },
+    'schedule-location': { en: 'Vesterålen', no: 'Vesterålen' },
     'schedule-statement': {
       en: 'No excuses accepted. No excuses needed.',
       no: 'Ingen unnskyldninger akseptert. Ingen unnskyldninger trengs.'
@@ -106,8 +106,8 @@
       no: 'Ikke her for å være pen. Her for å være farlig.'
     },
     'n3xt3lit3-about': {
-      en: 'NextElite Boxing and TagTeach. Run by Nemine Steffensen. Myre, Vesterålen, Northern Norway. Above the arctic circle.',
-      no: 'NextElite boksing og TagTeach. Drevet av Nemine Steffensen. Myre, Vesterålen, Nord-Norge. Over polarsirkelen.'
+      en: 'NextElite Boxing and TagTeach. Run by Nemine Steffensen. Vesterålen, Northern Norway. Above the arctic circle.',
+      no: 'NextElite boksing og TagTeach. Drevet av Nemine Steffensen. Vesterålen, Nord-Norge. Over polarsirkelen.'
     },
     'n3xt3lit3-wall-1': { en: 'Show up', no: 'Møt opp' },
     'n3xt3lit3-wall-3': { en: 'No shortcuts', no: 'Ingen snarveier' },
@@ -170,7 +170,7 @@
     },
 
     // Boxing mobile location
-    'mob-location-title': { en: 'myre, vesterålen', no: 'myre, vesterålen' },
+    'mob-location-title': { en: 'vesterålen', no: 'vesterålen' },
     'mob-location-body-1': {
       en: 'above the arctic circle. winter is five months of darkness and the gym lights stay on. not a destination. this is where the work lives.',
       no: 'over polarsirkelen. der vinteren er fem måneder mørke og lyset i lokalet alltid er på. dette er ikke en destinasjon. dette er der arbeidet bor.'

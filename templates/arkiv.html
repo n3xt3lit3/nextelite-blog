@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add("js");</script>
 <meta name="description" content="{{DESCRIPTION}}">
 <meta name="author" content="Neminee">
 <link rel="canonical" href="{{CANONICAL}}">
@@ -18,17 +19,19 @@
 <!-- generert av build.py — rediger content/posts/, ikke denne fila -->
 <link rel="stylesheet" href="{{ROOT}}assets/ds/design-tokens.css">
 <link rel="stylesheet" href="{{ROOT}}assets/ds/nextelite-base.css">
-<link rel="stylesheet" href="{{ROOT}}assets/blog.css">
+<link rel="stylesheet" href="{{ROOT}}assets/blog.css?v=audit-20261209">
 <script defer src="https://umami-alpha-gilt.vercel.app/script.js" data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"></script>
 </head>
 <body data-lang="no" class="has-marquee">
+
+<a class="skip-link" href="#main"><span class="l-no">Hopp til innhold</span><span class="l-en">Skip to content</span></a>
 
 {{MARQUEE}}
 
 <!-- NAV -->
 {{NAV}}
 
-<main>
+<main id="main">
   <article id="blog-content">
     <div class="fade-in">
       <p class="article-meta"><span class="l-no">arkiv</span><span class="l-en">archive</span></p>
@@ -46,11 +49,17 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
     </a>
   </div>
+  <div class="footer-legal-links" role="navigation" aria-label="Bunnmeny" data-aria-no="Bunnmeny" data-aria-en="Footer">
+    <a href="/arkiv/"><span class="l-no">blogg</span><span class="l-en">blog</span></a>
+    <a href="/om/"><span class="l-no">om</span><span class="l-en">about</span></a>
+    <a href="/kontakt/"><span class="l-no">kontakt</span><span class="l-en">contact</span></a>
+    <a href="/personvern/"><span class="l-no">personvern</span><span class="l-en">privacy</span></a>
+  </div>
   <p class="footer-legal">
     <span class="footer-legal-name">Neminee Steffensen ENK · org.nr. 926 490 486</span>
   </p>
 </footer>
 
-<script src="{{ROOT}}assets/blog.js" defer></script>
+<script src="{{ROOT}}assets/blog.js?v=audit-20261209" defer></script>
 </body>
 </html>

@@ -9,7 +9,7 @@ Sjekker (Krav 7 / dvl:// catch):
       JS-innholdsarrayene (git show main:...) OG mot content/posts/*.md
   (c) canonical / og:url / JSON-LD korrekt per side
       (selv-canonical, BlogPosting på alle poster)
-  (d) sitemap.xml komplett inkl. boxing/ og medlemskap/
+  (d) sitemap.xml komplett, uten boxing/ og medlemskap/, med om/kontakt/personvern
   (e) feed.xml er well-formed XML med riktig antall items
 
 Exit 0 = alle PASS. Exit 1 = minst én FAIL.
@@ -379,9 +379,90 @@ locs = {el.text for el in sm.getroot().findall(".//s:url/s:loc", ns)}
 for required in [
     f"{SITE}/", f"{SITE}/forste-kamp", f"{SITE}/pakken-kom", f"{SITE}/fotball",
     f"{SITE}/arkiv/", f"{SITE}/arkiv/2026",
-    f"{SITE}/boxing/", f"{SITE}/medlemskap/",
+    f"{SITE}/om/", f"{SITE}/kontakt/", f"{SITE}/personvern/",
 ]:
     check(required in locs, f"sitemap: {required}")
+for retired in (f"{SITE}/boxing/", f"{SITE}/medlemskap/"):
+    check(retired not in locs, f"sitemap uten {retired}")
+
+# ── (f) audit 2026-12-09 ───────────────────────
+
+print("(f) telefonmeny, redirect, adresse, nye sider, reklamelinje")
+for rel in ("om/index.html", "kontakt/index.html", "personvern/index.html", "404.html"):
+    check(os.path.exists(os.path.join(ROOT, rel)), f"finnes: /{rel}")
+
+home = read("index.html")
+check('aria-controls="site-menu"' in home and 'class="nav-toggle"' in home,
+      "forside: telefonmeny med aria-controls")
+check('href="/arkiv/" class="nav-link"' in home, "forside: blogg peker til /arkiv/")
+check('href="/om/"' in home and 'href="/kontakt/"' in home and 'href="/personvern/"' in home,
+      "forside: footerlenker")
+check('class="skip-link" href="#main"' in home and 'id="main"' in home, "forside: skip-link")
+check('name="viewport"' in read("404.html"), "404: viewport")
+
+for rel in ("fotball.html", "forste-kamp.html"):
+    page = read(rel)
+    head = page.split('<div class="article-body">', 1)[0]
+    check("Inneholder reklame" in head and "Contains advertising" in head,
+          f"{rel}: reklamelinje over brødteksten")
+
+om = read("om/index.html")
+check("Jeg heter Nemine Steffensen" in om and "I'm Nemine Steffensen" in om, "om: kopi NO+EN")
+check("Hvorfor jeg skriver? Det er noe med Vesterålen og Lofoten." in om
+      and "Why do I write? There's just something about Vesterålen and Lofoten." in om
+      and "[PLACEHOLDER:" not in om and "VALGFRI SPØK" not in om and "OPTIONAL JOKE" not in om,
+      "om: hvorfor-setningen er inne, uten placeholder eller editorkommentar")
+check('href="/kontakt/"' in om, "om lenker til /kontakt/")
+
+kontakt = read("kontakt/index.html")
+check(kontakt.count("mailto:nemine@nextelite.no") == 1, "kontakt: kun mailto")
+check("tel:" not in kontakt and "<form" not in kontakt, "kontakt: ingen telefon eller skjema")
+check("Neminee Steffensen ENK · org. no. 926 490 486" in kontakt,
+      "kontakt: org-linje i brødteksten")
+
+pv = read("personvern/index.html")
+check("UTKAST, til juridisk sjekk" in pv and "DRAFT, pending legal review" in pv,
+      "personvern: utkast-banner")
+check("[PLACEHOLDER:" in pv and "[TIL JURIDISK SJEKK:" in pv and "[FOR LEGAL REVIEW:" in pv,
+      "personvern: markører synlige")
+check("Ansvarlig for dataene er Neminee Steffensen ENK, org.nr. 926 490 486." in pv
+      and "The data controller is Neminee Steffensen ENK, org. no. 926 490 486." in pv
+      and "[PLACEHOLDER: org" not in pv,
+      "personvern: behandlingsansvarlig er fylt ut")
+check("TIL NEMINE OG DEV" not in pv and "/boxing/" not in pv,
+      "personvern: bokseavsnitt fjernet")
+
+redirects = [
+    "boxing/index.html", "boxing/boxing.html", "boxing/schedule.html",
+    "boxing/the-space.html", "boxing/tagteach.html", "boxing/n3xt3lit3.html",
+    "boxing/index-mobile.html", "boxing/boxing-mobile.html",
+    "boxing/schedule-mobile.html", "boxing/the-space-mobile.html",
+    "boxing/tagteach-mobile.html", "boxing/n3xt3lit3-mobile.html",
+    "medlemskap/index.html",
+]
+for rel in redirects:
+    page = read(rel)
+    check('http-equiv="refresh" content="0; url=/"' in page, f"{rel}: meta refresh")
+    check('rel="canonical" href="https://nextelite.no/"' in page, f"{rel}: canonical")
+    check('name="robots" content="noindex"' in page, f"{rel}: noindex")
+    check('href="/"' in page, f"{rel}: synlig fallback-lenke")
+
+banned = ("Fjellveien", "22B", "68.3919", "15.0567")
+hits = []
+for dirpath, _, filenames in os.walk(ROOT):
+    if "/.git" in dirpath.replace("\\", "/"):
+        continue
+    for name in filenames:
+        if os.path.splitext(name)[1].lower() not in {".html", ".xml", ".css", ".js", ".json"}:
+            continue
+        path = os.path.join(dirpath, name)
+        text = open(path, encoding="utf-8", errors="ignore").read()
+        rel = os.path.relpath(path, ROOT)
+        for word in banned:
+            if word in text:
+                hits.append(f"{word} in {rel}")
+check(not hits, "ingen gateadresse eller koordinater i publisert output",
+      "; ".join(hits[:6]))
 
 # ── (e) feed ───────────────────────────────────
 
