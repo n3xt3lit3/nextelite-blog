@@ -410,8 +410,10 @@ om = read("om/index.html")
 check("Jeg heter Nemine Steffensen" in om and "I'm Nemine Steffensen" in om, "om: kopi NO+EN")
 check("Hvorfor jeg skriver? Det er noe med Vesterålen og Lofoten." in om
       and "Why do I write? There's just something about Vesterålen and Lofoten." in om
-      and "[PLACEHOLDER:" not in om and "VALGFRI SPØK" not in om and "OPTIONAL JOKE" not in om,
-      "om: hvorfor-setningen er inne, uten placeholder eller editorkommentar")
+      and "Blue og Kriger har ikke lest bloggen. De foretrekker tur." in om
+      and "Blue and Kriger haven't read the blog. They prefer walks." in om
+      and "[PLACEHOLDER:" not in om and "<!--" not in om.split("<article", 1)[-1],
+      "om: hvorfor-setning og hundevits, uten placeholder")
 check('href="/kontakt/"' in om, "om lenker til /kontakt/")
 
 kontakt = read("kontakt/index.html")
@@ -419,6 +421,9 @@ check(kontakt.count("mailto:nemine@nextelite.no") == 1, "kontakt: kun mailto")
 check("tel:" not in kontakt and "<form" not in kontakt, "kontakt: ingen telefon eller skjema")
 check("Neminee Steffensen ENK · org. no. 926 490 486" in kontakt,
       "kontakt: org-linje i brødteksten")
+check("Skriv gjerne. Blue og Kriger svarer sjelden på e-post." in kontakt
+      and "Feel free to write. Blue and Kriger rarely answer email." in kontakt,
+      "kontakt: hundevits i brødteksten")
 
 pv = read("personvern/index.html")
 check("UTKAST, til juridisk sjekk" in pv and "DRAFT, pending legal review" in pv,
@@ -429,6 +434,12 @@ check("Ansvarlig for dataene er Neminee Steffensen ENK, org.nr. 926 490 486." in
       and "The data controller is Neminee Steffensen ENK, org. no. 926 490 486." in pv
       and "[PLACEHOLDER: org" not in pv,
       "personvern: behandlingsansvarlig er fylt ut")
+check("12 måneder etter at samtalen er avsluttet" in pv
+      and "[TIL JURIDISK SJEKK: 12 måneder]" in pv
+      and "12 months after the conversation ends" in pv
+      and "[FOR LEGAL CHECK: 12 months]" in pv
+      and "[PLACEHOLDER: lagringstid for e-post]" not in pv,
+      "personvern: e-postlagring fylt ut, juridisk markør synlig")
 check("TIL NEMINE OG DEV" not in pv and "/boxing/" not in pv,
       "personvern: bokseavsnitt fjernet")
 
