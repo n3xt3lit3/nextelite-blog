@@ -26,101 +26,40 @@
 <script defer src="https://umami-alpha-gilt.vercel.app/script.js" data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"></script>
 </head>
 <body>
-<div class="scene" aria-hidden="true">
-  <svg class="rainbow" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" focusable="false">
-    <path class="bow bow-red" d="M16 190 A 184 184 0 0 1 384 190"/>
-    <path class="bow bow-orange" d="M28 190 A 172 172 0 0 1 372 190"/>
-    <path class="bow bow-yellow" d="M40 190 A 160 160 0 0 1 360 190"/>
-    <path class="bow bow-green" d="M52 190 A 148 148 0 0 1 348 190"/>
-    <path class="bow bow-blue" d="M64 190 A 136 136 0 0 1 336 190"/>
-    <path class="bow bow-violet" d="M76 190 A 124 124 0 0 1 324 190"/>
-  </svg>
-  <div class="hill-back"></div>
-  <div class="hill"></div>
-  <div class="cloud cloud-a"><span></span><span></span><span></span></div>
-  <div class="cloud cloud-b"><span></span><span></span><span></span></div>
-  <div class="cloud cloud-c"><span></span><span></span><span></span></div>
-  <span class="bubble bubble-a"></span>
-  <span class="bubble bubble-b"></span>
-  <span class="bubble bubble-c"></span>
-  <span class="bubble bubble-d"></span>
-  <span class="bubble bubble-e"></span>
-</div>
-<main>
-  <article class="os-window">
-    <header class="os-titlebar pop">
-      <p class="os-title">links</p>
-      <div class="os-controls" aria-hidden="true">
-        <span class="os-ctl os-ctl--min"></span>
-        <span class="os-ctl os-ctl--close"></span>
-      </div>
-    </header>
-    <div class="os-body">
-      <h1 class="os-name pop">nemine</h1>
-      <!-- DRAFT bio: edit this one line. -->
-      <p class="os-bio">Blogger fra Vesterålen og Lofoten. Livet, kroppen og hjernen, ufiltrert.</p>
-      <figure class="meme">
-        <div class="sticker pop">
-          <img class="meme-img" src="/assets/links-troll.webp" width="349" height="342" alt="Hand-drawn female trollface with a ponytail, winking and grinning." fetchpriority="high">
-        </div>
-        <figcaption class="pop" lang="en">My female trollface, drawn by me. Based on Trollface by Carlos Ramirez.</figcaption>
-      </figure>
-      <nav class="link-nav" aria-label="Platforms">
-        <ul class="link-list">
-          <li class="pop">
-            <a class="link-btn link-btn--hero" href="{{NEWEST_HREF}}"{{NEWEST_EXTRA}} data-umami-event="links-newest">
-              <span class="link-btn__stack">
-                <span class="link-btn__kicker">Nyeste</span>
-                <span class="link-btn__label">{{NEWEST_TITLE}}</span>
-              </span>
-              {{NEWEST_GO}}
-            </a>
-          </li>
-          <li class="pop">
-            <a class="link-btn link-btn--ig" href="https://www.instagram.com/neminesteffensen/" target="_blank" rel="noopener noreferrer" data-umami-event="links-instagram">
-              <span class="link-btn__label">Instagram</span>
-              <span class="link-btn__go" aria-hidden="true">↗</span>
-              <span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
-          <li class="pop">
-            <a class="link-btn link-btn--tt" href="https://www.tiktok.com/@n3xt3lit3" target="_blank" rel="noopener noreferrer" data-umami-event="links-tiktok">
-              <span class="link-btn__label">TikTok</span>
-              <span class="link-btn__go" aria-hidden="true">↗</span>
-              <span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
-          <li class="pop">
-            <a class="link-btn link-btn--yt" href="https://www.youtube.com/@n3xt3lit3" target="_blank" rel="noopener noreferrer" data-umami-event="links-youtube">
-              <span class="link-btn__label">YouTube</span>
-              <span class="link-btn__go" aria-hidden="true">↗</span>
-              <span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
-          <li class="pop">
-            <a class="link-btn link-btn--x" href="https://x.com/N3XT3LIT3" target="_blank" rel="noopener noreferrer" data-umami-event="links-x">
-              <span class="link-btn__label">X</span>
-              <span class="link-btn__go" aria-hidden="true">↗</span>
-              <span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
-          <li class="pop">
-            <a class="link-btn link-btn--fb" href="https://www.facebook.com/nemines/" target="_blank" rel="noopener noreferrer" data-umami-event="links-facebook">
-              <span class="link-btn__label">Facebook</span>
-              <span class="link-btn__go" aria-hidden="true">↗</span>
-              <span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
-          <li class="pop">
-            <a class="link-btn link-btn--blog" href="https://nextelite.no/" data-umami-event="links-blog">
-              <span class="link-btn__label">Blog</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <p class="os-status">nextelite.no</p>
+<main class="board">
+  <a class="card card--newest card--lime pop" href="{{NEWEST_HREF}}"{{NEWEST_EXTRA}} data-umami-event="links-newest">
+    <p class="display">{{NEWEST_TITLE}}</p>
+    <span class="pill">Nyeste</span>
+  </a>
+  <section class="card card--headline card--white pop">
+    <h1>nemine</h1>
+    <!-- DRAFT bio: edit this one line. -->
+    <p class="os-bio">Blogger fra Vesterålen og Lofoten. Livet, kroppen og hjernen, ufiltrert.</p>
+  </section>
+  <figure class="card card--meme pop">
+    <div class="meme-face">
+      <img class="meme-img" src="/assets/links-troll.webp" width="349" height="342" alt="Hand-drawn female trollface with a ponytail, winking and grinning." fetchpriority="high">
     </div>
-  </article>
+    <figcaption lang="en">My female trollface, drawn by me. Based on Trollface by Carlos Ramirez.</figcaption>
+  </figure>
+  <a class="card card--link card--green pop" href="https://www.instagram.com/neminesteffensen/" target="_blank" rel="noopener noreferrer" data-umami-event="links-instagram">
+    <span class="pill">Instagram</span>
+  </a>
+  <a class="card card--link card--magenta pop" href="https://www.tiktok.com/@n3xt3lit3" target="_blank" rel="noopener noreferrer" data-umami-event="links-tiktok">
+    <span class="pill">TikTok</span>
+  </a>
+  <a class="card card--link card--orange pop" href="https://www.youtube.com/@n3xt3lit3" target="_blank" rel="noopener noreferrer" data-umami-event="links-youtube">
+    <span class="pill">YouTube</span>
+  </a>
+  <a class="card card--link card--lime pop" href="https://x.com/N3XT3LIT3" target="_blank" rel="noopener noreferrer" data-umami-event="links-x">
+    <span class="pill">X</span>
+  </a>
+  <a class="card card--link card--green pop" href="https://www.facebook.com/nemines/" target="_blank" rel="noopener noreferrer" data-umami-event="links-facebook">
+    <span class="pill">Facebook</span>
+  </a>
+  <a class="card card--link card--orange pop" href="https://nextelite.no/" data-umami-event="links-blog">
+    <span class="pill">Blog</span>
+  </a>
 </main>
 </body>
 </html>
