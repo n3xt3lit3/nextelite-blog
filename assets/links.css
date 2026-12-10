@@ -12,6 +12,7 @@
 
 :root {
   --ink: #161616;
+  --hot-pink-gloss: #ffb3d4;
   --white: #ffffff;
   --paper: #f7f7fb;
   --chrome: #e6e6ee;
@@ -248,8 +249,16 @@ main {
   padding: 16px 16px 8px;
 }
 
+.os-bio {
+  margin: 0 0 12px;
+  max-width: 28em;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
 .os-name {
-  margin: 2px 0 8px;
+  margin: 2px 0 6px;
   font-family: var(--display);
   font-size: clamp(36px, 10vw, 48px);
   font-weight: 400;
@@ -346,6 +355,37 @@ main {
   --extrude: var(--lilac-deep);
 }
 
+.link-btn--hero {
+  --lip: var(--hot-pink-deep);
+  --extrude: var(--ink);
+  min-height: 64px;
+  align-items: center;
+  background-color: var(--hot-pink);
+  background-image: linear-gradient(180deg, var(--hot-pink-gloss) 0%, var(--hot-pink) 55%, var(--hot-pink-deep) 100%);
+}
+
+.link-btn__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.link-btn__kicker {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.link-btn--hero .link-btn__label {
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+
 a.link-btn:hover {
   transform: translateY(2px);
   box-shadow:
@@ -416,6 +456,7 @@ a.link-btn:active {
 .link-list li:nth-child(4) { animation-delay: 0.24s; }
 .link-list li:nth-child(5) { animation-delay: 0.27s; }
 .link-list li:nth-child(6) { animation-delay: 0.3s; }
+.link-list li:nth-child(7) { animation-delay: 0.33s; }
 
 @keyframes pop {
   from { transform: scale(1.18); }

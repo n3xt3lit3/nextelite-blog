@@ -929,11 +929,44 @@ def op_class(value, extra_class=""):
     return (' class="' + " ".join(classes) + '"') if classes else ""
 
 
-def build_links_page():
-    """Link-in-bio. Malen er templates/links.html. Build kopierer den
-    ordrett til links/index.html, og sitemap tar /links/ med via
-    STATIC_SECTIONS. Ordrett kopi, så et nytt build ikke diff-er."""
-    write_out("links/index.html", read_template("links.html"))
+def links_newest(posts):
+    """Nyeste-knappen. Tom title/url i content/links.json = nyeste post.
+    Begge satt = den lenken (for eksempel en video)."""
+    path = os.path.join(ROOT, "content", "links.json")
+    title, url = "", ""
+    if os.path.isfile(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        except json.JSONDecodeError as e:
+            sys.exit(f"content/links.json: ugyldig JSON ({e})")
+        if not isinstance(data, dict):
+            sys.exit("content/links.json: forventet et objekt med title og url")
+        title = str(data.get("title") or "").strip()
+        url = str(data.get("url") or "").strip()
+        if bool(title) != bool(url):
+            sys.exit("content/links.json: sett både title og url, eller la begge stå tomme")
+    if title and url:
+        external = not (url == SITE or url.startswith(SITE + "/"))
+        return title, url, external
+    post = posts[0]
+    return post["title_no"], canonical_url(post), False
+
+
+def build_links_page(posts):
+    """Link-in-bio. Malen er templates/links.html. Nyeste-lenken fylles
+    her, resten er statisk. sitemap tar /links/ med via STATIC_SECTIONS."""
+    title, url, external = links_newest(posts)
+    extra = ' target="_blank" rel="noopener noreferrer"' if external else ""
+    go = '<span class="link-btn__go" aria-hidden="true">↗</span>' if external else ""
+    out = read_template("links.html")
+    out = (out.replace("{{NEWEST_TITLE}}", esc(title))
+              .replace("{{NEWEST_HREF}}", attr(url))
+              .replace("{{NEWEST_EXTRA}}", extra)
+              .replace("{{NEWEST_GO}}", go))
+    if "{{" in out:
+        sys.exit("templates/links.html: ukjent plassholder igjen")
+    write_out("links/index.html", out)
 
 
 def build_sitemap(posts):
@@ -1065,7 +1098,7 @@ def main():
 
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
-    build_links_page()
+    build_links_page(posts)
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")
