@@ -22,13 +22,6 @@
 <meta name="twitter:description" content="Links to Nemine's Instagram, TikTok, YouTube, X, Facebook, and the nextelite blog. My female trollface, drawn by me. Based on Trollface by Carlos Ramirez.">
 <meta name="twitter:image" content="https://nextelite.no/assets/links-og.png">
 <link rel="stylesheet" href="/assets/links.css">
-<style>
-/* Duotone must live in the document so url(#nyeste-duo) resolves. */
-.poster-still,
-.poster-loop {
-  filter: url("#nyeste-duo");
-}
-</style>
 <script>
 if (new URLSearchParams(location.search).get("palette") === "alt") {
   document.documentElement.classList.add("palette-alt");
@@ -38,38 +31,11 @@ if (new URLSearchParams(location.search).get("palette") === "alt") {
 <script defer src="https://umami-alpha-gilt.vercel.app/script.js" data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"></script>
 </head>
 <body>
-<svg class="poster-defs" width="0" height="0" aria-hidden="true" focusable="false">
-  <filter id="nyeste-duo" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-    <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
-    <feComponentTransfer>
-      <feFuncR type="table" tableValues="0.0235 0.4353"/>
-      <feFuncG type="table" tableValues="0.0784 0.9059"/>
-      <feFuncB type="table" tableValues="0.1569 1"/>
-    </feComponentTransfer>
-  </filter>
-</svg>
 <main class="board">
-  <!-- Nyeste-media: bytt assets/links-nyeste-v5.webp og de to loop-filene, kjør python3 build.py. -->
+  <!-- Nyeste still is the baked card. Swap in assets/links-nyeste-v6.webp when that composite is ready. -->
   <a class="card card--newest card--pink pop" href="https://nextelite.no/snake-oil" data-umami-event="links-newest">
-    <span class="card-media poster">
-      <img class="card-photo poster-still" src="/assets/links-nyeste-v5.webp" width="576" height="720" alt="Nærbilde av Nemine i svart Champion-hettegenser som ser rett i kamera" fetchpriority="high" decoding="async">
-      <video class="poster-loop" muted loop playsinline autoplay preload="none" poster="/assets/links-nyeste-v5.webp" aria-hidden="true">
-        <source src="/assets/links-nyeste-v5-loop.webm" type="video/webm">
-        <source src="/assets/links-nyeste-v5-loop.mp4" type="video/mp4">
-      </video>
-      <span class="poster-ui">
-        <span class="poster-nav" aria-hidden="true"><span>nextelite</span><span>links</span></span>
-        <span class="poster-date poster-date--l">18.07.26</span>
-        <span class="poster-date poster-date--r">2026</span>
-        <span class="poster-mark" aria-hidden="true">NE<span class="poster-script">M</span>INE</span>
-        <span class="poster-blocks">
-          <span class="poster-block">
-            <span class="poster-kicker">Nyeste innlegg</span>
-            <span class="poster-line" aria-hidden="true">Jeg har kjøpt snake oil. Bokstavelig talt.</span>
-          </span>
-          <span class="poster-block poster-block--end" aria-hidden="true">Vesterålen / Lofoten</span>
-        </span>
-      </span>
+    <span class="card-media">
+      <img class="card-photo" src="/assets/links-nyeste-v5.webp" width="576" height="720" alt="Nærbilde av Nemine i svart Champion-hettegenser som ser rett i kamera" fetchpriority="high" decoding="async">
     </span>
     <span class="card-foot">
       <p class="display">jeg har kjøpt snake oil. bokstavelig talt.</p>
@@ -172,14 +138,5 @@ if (new URLSearchParams(location.search).get("palette") === "alt") {
     <span class="pill">Blog</span>
   </a>
 </main>
-<script>
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  var loop = document.querySelector(".poster-loop");
-  if (loop) {
-    loop.removeAttribute("autoplay");
-    loop.pause();
-  }
-}
-</script>
 </body>
 </html>
