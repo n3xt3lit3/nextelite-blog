@@ -8,7 +8,7 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - index.html         forsiden = nyeste post + post-nav (dagens semantikk)
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
-  - sitemap.xml        alle poster + arkiv + boxing/medlemskap
+  - sitemap.xml        alle poster + arkiv
   - feed.xml           RSS 2.0
 
 To markup-varianter, bevart 1:1 fra de to originale JS-rendererne:
@@ -55,11 +55,9 @@ SITE_PLAYLIST = {
 # horisontal luft for jevn animasjon uten hakk (enc0re REVIEW-260709 LOW).
 MARQUEE_LOOP_COPIES = 6
 
-# Statisk innhold utenfor bloggen — inn i sitemap (Krav 7d).
-# personvern/ og salgsbetingelser/ er fjernet fra nettstedet.
+# Statisk innhold utenfor bloggen — inn i sitemap.
+# /boxing/ og /medlemskap/ er pensjonert (redirect til /).
 STATIC_SECTIONS = [
-    "/boxing/",
-    "/medlemskap/",
 ]
 
 
@@ -1014,6 +1012,52 @@ def build_feed(posts):
 
 
 # ─────────────────────────────────────────────
+# Pensjonerte stier
+# ─────────────────────────────────────────────
+
+# Boksing sluttet 27. okt 2026. Disse URL-ene blir stående som statiske
+# redirect-sider (meta refresh, ikke jekyll-redirect-from) så både GitHub
+# Pages og Vercel-previewen lander på forsiden. Mobilvariantene er med så
+# gateadresse og koordinater ikke blir liggende i publisert HTML.
+REDIRECT_HTML = """<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nextelite</title>
+<meta http-equiv="refresh" content="0; url=/">
+<link rel="canonical" href="https://nextelite.no/">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<p><a href="/">nextelite.no</a></p>
+</body>
+</html>
+"""
+
+REDIRECT_PATHS = [
+    "boxing/index.html",
+    "boxing/boxing.html",
+    "boxing/schedule.html",
+    "boxing/the-space.html",
+    "boxing/tagteach.html",
+    "boxing/n3xt3lit3.html",
+    "boxing/index-mobile.html",
+    "boxing/boxing-mobile.html",
+    "boxing/schedule-mobile.html",
+    "boxing/the-space-mobile.html",
+    "boxing/tagteach-mobile.html",
+    "boxing/n3xt3lit3-mobile.html",
+    "medlemskap/index.html",
+]
+
+
+def write_redirects():
+    for relpath in REDIRECT_PATHS:
+        write_out(relpath, REDIRECT_HTML)
+
+
+# ─────────────────────────────────────────────
 # Main
 # ─────────────────────────────────────────────
 
@@ -1056,6 +1100,7 @@ def main():
 
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
+    write_redirects()
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")
