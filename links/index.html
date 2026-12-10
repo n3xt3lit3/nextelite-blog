@@ -34,10 +34,7 @@ if (new URLSearchParams(location.search).get("palette") === "alt") {
 <main class="board">
   <a class="card card--newest card--pink pop" href="https://nextelite.no/snake-oil" data-umami-event="links-newest">
     <span class="card-media">
-      <video class="card-video card-photo" poster="/assets/links-nyeste.webp" preload="none" muted loop playsinline autoplay width="480" height="854" aria-label="Nemine setter opp håret i hestehale">
-        <source src="/assets/links-nyeste-loop.mp4" type="video/mp4">
-      </video>
-      <img class="card-still card-photo" src="/assets/links-nyeste.webp" width="576" height="720" alt="Nemine i svart hettegenser ser rett i kamera" fetchpriority="high" decoding="async">
+      <img class="card-photo" src="/assets/links-nyeste.webp" width="576" height="720" alt="Nemine i svart hettegenser ser rett i kamera" fetchpriority="high" decoding="async">
     </span>
     <span class="card-foot">
       <p class="display">jeg har kjøpt snake oil. bokstavelig talt.</p>
@@ -64,7 +61,7 @@ if (new URLSearchParams(location.search).get("palette") === "alt") {
     </span>
   </a>
   <a class="card card--photo card--sky pop" href="https://www.youtube.com/@n3xt3lit3" target="_blank" rel="noopener noreferrer" data-umami-event="links-youtube">
-    <img class="card-photo" src="/assets/links-youtube.webp" width="576" height="720" alt="Nemine setter opp hestehalen, teksten «3 SETS. 1 PONYTAIL.»" loading="lazy" decoding="async">
+    <img class="card-photo" src="/assets/links-youtube.webp" width="576" height="720" alt="Nemine i boksegenser foran dusjen på badet" loading="lazy" decoding="async">
     <span class="card-foot">
       <span class="card-label">YouTube</span>
       <span class="pill" aria-hidden="true">Åpne</span>
@@ -78,7 +75,7 @@ if (new URLSearchParams(location.search).get("palette") === "alt") {
     </span>
   </a>
   <a class="card card--photo card--lime pop" href="https://www.facebook.com/nemines/" target="_blank" rel="noopener noreferrer" data-umami-event="links-facebook">
-    <img class="card-photo" src="/assets/links-facebook.webp" width="576" height="720" alt="Nemine i hvit singlet setter opp hestehalen" loading="lazy" decoding="async">
+    <img class="card-photo" src="/assets/links-facebook.webp" width="576" height="720" alt="Speilselfie av Nemine i svart skinnjakke med røde solbriller på hodet" loading="lazy" decoding="async">
     <span class="card-foot">
       <span class="card-label">Facebook</span>
       <span class="pill" aria-hidden="true">Åpne</span>
@@ -92,13 +89,5 @@ if (new URLSearchParams(location.search).get("palette") === "alt") {
     <span class="pill">Blog</span>
   </a>
 </main>
-<script>
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.querySelectorAll("video").forEach(function (video) {
-    video.removeAttribute("autoplay");
-    video.pause();
-  });
-}
-</script>
 </body>
 </html>
