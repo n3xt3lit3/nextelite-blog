@@ -9,7 +9,7 @@ Sjekker (Krav 7 / dvl:// catch):
       JS-innholdsarrayene (git show main:...) OG mot content/posts/*.md
   (c) canonical / og:url / JSON-LD korrekt per side
       (selv-canonical, BlogPosting på alle poster)
-  (d) sitemap.xml komplett inkl. boxing/ og medlemskap/
+  (d) sitemap.xml komplett, uten boxing/ og medlemskap/
   (e) feed.xml er well-formed XML med riktig antall items
 
 Exit 0 = alle PASS. Exit 1 = minst én FAIL.
@@ -379,9 +379,25 @@ locs = {el.text for el in sm.getroot().findall(".//s:url/s:loc", ns)}
 for required in [
     f"{SITE}/", f"{SITE}/forste-kamp", f"{SITE}/pakken-kom", f"{SITE}/fotball",
     f"{SITE}/arkiv/", f"{SITE}/arkiv/2026",
-    f"{SITE}/boxing/", f"{SITE}/medlemskap/",
 ]:
     check(required in locs, f"sitemap: {required}")
+for retired in (f"{SITE}/boxing/", f"{SITE}/medlemskap/"):
+    check(retired not in locs, f"sitemap uten {retired}")
+
+redirects = [
+    "boxing/index.html", "boxing/boxing.html", "boxing/schedule.html",
+    "boxing/the-space.html", "boxing/tagteach.html", "boxing/n3xt3lit3.html",
+    "boxing/index-mobile.html", "boxing/boxing-mobile.html",
+    "boxing/schedule-mobile.html", "boxing/the-space-mobile.html",
+    "boxing/tagteach-mobile.html", "boxing/n3xt3lit3-mobile.html",
+    "medlemskap/index.html",
+]
+for rel in redirects:
+    page = read(rel)
+    check('http-equiv="refresh" content="0; url=/"' in page, f"{rel}: meta refresh")
+    check('rel="canonical" href="https://nextelite.no/"' in page, f"{rel}: canonical")
+    check('name="robots" content="noindex"' in page, f"{rel}: noindex")
+    check('href="/"' in page, f"{rel}: synlig fallback-lenke")
 
 # ── (e) feed ───────────────────────────────────
 

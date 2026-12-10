@@ -35,11 +35,6 @@
     if (sidebarCta) {
       sidebarCta.innerHTML = (lang === 'no' ? 'Se mer' : 'See more') + ' <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
     }
-
-    // boxing promo links carry current language — Mission Babel
-    document.querySelectorAll('[data-boxing-link]').forEach(function (link) {
-      link.href = 'https://nextelite.no/boxing/?lang=' + lang;
-    });
   }
 
   langBtns.forEach(function (btn) {
