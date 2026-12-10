@@ -9,7 +9,7 @@ Sjekker (Krav 7 / dvl:// catch):
       JS-innholdsarrayene (git show main:...) OG mot content/posts/*.md
   (c) canonical / og:url / JSON-LD korrekt per side
       (selv-canonical, BlogPosting på alle poster)
-  (d) sitemap.xml komplett inkl. boxing/ og medlemskap/
+  (d) sitemap.xml komplett inkl. boxing/, medlemskap/ og links/
   (e) feed.xml er well-formed XML med riktig antall items
 
 Exit 0 = alle PASS. Exit 1 = minst én FAIL.
@@ -127,7 +127,7 @@ def git_show(ref_path):
 print("(a) Dagens URL-stier finnes som filer")
 for relpath in [
     "index.html", "forste-kamp.html", "pakken-kom.html", "fotball.html",
-    "boxing/index.html", "medlemskap/index.html",
+    "boxing/index.html", "medlemskap/index.html", "links/index.html",
     "CNAME", "robots.txt", "sitemap.xml", "feed.xml",
     "lang.js", "lang-toggle.css",
     "arkiv/index.html", "arkiv/2026.html",
@@ -379,7 +379,7 @@ locs = {el.text for el in sm.getroot().findall(".//s:url/s:loc", ns)}
 for required in [
     f"{SITE}/", f"{SITE}/forste-kamp", f"{SITE}/pakken-kom", f"{SITE}/fotball",
     f"{SITE}/arkiv/", f"{SITE}/arkiv/2026",
-    f"{SITE}/boxing/", f"{SITE}/medlemskap/",
+    f"{SITE}/boxing/", f"{SITE}/medlemskap/", f"{SITE}/links/",
 ]:
     check(required in locs, f"sitemap: {required}")
 
@@ -398,6 +398,27 @@ try:
     check(f"{SITE}/pakken-kom" in links, "feed: nyeste post i feed")
 except ET.ParseError as e:
     check(False, "feed.xml parser", str(e))
+
+# ── (f) /links/ ────────────────────────────────
+
+print("(f) /links/ link-in-bio")
+links_page = read("links/index.html")
+check(links_page == read("templates/links.html"),
+      "links: output == templates/links.html")
+check('rel="canonical" href="https://nextelite.no/links/"' in links_page,
+      "links: canonical https://nextelite.no/links/")
+check("My female trollface, drawn by me. Based on Trollface by Carlos Ramirez." in links_page,
+      "links: credit verbatim")
+check('property="og:image" content="https://nextelite.no/assets/links-troll.webp"' in links_page,
+      "links: og:image er memen")
+labels = ["Instagram", "TikTok", "YouTube", "X", "Facebook", "Blog"]
+positions = [links_page.find(f">{name}<") for name in labels]
+check(positions == sorted(positions) and all(p > 0 for p in positions),
+      "links: plattformer i rekkefølge", str(list(zip(labels, positions))))
+meme = os.path.join(ROOT, "assets", "links-troll.webp")
+meme_ok = os.path.isfile(meme) and os.path.getsize(meme) <= 60 * 1024
+check(meme_ok, "links: meme finnes og er <= 60KB",
+      f"{os.path.getsize(meme) if os.path.isfile(meme) else 'mangler'} bytes")
 
 # ── resultat ───────────────────────────────────
 

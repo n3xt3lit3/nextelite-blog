@@ -8,8 +8,9 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - index.html         forsiden = nyeste post + post-nav (dagens semantikk)
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
-  - sitemap.xml        alle poster + arkiv + boxing/medlemskap
+  - sitemap.xml        alle poster + arkiv + boxing/medlemskap/links
   - feed.xml           RSS 2.0
+  - links/index.html   link-in-bio, kopi av templates/links.html
 
 To markup-varianter, bevart 1:1 fra de to originale JS-rendererne:
   - "index"-varianten (renderBlog i gamle index.html): brukt av pakken-kom
@@ -60,6 +61,7 @@ MARQUEE_LOOP_COPIES = 6
 STATIC_SECTIONS = [
     "/boxing/",
     "/medlemskap/",
+    "/links/",
 ]
 
 
@@ -927,6 +929,13 @@ def op_class(value, extra_class=""):
     return (' class="' + " ".join(classes) + '"') if classes else ""
 
 
+def build_links_page():
+    """Link-in-bio. Malen er templates/links.html. Build kopierer den
+    ordrett til links/index.html, og sitemap tar /links/ med via
+    STATIC_SECTIONS. Ordrett kopi, så et nytt build ikke diff-er."""
+    write_out("links/index.html", read_template("links.html"))
+
+
 def build_sitemap(posts):
     latest_mod = max(p.get("modified", p["date"]) for p in posts)
     years = sorted({p["_date"].year for p in posts}, reverse=True)
@@ -1056,6 +1065,7 @@ def main():
 
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
+    build_links_page()
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")
