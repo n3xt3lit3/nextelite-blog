@@ -1,12 +1,38 @@
 /* /links/ — colour-block cards.
    Type: Space Grotesk Bold, The Space Grotesk Project Authors, SIL OFL 1.1.
    Licence: /fonts/links/OFL.txt
+   Poster type: Archivo (wide thin), Pinyon Script, Inter. SIL OFL 1.1.
+   Licences: /fonts/links/OFL-archivo.txt, OFL-pinyon.txt, OFL-inter.txt
    Default palette is her pink and near-black. ?palette=alt switches the light set. */
 
 @font-face {
   font-family: 'Space Grotesk';
   src: url('/fonts/links/space-grotesk-700.woff2') format('woff2');
   font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Archivo Poster';
+  src: url('/fonts/links/archivo-wide-200.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pinyon Script';
+  src: url('/fonts/links/pinyon-script.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/links/inter-560.woff2') format('woff2');
+  font-weight: 560;
   font-style: normal;
   font-display: swap;
 }
@@ -92,6 +118,161 @@ body {
 
 .card-media {
   display: block;
+}
+
+.card--photo .card-media,
+.poster {
+  position: relative;
+}
+
+.poster {
+  container-type: inline-size;
+}
+
+.poster-loop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  background: var(--card);
+}
+
+.poster-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.poster-nav,
+.poster-date,
+.poster-kicker,
+.poster-line,
+.poster-block {
+  font-family: 'Inter', sans-serif;
+  font-weight: 560;
+  font-style: normal;
+}
+
+.poster-nav {
+  position: absolute;
+  top: 3.5%;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.poster-date {
+  position: absolute;
+  top: 9%;
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.poster-date--l { left: 5%; }
+.poster-date--r { right: 5%; }
+
+.poster-mark {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 63%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: var(--lime);
+  font-family: 'Archivo Poster', sans-serif;
+  font-weight: 200;
+  font-size: clamp(20px, 15cqw, 80px);
+  line-height: 0.72;
+  letter-spacing: 0.01em;
+}
+
+.poster-script {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-size: 1.22em;
+  line-height: 0.6;
+  letter-spacing: 0;
+  transform: translateY(-0.28em);
+}
+
+.poster-blocks {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  color: var(--lime);
+}
+
+.poster-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 58%;
+  font-size: 12px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.poster-block--end {
+  max-width: 38%;
+  text-align: right;
+}
+
+.brand-mark {
+  position: absolute;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  pointer-events: none;
+  animation: brand-bob 3.4s ease-in-out infinite;
+}
+
+.brand-mark svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.brand-mark--tr { top: 10px; right: 10px; }
+.brand-mark--tl { top: 10px; left: 10px; }
+.brand-mark--br { right: 10px; bottom: 10px; }
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.5) 50%, transparent 64%);
+  transform: translateX(-140%);
+  animation: brand-shine 6s ease-in-out infinite;
+}
+
+@keyframes brand-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes brand-shine {
+  0%, 68% { transform: translateX(-140%); }
+  86%, 100% { transform: translateX(140%); }
 }
 
 .card-photo,
@@ -361,6 +542,18 @@ a.pill {
   .card--blog .pill {
     justify-self: start;
   }
+
+  .poster-nav,
+  .poster-date,
+  .poster-blocks {
+    display: none;
+  }
+
+  .poster-mark {
+    top: auto;
+    bottom: 6%;
+    font-size: 15px;
+  }
 }
 
 @media (min-width: 600px) and (max-width: 899px) {
@@ -408,11 +601,21 @@ a.pill {
     animation: none;
   }
 
-  .card-video {
+  .card-video,
+  .poster-loop {
     display: none;
   }
 
   .card-still {
     display: block;
+  }
+
+  .brand-mark,
+  .brand-mark::after {
+    animation: none;
+  }
+
+  .brand-mark::after {
+    content: none;
   }
 }

@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "nextelite-build"
           git config user.email "actions@users.noreply.github.com"
-          git add -- *.html arkiv sitemap.xml feed.xml links assets
+          git add -- *.html arkiv sitemap.xml feed.xml links assets fonts
           git diff --cached --quiet && echo "ingen endringer" && exit 0
           git commit -m "build: regenerate site [skip ci]"
           git push
