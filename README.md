@@ -28,6 +28,9 @@ Repoet inneholder alltid ferdigbygd HTML — GitHub Pages serverer roten direkte
 | `tools/verify-build.py` | Beviser URL- og innholds-bevaring. Exit 0 = trygt. |
 | `*.html`, `arkiv/`, `sitemap.xml`, `feed.xml` | Generert output — ikke rediger for hånd. |
 | `boxing/`, `medlemskap/` | Egne seksjoner, urørt av build. |
+| `content/links.json` | Valgfri overstyring av Nyeste-knappen på /links/. |
+
+Nyeste-knappen på /links/ åpner den nyeste bloggposten. Vil du heller peke den til en video, skriv title og url i content/links.json og kjør python3 build.py.
 
 Innholdsformat: frontmatter mellom `---`-linjer, deretter blokker som starter
 med `::paragraph`, `::image`, `::video`, `::section-label`, `::pull-quote` osv.

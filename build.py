@@ -8,8 +8,9 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - index.html         forsiden = nyeste post + post-nav (dagens semantikk)
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
-  - sitemap.xml        alle poster + arkiv + boxing/medlemskap
+  - sitemap.xml        alle poster + arkiv + boxing/medlemskap/links
   - feed.xml           RSS 2.0
+  - links/index.html   link-in-bio, kopi av templates/links.html
 
 To markup-varianter, bevart 1:1 fra de to originale JS-rendererne:
   - "index"-varianten (renderBlog i gamle index.html): brukt av pakken-kom
@@ -60,6 +61,7 @@ MARQUEE_LOOP_COPIES = 6
 STATIC_SECTIONS = [
     "/boxing/",
     "/medlemskap/",
+    "/links/",
 ]
 
 
@@ -927,6 +929,46 @@ def op_class(value, extra_class=""):
     return (' class="' + " ".join(classes) + '"') if classes else ""
 
 
+def links_newest(posts):
+    """Nyeste-knappen. Tom title/url i content/links.json = nyeste post.
+    Begge satt = den lenken (for eksempel en video)."""
+    path = os.path.join(ROOT, "content", "links.json")
+    title, url = "", ""
+    if os.path.isfile(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        except json.JSONDecodeError as e:
+            sys.exit(f"content/links.json: ugyldig JSON ({e})")
+        if not isinstance(data, dict):
+            sys.exit("content/links.json: forventet et objekt med title og url")
+        title = str(data.get("title") or "").strip()
+        url = str(data.get("url") or "").strip()
+        if bool(title) != bool(url):
+            sys.exit("content/links.json: sett både title og url, eller la begge stå tomme")
+    if title and url:
+        external = not (url == SITE or url.startswith(SITE + "/"))
+        return title, url, external
+    post = posts[0]
+    return post["title_no"], canonical_url(post), False
+
+
+def build_links_page(posts):
+    """Link-in-bio. Malen er templates/links.html. Nyeste-lenken fylles
+    her, resten er statisk. sitemap tar /links/ med via STATIC_SECTIONS."""
+    title, url, external = links_newest(posts)
+    extra = ' target="_blank" rel="noopener noreferrer"' if external else ""
+    go = '<span class="link-btn__go" aria-hidden="true">↗</span>' if external else ""
+    out = read_template("links.html")
+    out = (out.replace("{{NEWEST_TITLE}}", esc(title))
+              .replace("{{NEWEST_HREF}}", attr(url))
+              .replace("{{NEWEST_EXTRA}}", extra)
+              .replace("{{NEWEST_GO}}", go))
+    if "{{" in out:
+        sys.exit("templates/links.html: ukjent plassholder igjen")
+    write_out("links/index.html", out)
+
+
 def build_sitemap(posts):
     latest_mod = max(p.get("modified", p["date"]) for p in posts)
     years = sorted({p["_date"].year for p in posts}, reverse=True)
@@ -1056,6 +1098,7 @@ def main():
 
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
+    build_links_page(posts)
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")
