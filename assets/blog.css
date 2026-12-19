@@ -1791,3 +1791,172 @@ body.editorial-layout .apex-bottom-section .apex-video > iframe {
 }
 .affiliate-feature .apex-video-feedback[hidden],
 .affiliate-feature .apex-video-feedback [hidden] { display: none; }
+
+/* Preview-only notes widget. JS mounts this only off nextelite.no. */
+.preview-notes {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 120;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--heading-color);
+}
+.preview-notes__pill,
+.preview-notes__close,
+.preview-notes__cat,
+.preview-notes__save,
+.preview-notes__action,
+.preview-notes__delete {
+  font-family: var(--font);
+  font-size: 13px;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--heading-color);
+}
+.preview-notes__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-color: var(--badge-bg);
+  box-shadow: 0 8px 24px var(--border);
+}
+.preview-notes__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--heading-color);
+  font-size: 12px;
+  font-weight: 600;
+}
+.preview-notes__panel {
+  position: absolute;
+  right: 0;
+  bottom: 56px;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(72dvh, 640px);
+  overflow: auto;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--heading-color);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px var(--border);
+}
+.preview-notes__panel[hidden] { display: none; }
+.preview-notes__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.preview-notes__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+.preview-notes__close { padding: 0 12px; border-radius: 8px; }
+.preview-notes__url-label,
+.preview-notes__field-label,
+.preview-notes__meta,
+.preview-notes__item-url,
+.preview-notes__empty,
+.preview-notes__status {
+  font-size: 12px;
+  color: var(--text);
+}
+.preview-notes__url,
+.preview-notes__item-url,
+.preview-notes__path {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--heading-color);
+}
+.preview-notes__url { margin: 4px 0 12px; }
+.preview-notes__cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.preview-notes__cat {
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--text);
+}
+.preview-notes__cat.is-selected,
+.preview-notes__cat[aria-pressed="true"] {
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-color: var(--badge-bg);
+}
+.preview-notes__input {
+  display: block;
+  width: 100%;
+  min-height: 88px;
+  margin: 6px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-warm);
+  color: var(--heading-color);
+  font: 14px/1.45 var(--font);
+  resize: vertical;
+}
+.preview-notes__save {
+  width: 100%;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--heading-color);
+  color: var(--bg);
+  border-color: var(--heading-color);
+}
+.preview-notes__list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.preview-notes__item {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.preview-notes__item-note {
+  margin: 6px 0;
+  color: var(--heading-color);
+  white-space: pre-wrap;
+}
+.preview-notes__delete { padding: 0 12px; border-radius: 8px; }
+.preview-notes__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.preview-notes__action { padding: 0 12px; border-radius: 8px; flex: 1 1 auto; }
+.preview-notes__action--danger { color: var(--heading-color); }
+.preview-notes__status { min-height: 18px; margin-top: 8px; }
+.preview-notes__clipboard {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+.preview-notes :focus-visible {
+  outline: 2px solid var(--heading-color);
+  outline-offset: 2px;
+}
