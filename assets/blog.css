@@ -661,6 +661,7 @@ footer .tagline {
   text-align: center;
 }
 .footer-legal--caps {
+  margin-top: 8px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 500;
