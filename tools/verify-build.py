@@ -496,8 +496,17 @@ for href, event, label in required_links:
     check(f'href="{href}"' in links_page and f'data-umami-event="{event}"' in links_page
           and label in links_page,
           f"links: {event} → {href}")
-check(links_page.count("data-umami-event=") == 8, "links: 8 Umami-klikk-events")
-check(links_page.count("<svg") == 7, "links: inline SVG-ikoner på de 7 plattformkortene")
+check(links_page.count("data-umami-event=") == 9, "links: 9 Umami-klikk-events")
+check(card_html.count("<svg") == 7, "links: inline SVG-ikoner på de 7 plattformkortene")
+check('aria-label="Del lenkeside"' in links_page
+      and 'data-umami-event="links-share"' in links_page
+      and 'type="button"' in links_page
+      and "navigator.share" in links_page
+      and "https://nextelite.no/links/" in links_page
+      and "Kopiert" in links_page
+      and 'role="status"' in links_page
+      and 'aria-live="polite"' in links_page,
+      "links: del-knapp, navigator.share og Kopiert-bekreftelse")
 
 # ── resultat ───────────────────────────────────
 

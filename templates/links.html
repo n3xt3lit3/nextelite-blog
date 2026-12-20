@@ -24,6 +24,10 @@
 <body data-lang="no">
   <a class="ps-skip" href="#links">Hopp til lenker</a>
   <main class="ps-page ps-page--narrow">
+    <button class="ps-share" type="button" aria-label="Del lenkeside" data-umami-event="links-share">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M8.2 10.8 15.8 6.4M8.2 13.2 15.8 17.6"/></svg>
+    </button>
+    <p class="ps-share-toast" role="status" aria-live="polite" hidden>Kopiert</p>
     <header class="ps-links-header">
       <img class="ps-avatar" src="../img/links-avatar.jpg" width="96" height="96" alt="Nemine Steffensen">
       <h1 class="ps-display">Nemine Steffensen</h1>
@@ -103,5 +107,53 @@
       </a>
     </nav>
   </main>
+  <script>
+  (function () {
+    var btn = document.querySelector(".ps-share");
+    var toast = document.querySelector(".ps-share-toast");
+    var payload = { title: "Nemine Steffensen", url: "https://nextelite.no/links/" };
+    var hideTimer = null;
+
+    function showCopied() {
+      toast.hidden = false;
+      toast.classList.add("is-on");
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        toast.classList.remove("is-on");
+        toast.hidden = true;
+      }, 1800);
+    }
+
+    function legacyCopy() {
+      var area = document.createElement("textarea");
+      area.value = payload.url;
+      area.setAttribute("readonly", "");
+      area.className = "ps-share-copy";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(area);
+      showCopied();
+    }
+
+    function copyLink() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(payload.url).then(showCopied).catch(legacyCopy);
+      }
+      legacyCopy();
+    }
+
+    btn.addEventListener("click", function () {
+      if (navigator.share) {
+        navigator.share(payload).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          copyLink();
+        });
+        return;
+      }
+      copyLink();
+    });
+  })();
+  </script>
 </body>
 </html>
