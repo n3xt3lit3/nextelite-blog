@@ -15,6 +15,7 @@ Sjekker (Krav 7 / dvl:// catch):
 Exit 0 = alle PASS. Exit 1 = minst én FAIL.
 """
 
+import hashlib
 import html as htmllib
 import json
 import os
@@ -464,6 +465,10 @@ check('<p class="ps-bio">fra Vesterålen &lt;33</p>' in links_page
 check("https://umami-alpha-gilt.vercel.app/script.js" in links_page
       and 'data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"' in links_page,
       "links: Umami-script")
+with open(os.path.join(ROOT, "links", "links.css"), "rb") as _links_css_fh:
+    links_css_hash = hashlib.sha256(_links_css_fh.read()).hexdigest()[:8]
+check(f'<link rel="stylesheet" href="links.css?v={links_css_hash}">' in links_page,
+      f"links: stylesheet cache-bust links.css?v={links_css_hash}")
 check("#fafafa" in links_css.lower() and "#ffffff" in links_css.lower()
       and "#f3f4f6" in links_css.lower() and "18px" in links_css,
       "links: godkjent bakgrunn, kort, tiles og 18px radius")
@@ -505,11 +510,11 @@ check(card_html.count("<svg") == 6,
       "links: inline SVG-ikoner på APEX, YouTube, X, Instagram, TikTok, Facebook")
 check("M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" in links_page,
       "links: offisiell X-logo path")
-check('fill="var(--ps-icon-skool-s)"' in links_page
-      and 'fill="var(--ps-icon-skool-k)"' in links_page
-      and "--ps-icon-skool-s:" in links_css
-      and "--ps-icon-skool-k:" in links_css,
-      "links: inline Skool sk-logo")
+check('fill="var(--ps-icon-skool-s, #1b36a8)"' in links_page
+      and 'fill="var(--ps-icon-skool-k, #e13521)"' in links_page
+      and "--ps-icon-skool-s: #1b36a8;" in links_css
+      and "--ps-icon-skool-k: #e13521;" in links_css,
+      "links: inline Skool sk-logo med hex-fallback")
 check(not os.path.exists(os.path.join(ROOT, "img/links-skool-icon.png"))
       and not os.path.exists(os.path.join(ROOT, "img/links-nextelite-meme.jpg"))
       and "links-skool-icon.png" not in links_page

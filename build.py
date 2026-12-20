@@ -26,6 +26,7 @@ inni samme element; assets/blog.js + blog.css bytter synlighet.
 """
 
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -854,6 +855,13 @@ def build_index_page(posts, tpl):
     write_out("index.html", out)
 
 
+def links_css_content_hash():
+    """Short deterministic SHA-256 of links/links.css for cache-busting."""
+    css_path = os.path.join(ROOT, "links", "links.css")
+    with open(css_path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:8]
+
+
 def build_links_page(posts):
     """Photo-free /links/ page. Newest-post CTA follows posts[0] after date sort."""
     latest = posts[0]
@@ -861,8 +869,12 @@ def build_links_page(posts):
     newest_href = f"../{latest['slug']}.html"
     if "{{NEWEST_HREF}}" not in tpl:
         sys.exit("templates/links.html: mangler {{NEWEST_HREF}}")
-    write_out(os.path.join("links", "index.html"),
-              tpl.replace("{{NEWEST_HREF}}", attr(newest_href)))
+    if "{{LINKS_CSS_HREF}}" not in tpl:
+        sys.exit("templates/links.html: mangler {{LINKS_CSS_HREF}}")
+    css_href = f"links.css?v={links_css_content_hash()}"
+    out = tpl.replace("{{NEWEST_HREF}}", attr(newest_href))
+    out = out.replace("{{LINKS_CSS_HREF}}", attr(css_href))
+    write_out(os.path.join("links", "index.html"), out)
 
 
 def arkiv_list_item(post, root="../"):
