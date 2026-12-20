@@ -530,6 +530,39 @@ check('aria-label="Del lenkeside"' in links_page
       and 'aria-live="polite"' in links_page,
       "links: del-knapp, navigator.share og Kopiert-bekreftelse")
 
+# ── (g) Alt 2 footer + blog.css cache-bust ─────
+
+print("(g) Alt 2 footer og blog.css cache-bust")
+with open(os.path.join(ROOT, "assets", "blog.css"), "rb") as _blog_css_fh:
+    blog_css_hash = hashlib.sha256(_blog_css_fh.read()).hexdigest()[:8]
+blog_pages = [
+    ("index.html", "assets/blog.css"),
+    ("forste-kamp.html", "assets/blog.css"),
+    ("fotball.html", "assets/blog.css"),
+    ("pakken-kom.html", "assets/blog.css"),
+    ("snake-oil.html", "assets/blog.css"),
+    ("arkiv/index.html", "../assets/blog.css"),
+    ("arkiv/2026.html", "../assets/blog.css"),
+]
+legal_line = "© 2026 NEMINEE STEFFENSEN ENK · ORG.NR. 926 490 486 · VESTERÅLEN"
+for relpath, css_prefix in blog_pages:
+    page = read(relpath)
+    check(f'href="{css_prefix}?v={blog_css_hash}"' in page,
+          f"{relpath}: blog.css cache-bust ?v={blog_css_hash}")
+    check('class="footer-magazine"' in page
+          and 'class="footer-wordmark"' in page
+          and legal_line in page
+          and 'href="https://x.com/N3XT3LIT3"' in page
+          and 'href="https://www.youtube.com/@n3xt3lit3"' in page
+          and 'href="https://www.instagram.com/neminesteffensen/"' in page
+          and 'href="https://www.tiktok.com/@n3xt3lit3"' in page
+          and 'href="https://www.facebook.com/nemines/"' in page
+          and "skool.com/apex-crypto-community" in page
+          and 'aria-label="Alle lenker"' in page,
+          f"{relpath}: Alt 2 magasin-footer")
+check(not os.path.exists(os.path.join(ROOT, "preview-styles", "footer-options.html")),
+      "preview-styles/footer-options.html er slettet")
+
 # ── resultat ───────────────────────────────────
 
 print()

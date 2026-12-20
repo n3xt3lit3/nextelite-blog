@@ -622,16 +622,15 @@ footer .tagline {
    templates/arkiv.html.
    margin-top 16px (CEO-pek 260802 delta-2, "a little more spacing"):
    ett hakk paa footer-skala (12px padding + 16px matches base-scale).
-   CEO 260803: venstrestilt (display:flex + justify-content:flex-start)
-   for balansert layout; flukter med footerens content-box venstrekant
-   (var(--side) padding). Logo forblir sentrert via footer text-align. */
+   Alt 2 (Nemine 2026-12-20): sentrert magasin-footer. Ikonraden
+   balanseres midt under wordmark. */
 .footer-social-row {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 28px;
-  margin-top: 16px;
+  margin-top: 0;
 }
 .footer-social-link {
   display: inline-flex;
@@ -652,12 +651,24 @@ footer .tagline {
   display: block;
 }
 .footer-legal {
-  margin-top: 8px;
+  margin-top: 0;
   font-family: var(--font);
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
   color: var(--text-light);
-  text-align: left;
+  text-align: center;
+}
+.footer-legal--caps {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1.7;
+}
+@media (min-width: 960px) {
+  .footer-legal--caps {
+    white-space: nowrap;
+  }
 }
 .footer-legal-name {
   display: block;
@@ -702,8 +713,33 @@ footer .tagline {
 
 footer {
   text-align: center;
-  padding: 60px var(--side) 40px;
+  padding: 48px var(--side) 64px;
   border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+footer.footer-magazine {
+  padding: 48px var(--side) 64px;
+}
+
+.footer-magazine-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-wordmark {
+  font-family: var(--heading);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--heading-color);
+  text-decoration: none;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .footer-logo {
@@ -876,6 +912,19 @@ footer {
   .nav-logo {
     padding: 0;
     font-size: 16px;
+  }
+
+  footer,
+  footer.footer-magazine {
+    padding: 40px 20px 56px;
+  }
+
+  .footer-legal--caps {
+    letter-spacing: 0.08em;
+    padding: 0 4px;
+    white-space: normal;
+    max-width: 22em;
+    text-wrap: balance;
   }
 
   .desktop-lang {
@@ -1454,7 +1503,10 @@ body:where(.editorial-layout).has-marquee main {
   padding: 176px var(--layout-gutter) 64px;
 }
 :where(body.editorial-layout) .post-nav { margin-top: 48px; padding-top: 24px; }
-:where(body.editorial-layout) footer { padding-block: 48px 32px; }
+:where(body.editorial-layout) footer { padding: 48px var(--side) 64px; }
+@media (max-width: 768px) {
+  :where(body.editorial-layout) footer { padding: 40px 20px 56px; }
+}
 :where(body.editorial-layout) .article-meta { letter-spacing: .08em; line-height: 1.6; margin-bottom: 20px; }
 :where(body.editorial-layout) .article-title { font-size: clamp(36px, 4vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -.025em; margin-bottom: 32px; text-wrap: balance; }
 :where(body.editorial-layout) .article-body { color: var(--reading-color); }
