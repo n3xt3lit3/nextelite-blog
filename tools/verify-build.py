@@ -132,6 +132,7 @@ for relpath in [
     "lang.js", "lang-toggle.css",
     "arkiv/index.html", "arkiv/2026.html",
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
+    "img/links-skool-icon.png", "img/links-nextelite-meme.jpg",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
 for d in ["img", "fonts", "share-cards"]:
@@ -421,15 +422,17 @@ check("All previews" not in links_page, "links: ingen All previews-knapp")
 check("preview-styles" not in links_page and "preview-styles" not in links_css,
       "links: ingen preview-styles-referanser")
 img_tags = re.findall(r"<img\b[^>]*>", links_page, flags=re.I)
-check(len(img_tags) == 1, "links: nøyaktig ett img-tag (profilavatar)",
+check(len(img_tags) == 3, "links: tre img-tag (avatar, Skool, meme)",
       f"fant {len(img_tags)}")
-check(bool(img_tags) and "links-avatar." in img_tags[0]
-      and 'alt="Nemine Steffensen"' in img_tags[0],
+check(any("links-avatar." in tag and 'alt="Nemine Steffensen"' in tag
+          for tag in img_tags),
       "links: profilavatar peker på img/links-avatar.*")
 card_html = "".join(re.findall(r'<a class="ps-link-card".*?</a>', links_page, flags=re.S))
-check("<img" not in card_html.lower(), "links: ingen foto på lenkekortene")
-check(card_html.count('class="ps-tile') == 7 and card_html.count("<svg") == 7,
-      "links: lenkekort bruker bare ikon-tiles og inline SVG")
+check('src="../img/links-skool-icon.png"' in card_html
+      and 'src="../img/links-nextelite-meme.jpg"' in card_html,
+      "links: APEX bruker Skool-logo og nextelite.no bruker meme")
+check(card_html.count('class="ps-tile') == 7 and card_html.count("<svg") == 5,
+      "links: 7 ikon-tiles, 5 inline SVG-plattformikoner")
 check("linktree" not in links_page.lower(), "links: ingen Linktree-branding")
 check("grok" not in links_page.lower() and "grok bot" not in links_page.lower(),
       "links: ingen Grok-ord")
@@ -497,7 +500,16 @@ for href, event, label in required_links:
           and label in links_page,
           f"links: {event} → {href}")
 check(links_page.count("data-umami-event=") == 9, "links: 9 Umami-klikk-events")
-check(card_html.count("<svg") == 7, "links: inline SVG-ikoner på de 7 plattformkortene")
+check(card_html.count("<svg") == 5,
+      "links: inline SVG-ikoner på YouTube, X, Instagram, TikTok, Facebook")
+check("M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" in links_page,
+      "links: offisiell X-logo path")
+check(os.path.exists(os.path.join(ROOT, "img/links-skool-icon.png"))
+      and "img/links-skool-icon.png" in links_page,
+      "links: img/links-skool-icon.png")
+check(os.path.exists(os.path.join(ROOT, "img/links-nextelite-meme.jpg"))
+      and "img/links-nextelite-meme.jpg" in links_page,
+      "links: img/links-nextelite-meme.jpg")
 check('aria-label="Del lenkeside"' in links_page
       and 'data-umami-event="links-share"' in links_page
       and 'type="button"' in links_page
