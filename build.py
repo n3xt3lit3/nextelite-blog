@@ -209,10 +209,15 @@ def write_out(relpath, content):
 
 def nav_html(variant, page, root=""):
     """Site-nav. variant: 'index' | 'vega'. page: 'home' | 'post' | 'arkiv'."""
+    links_href = f"{root}links/"
+    links_link = (
+        f'<a href="{links_href}" class="nav-link" data-no="lenker" data-en="links">lenker</a>'
+    )
     if variant == "vega":
         return f'''<nav>
   <div class="nav-left">
-    <a href="{root}index.html" class="nav-link" data-no="blogg" data-en="blog">blogg</a>
+    <a href="{root}index.html" class="nav-link nav-link-blog" data-no="blogg" data-en="blog">blogg</a>
+    {links_link}
   </div>
   <a href="{root}index.html" class="nav-logo">nextelite</a>
   <div class="nav-right">
@@ -234,7 +239,8 @@ def nav_html(variant, page, root=""):
     logo_href = "/" if page == "home" else f"{root}index.html"
     return f'''<nav>
   <div class="nav-left">
-    <a href="{blogg_href}" class="nav-link" data-no="blogg" data-en="blog">blogg</a>
+    <a href="{blogg_href}" class="nav-link nav-link-blog" data-no="blogg" data-en="blog">blogg</a>
+    {links_link}
   </div>
   <a href="{logo_href}" class="nav-logo">nextelite</a>
   <div class="nav-right">
