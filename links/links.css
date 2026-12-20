@@ -1,0 +1,351 @@
+/* /links/ — photo-free link-in-bio. Isolated from the live blog stylesheet. */
+
+:root {
+  --ps-bg: #fafafa;
+  --ps-card: #ffffff;
+  --ps-ink: #111111;
+  --ps-body: #1d1d1f;
+  --ps-muted: #595960;
+  --ps-line: #ececee;
+  --ps-tile: #f3f4f6;
+  --ps-white: #ffffff;
+  --ps-icon-apex: #5b4b8a;
+  --ps-icon-skool-s: #1b36a8;
+  --ps-icon-skool-k: #e13521;
+  --ps-icon-youtube: #ff0033;
+  --ps-icon-instagram: #c13584;
+  --ps-icon-facebook: #1877f2;
+  --ps-blog-micro: #ececee;
+  --ps-blog-overlay: linear-gradient(180deg, rgba(17, 17, 17, 0.08) 28%, rgba(17, 17, 17, 0.78) 100%);
+  --ps-shadow-soft: 0 2px 10px rgba(17, 17, 17, 0.04);
+  --ps-shadow-hover: 0 8px 22px rgba(17, 17, 17, 0.12);
+  --ps-radius-card: 18px;
+  --ps-radius-btn: 14px;
+  --ps-radius-tile: 12px;
+  --ps-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ps-touch: 44px;
+  --ps-col: 440px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ps-bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ps-bg);
+  color: var(--ps-body);
+  font-family: var(--ps-font);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+a.ps-btn,
+.ps-link-card,
+.ps-share {
+  min-height: var(--ps-touch);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ps-ink);
+  outline-offset: 3px;
+}
+
+.ps-skip {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 20;
+  background: var(--ps-ink);
+  color: var(--ps-white);
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.ps-skip:focus {
+  top: 12px;
+}
+
+.ps-page {
+  position: relative;
+  width: min(100%, 680px);
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+
+.ps-share {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--ps-line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ps-card);
+  color: var(--ps-ink);
+  box-shadow: var(--ps-shadow-soft);
+  cursor: pointer;
+}
+
+.ps-share svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ps-share-toast {
+  position: absolute;
+  top: 64px;
+  right: 16px;
+  z-index: 3;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--ps-ink);
+  color: var(--ps-white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ps-share-toast.is-on {
+  opacity: 1;
+}
+
+.ps-share-copy {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+}
+
+.ps-page--narrow {
+  width: min(100%, var(--ps-col));
+}
+
+.ps-micro {
+  margin: 0;
+  color: var(--ps-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.ps-display {
+  margin: 0;
+  color: var(--ps-ink);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.ps-avatar {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--ps-white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  background: var(--ps-tile);
+}
+
+.ps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--ps-radius-btn);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ps-btn--primary {
+  border: 0;
+  background: var(--ps-ink);
+  color: var(--ps-white);
+}
+
+.ps-btn--pill {
+  border-radius: 999px;
+}
+
+.ps-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.ps-tile {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--ps-radius-tile);
+  background: var(--ps-tile);
+  color: var(--ps-ink);
+  display: grid;
+  place-items: center;
+}
+
+.ps-tile svg {
+  width: 22px;
+  height: 22px;
+}
+
+.ps-tile--apex { color: var(--ps-icon-apex); }
+.ps-tile--youtube { color: var(--ps-icon-youtube); }
+.ps-tile--instagram { color: var(--ps-icon-instagram); }
+.ps-tile--facebook { color: var(--ps-icon-facebook); }
+
+.ps-card-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.ps-card-copy strong {
+  color: var(--ps-ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.ps-links-header {
+  text-align: center;
+  padding: 12px 0 20px;
+}
+
+.ps-links-header .ps-avatar {
+  margin: 0 auto 12px;
+}
+
+.ps-links-header h1 {
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.ps-handle {
+  margin: 0 0 8px;
+  color: var(--ps-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ps-bio {
+  margin: 0 auto 18px;
+  max-width: 28ch;
+  color: var(--ps-body);
+  font-size: 16px;
+}
+
+.ps-link-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--ps-card);
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius-card);
+  box-shadow: var(--ps-shadow-soft);
+}
+
+.ps-link-card--blog {
+  position: relative;
+  display: block;
+  min-height: 196px;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ps-white);
+  background: var(--ps-ink);
+}
+
+.ps-link-card--blog img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.ps-blog-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  min-height: 196px;
+  padding: 16px;
+  background: var(--ps-blog-overlay);
+}
+
+.ps-link-card--blog .ps-card-copy strong,
+.ps-blog-arrow {
+  color: var(--ps-white);
+}
+
+.ps-link-card--blog .ps-micro {
+  color: var(--ps-blog-micro);
+}
+
+.ps-blog-arrow {
+  margin-left: auto;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ps-link-card--blog:hover {
+  box-shadow: var(--ps-shadow-hover);
+}
+
+.ps-link-card--blog:hover img {
+  filter: brightness(1.04);
+}
+
+.ps-link-card--blog:focus-visible {
+  outline-color: var(--ps-white);
+}
+
+@media (min-width: 720px) {
+  .ps-page {
+    padding: 28px 24px 64px;
+  }
+
+  .ps-share {
+    top: 28px;
+    right: 24px;
+  }
+
+  .ps-share-toast {
+    top: 76px;
+    right: 24px;
+  }
+}

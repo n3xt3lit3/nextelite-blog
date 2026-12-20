@@ -8,6 +8,7 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - index.html         forsiden = nyeste post + post-nav (dagens semantikk)
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
+  - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post
   - sitemap.xml        alle poster + arkiv + boxing/medlemskap
   - feed.xml           RSS 2.0
 
@@ -25,6 +26,7 @@ inni samme element; assets/blog.js + blog.css bytter synlighet.
 """
 
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -471,6 +473,9 @@ def render_index_body(post, other):
             disclosure_pending = False
 
     use_chapter_index = m.get("entry_layout") == "chapter-index"
+    emit_chapter_nav = use_chapter_index and str(m.get("chapter_nav", "true")).strip().lower() not in (
+        "false", "no", "0"
+    )
     if use_chapter_index:
         numbers = [int(entry["number"]) for entry in m["_blocks"] if entry["type"] == "numbered-entry"]
         if len(numbers) != len(set(numbers)):
@@ -521,7 +526,7 @@ def render_index_body(post, other):
                     if following["type"] == "numbered-entry":
                         entries.append(following)
             index_html = ""
-            if entries:
+            if entries and emit_chapter_nav:
                 links = "".join(
                     f'<a href="#protocol-entry-{int(entry["number"]):02d}">'
                     f'<span>{int(entry["number"]):02d}</span>'
@@ -850,6 +855,28 @@ def build_index_page(posts, tpl):
     write_out("index.html", out)
 
 
+def links_css_content_hash():
+    """Short deterministic SHA-256 of links/links.css for cache-busting."""
+    css_path = os.path.join(ROOT, "links", "links.css")
+    with open(css_path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:8]
+
+
+def build_links_page(posts):
+    """Photo-free /links/ page. Newest-post CTA follows posts[0] after date sort."""
+    latest = posts[0]
+    tpl = read_template("links.html")
+    newest_href = f"../{latest['slug']}.html"
+    if "{{NEWEST_HREF}}" not in tpl:
+        sys.exit("templates/links.html: mangler {{NEWEST_HREF}}")
+    if "{{LINKS_CSS_HREF}}" not in tpl:
+        sys.exit("templates/links.html: mangler {{LINKS_CSS_HREF}}")
+    css_href = f"links.css?v={links_css_content_hash()}"
+    out = tpl.replace("{{NEWEST_HREF}}", attr(newest_href))
+    out = out.replace("{{LINKS_CSS_HREF}}", attr(css_href))
+    write_out(os.path.join("links", "index.html"), out)
+
+
 def arkiv_list_item(post, root="../"):
     title = bi_text(post.get("nav_title_no", post["title_no"]),
                     post.get("nav_title_en", post["title_en"]))
@@ -1056,6 +1083,7 @@ def main():
 
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
+    build_links_page(posts)
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")

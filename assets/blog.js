@@ -29,6 +29,9 @@
     document.querySelectorAll('[data-aria-no][data-aria-en]').forEach(function (el) {
       el.setAttribute('aria-label', el.getAttribute('data-aria-' + lang));
     });
+    document.querySelectorAll('[data-title-no][data-title-en]').forEach(function (el) {
+      el.setAttribute('title', el.getAttribute('data-title-' + lang));
+    });
 
     // sidebar promo CTA
     var sidebarCta = document.querySelector('[data-sidebar-cta]');
