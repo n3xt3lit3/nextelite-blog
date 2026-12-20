@@ -876,10 +876,10 @@ def blog_css_href():
 
 
 def apply_blog_css_href(html, template_name):
-    token = "{{BLOG_CSS_HREF}}"
-    if token not in html:
-        sys.exit(f"{template_name}: mangler {token}")
-    return html.replace(token, blog_css_href())
+    placeholder = "{{BLOG_CSS_HREF}}"
+    if placeholder not in html:
+        sys.exit(f"{template_name}: mangler {placeholder}")
+    return html.replace(placeholder, blog_css_href())
 
 
 def build_links_page(posts):
