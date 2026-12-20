@@ -623,13 +623,14 @@ footer .tagline {
    margin-top 16px (CEO-pek 260802 delta-2, "a little more spacing"):
    ett hakk paa footer-skala (12px padding + 16px matches base-scale).
    Alt 2 (Nemine 2026-12-20): sentrert magasin-footer. Ikonraden
-   balanseres midt under wordmark. */
+   balanseres midt under wordmark. Legal-teksten staar paa to
+   kompakte sentrerte linjer. */
 .footer-social-row {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 28px;
+  gap: 22px;
   margin-top: 0;
 }
 .footer-social-link {
@@ -660,15 +661,13 @@ footer .tagline {
   text-align: center;
 }
 .footer-legal--caps {
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 500;
-  line-height: 1.7;
+  line-height: 1.45;
 }
-@media (min-width: 960px) {
-  .footer-legal--caps {
-    white-space: nowrap;
-  }
+.footer-legal-line {
+  display: block;
 }
 .footer-legal-name {
   display: block;
@@ -719,14 +718,14 @@ footer {
 }
 
 footer.footer-magazine {
-  padding: 48px var(--side) 64px;
+  padding: 28px var(--side) 32px;
 }
 
 .footer-magazine-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 8px;
 }
 
 .footer-wordmark {
@@ -916,15 +915,12 @@ footer.footer-magazine {
 
   footer,
   footer.footer-magazine {
-    padding: 40px 20px 56px;
+    padding: 24px 20px 28px;
   }
 
   .footer-legal--caps {
     letter-spacing: 0.08em;
-    padding: 0 4px;
-    white-space: normal;
-    max-width: 22em;
-    text-wrap: balance;
+    padding: 0;
   }
 
   .desktop-lang {
@@ -1503,9 +1499,9 @@ body:where(.editorial-layout).has-marquee main {
   padding: 176px var(--layout-gutter) 64px;
 }
 :where(body.editorial-layout) .post-nav { margin-top: 48px; padding-top: 24px; }
-:where(body.editorial-layout) footer { padding: 48px var(--side) 64px; }
+:where(body.editorial-layout) footer { padding: 28px var(--side) 32px; }
 @media (max-width: 768px) {
-  :where(body.editorial-layout) footer { padding: 40px 20px 56px; }
+  :where(body.editorial-layout) footer { padding: 24px 20px 28px; }
 }
 :where(body.editorial-layout) .article-meta { letter-spacing: .08em; line-height: 1.6; margin-bottom: 20px; }
 :where(body.editorial-layout) .article-title { font-size: clamp(36px, 4vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -.025em; margin-bottom: 32px; text-wrap: balance; }
