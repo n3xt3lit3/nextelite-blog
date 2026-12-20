@@ -441,11 +441,22 @@ check('property="og:title"' in links_page and 'property="og:description"' in lin
       and 'property="og:url" content="https://nextelite.no/links/"' in links_page
       and 'property="og:type" content="website"' in links_page,
       "links: Open Graph metadata")
-check("Nemine Steffensen" in links_page and "@n3xt3lit3" in links_page
-      and "Blogger fra Vesterålen og Lofoten." in links_page
+header_html = ""
+header_match = re.search(r'<header class="ps-links-header">(.*?)</header>', links_page, flags=re.S)
+if header_match:
+    header_html = header_match.group(1)
+check("Nemine Steffensen" in links_page
       and 'class="ps-avatar"' in links_page
       and ">NE</div>" not in links_page,
-      "links: profilavatar, navn, handle og bio")
+      "links: profilavatar og navn")
+check('class="ps-handle"' not in header_html
+      and "@n3xt3lit3" not in header_html
+      and "NextElite" not in header_html
+      and "nextelite" not in header_html.lower(),
+      "links: ingen handle-linje eller NextElite i synlig toppheader")
+check('<p class="ps-bio">fra Vesterålen &lt;33</p>' in links_page
+      and "Blogger fra Vesterålen og Lofoten." not in header_html,
+      "links: bio er fra Vesterålen &lt;33")
 check("https://umami-alpha-gilt.vercel.app/script.js" in links_page
       and 'data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"' in links_page,
       "links: Umami-script")
