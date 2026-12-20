@@ -8,6 +8,7 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - index.html         forsiden = nyeste post + post-nav (dagens semantikk)
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
+  - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post
   - sitemap.xml        alle poster + arkiv + boxing/medlemskap
   - feed.xml           RSS 2.0
 
@@ -850,6 +851,17 @@ def build_index_page(posts, tpl):
     write_out("index.html", out)
 
 
+def build_links_page(posts):
+    """Photo-free /links/ page. Newest-post CTA follows posts[0] after date sort."""
+    latest = posts[0]
+    tpl = read_template("links.html")
+    newest_href = f"../{latest['slug']}.html"
+    if "{{NEWEST_HREF}}" not in tpl:
+        sys.exit("templates/links.html: mangler {{NEWEST_HREF}}")
+    write_out(os.path.join("links", "index.html"),
+              tpl.replace("{{NEWEST_HREF}}", attr(newest_href)))
+
+
 def arkiv_list_item(post, root="../"):
     title = bi_text(post.get("nav_title_no", post["title_no"]),
                     post.get("nav_title_en", post["title_en"]))
@@ -1056,6 +1068,7 @@ def main():
 
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
+    build_links_page(posts)
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")
