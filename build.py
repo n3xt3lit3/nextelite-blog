@@ -471,6 +471,9 @@ def render_index_body(post, other):
             disclosure_pending = False
 
     use_chapter_index = m.get("entry_layout") == "chapter-index"
+    emit_chapter_nav = use_chapter_index and str(m.get("chapter_nav", "true")).strip().lower() not in (
+        "false", "no", "0"
+    )
     if use_chapter_index:
         numbers = [int(entry["number"]) for entry in m["_blocks"] if entry["type"] == "numbered-entry"]
         if len(numbers) != len(set(numbers)):
@@ -521,7 +524,7 @@ def render_index_body(post, other):
                     if following["type"] == "numbered-entry":
                         entries.append(following)
             index_html = ""
-            if entries:
+            if entries and emit_chapter_nav:
                 links = "".join(
                     f'<a href="#protocol-entry-{int(entry["number"]):02d}">'
                     f'<span>{int(entry["number"]):02d}</span>'
