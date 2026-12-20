@@ -32,7 +32,7 @@
 <!-- generert av build.py — rediger content/posts/, ikke denne fila -->
 <link rel="stylesheet" href="assets/ds/design-tokens.css">
 <link rel="stylesheet" href="assets/ds/nextelite-base.css">
-<link rel="stylesheet" href="assets/blog.css?v=footer-icons-20261220">
+<link rel="stylesheet" href="{{BLOG_CSS_HREF}}">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,8 +76,10 @@
 {{SIDEBAR_PLAYLIST}}
 </div>
 
-<footer>
-  <div class="footer-social-row">
+<footer class="footer-magazine">
+  <div class="footer-magazine-inner">
+    <a class="footer-wordmark" href="/">nextelite</a>
+    <div class="footer-social-row">
     <a class="footer-social-link" href="https://x.com/N3XT3LIT3" target="_blank" rel="noopener noreferrer" aria-label="Følg NextElite på X" title="Følg NextElite på X" data-aria-no="Følg NextElite på X" data-aria-en="Follow NextElite on X" data-title-no="Følg NextElite på X" data-title-en="Follow NextElite on X">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
     </a>
@@ -100,9 +102,8 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l1.92-1.92a5 5 0 0 0-7.07-7.07l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.54-.54L4.54 12.38a5 5 0 0 0 7.07 7.07l1.2-1.2"/></svg>
     </a>
   </div>
-  <p class="footer-legal">
-    <span class="footer-legal-name">Neminee Steffensen ENK · org.nr. 926 490 486</span>
-  </p>
+    <p class="footer-legal footer-legal--caps">© 2026 NEMINEE STEFFENSEN ENK · ORG.NR. 926 490 486 · VESTERÅLEN</p>
+  </div>
 </footer>
 
 <script src="assets/blog.js?v=footer-icons-20261220" defer></script>
