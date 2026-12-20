@@ -131,6 +131,7 @@ for relpath in [
     "CNAME", "robots.txt", "sitemap.xml", "feed.xml",
     "lang.js", "lang-toggle.css",
     "arkiv/index.html", "arkiv/2026.html",
+    "links/index.html", "links/links.css", "img/links-avatar.jpg",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
 for d in ["img", "fonts", "share-cards"]:
@@ -398,6 +399,114 @@ try:
     check(f"{SITE}/pakken-kom" in links, "feed: nyeste post i feed")
 except ET.ParseError as e:
     check(False, "feed.xml parser", str(e))
+
+# ── (f) /links/ produksjonsside ────────────────
+
+print("(f) /links/ lenkeside")
+links_page = read("links/index.html")
+links_css = read("links/links.css")
+avatar_candidates = [
+    path for path in ("img/links-avatar.jpg", "img/links-avatar.webp")
+    if os.path.exists(os.path.join(ROOT, path))
+]
+check(len(avatar_candidates) == 1, "links: ett profilbilde img/links-avatar.*",
+      f"fant {avatar_candidates}")
+if avatar_candidates:
+    avatar_path = os.path.join(ROOT, avatar_candidates[0])
+    avatar_size = os.path.getsize(avatar_path)
+    check(avatar_size < 150 * 1024, "links: profilbilde under 150 KB",
+          f"{avatar_size} bytes")
+check("noindex" not in links_page.lower(), "links: ingen noindex")
+check("All previews" not in links_page, "links: ingen All previews-knapp")
+check("preview-styles" not in links_page and "preview-styles" not in links_css,
+      "links: ingen preview-styles-referanser")
+img_tags = re.findall(r"<img\b[^>]*>", links_page, flags=re.I)
+check(len(img_tags) == 1, "links: nøyaktig ett img-tag (profilavatar)",
+      f"fant {len(img_tags)}")
+check(bool(img_tags) and "links-avatar." in img_tags[0]
+      and 'alt="Nemine Steffensen"' in img_tags[0],
+      "links: profilavatar peker på img/links-avatar.*")
+card_html = "".join(re.findall(r'<a class="ps-link-card".*?</a>', links_page, flags=re.S))
+check("<img" not in card_html.lower(), "links: ingen foto på lenkekortene")
+check(card_html.count('class="ps-tile') == 7 and card_html.count("<svg") == 7,
+      "links: lenkekort bruker bare ikon-tiles og inline SVG")
+check("linktree" not in links_page.lower(), "links: ingen Linktree-branding")
+check("grok" not in links_page.lower() and "grok bot" not in links_page.lower(),
+      "links: ingen Grok-ord")
+check('rel="canonical" href="https://nextelite.no/links/"' in links_page,
+      "links: canonical https://nextelite.no/links/")
+check("<title>Nemine Steffensen — NextElite</title>" in links_page,
+      "links: produksjonstittel")
+check('property="og:title"' in links_page and 'property="og:description"' in links_page
+      and 'property="og:url" content="https://nextelite.no/links/"' in links_page
+      and 'property="og:type" content="website"' in links_page,
+      "links: Open Graph metadata")
+header_html = ""
+header_match = re.search(r'<header class="ps-links-header">(.*?)</header>', links_page, flags=re.S)
+if header_match:
+    header_html = header_match.group(1)
+check("Nemine Steffensen" in links_page
+      and 'class="ps-avatar"' in links_page
+      and ">NE</div>" not in links_page,
+      "links: profilavatar og navn")
+check('class="ps-handle"' not in header_html
+      and "@n3xt3lit3" not in header_html
+      and "NextElite" not in header_html
+      and "nextelite" not in header_html.lower(),
+      "links: ingen handle-linje eller NextElite i synlig toppheader")
+check('<p class="ps-bio">fra Vesterålen &lt;33</p>' in links_page
+      and "Blogger fra Vesterålen og Lofoten." not in header_html,
+      "links: bio er fra Vesterålen &lt;33")
+check("https://umami-alpha-gilt.vercel.app/script.js" in links_page
+      and 'data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"' in links_page,
+      "links: Umami-script")
+check("#fafafa" in links_css.lower() and "#ffffff" in links_css.lower()
+      and "#f3f4f6" in links_css.lower() and "18px" in links_css,
+      "links: godkjent bakgrunn, kort, tiles og 18px radius")
+
+published = []
+for fname in sorted(os.listdir(POSTS_DIR)):
+    if not fname.endswith(".md"):
+        continue
+    post_path = os.path.join(POSTS_DIR, fname)
+    if _is_draft(post_path):
+        continue
+    body = open(post_path, encoding="utf-8").read()
+    slug = re.search(r"^slug: (.+)$", body, re.M).group(1)
+    date = re.search(r"^date: (.+)$", body, re.M).group(1)
+    published.append((date, slug))
+published.sort(reverse=True)
+newest_slug = published[0][1]
+check(f'href="../{newest_slug}.html"' in links_page
+      and 'data-umami-event="links-newest"' in links_page
+      and "Nyeste innlegg" in links_page,
+      f"links: Nyeste innlegg peker på {newest_slug}")
+
+required_links = [
+    ("https://nextelite.no/", "links-blog", "nextelite.no"),
+    ("https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589",
+     "links-apex", "APEX"),
+    ("https://www.youtube.com/@n3xt3lit3", "links-youtube", "YouTube"),
+    ("https://x.com/N3XT3LIT3", "links-x", ">X<"),
+    ("https://www.instagram.com/neminesteffensen/", "links-instagram", "Instagram"),
+    ("https://www.tiktok.com/@n3xt3lit3", "links-tiktok", "TikTok"),
+    ("https://www.facebook.com/nemines/", "links-facebook", "Facebook"),
+]
+for href, event, label in required_links:
+    check(f'href="{href}"' in links_page and f'data-umami-event="{event}"' in links_page
+          and label in links_page,
+          f"links: {event} → {href}")
+check(links_page.count("data-umami-event=") == 9, "links: 9 Umami-klikk-events")
+check(card_html.count("<svg") == 7, "links: inline SVG-ikoner på de 7 plattformkortene")
+check('aria-label="Del lenkeside"' in links_page
+      and 'data-umami-event="links-share"' in links_page
+      and 'type="button"' in links_page
+      and "navigator.share" in links_page
+      and "https://nextelite.no/links/" in links_page
+      and "Kopiert" in links_page
+      and 'role="status"' in links_page
+      and 'aria-live="polite"' in links_page,
+      "links: del-knapp, navigator.share og Kopiert-bekreftelse")
 
 # ── resultat ───────────────────────────────────
 
