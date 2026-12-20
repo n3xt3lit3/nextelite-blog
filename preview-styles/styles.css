@@ -264,11 +264,12 @@ a.ps-btn,
 }
 
 .ps-hero--bleed {
-  margin: 0 0 0;
+  margin: 0 -16px 0;
 }
 
 .ps-hero--bleed img {
   height: min(62vw, 340px);
+  border-radius: 0;
 }
 
 .ps-sheet {
@@ -457,10 +458,8 @@ a.ps-btn,
 }
 
 .ps-subrow {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: flex-start;
+  display: grid;
+  gap: 8px;
   margin: 10px 0 14px;
 }
 
@@ -473,6 +472,7 @@ a.ps-btn,
 .ps-readtime {
   display: inline-flex;
   align-items: center;
+  justify-self: end;
   gap: 6px;
   color: var(--ps-muted);
   font-size: 13px;
@@ -680,6 +680,7 @@ a.ps-btn,
   }
 
   .ps-hero,
+  .ps-hero--bleed,
   .ps-b-hero {
     margin-left: 0;
     margin-right: 0;
