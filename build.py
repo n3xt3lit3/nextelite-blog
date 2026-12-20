@@ -827,6 +827,7 @@ def build_post_page(post, other, tpl, latest):
     }
     for k, v in repl.items():
         out = out.replace(k, v)
+    out = apply_blog_css_href(out, "templates/post.html")
     write_out(f"{post['slug']}.html", out)
 
 
@@ -852,6 +853,7 @@ def build_index_page(posts, tpl):
     out = tpl
     for k, v in repl.items():
         out = out.replace(k, v)
+    out = apply_blog_css_href(out, "templates/index.html")
     write_out("index.html", out)
 
 
@@ -860,6 +862,24 @@ def links_css_content_hash():
     css_path = os.path.join(ROOT, "links", "links.css")
     with open(css_path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()[:8]
+
+
+def blog_css_content_hash():
+    """Short deterministic SHA-256 of assets/blog.css for cache-busting."""
+    css_path = os.path.join(ROOT, "assets", "blog.css")
+    with open(css_path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:8]
+
+
+def blog_css_href():
+    return f"assets/blog.css?v={blog_css_content_hash()}"
+
+
+def apply_blog_css_href(html, template_name):
+    token = "{{BLOG_CSS_HREF}}"
+    if token not in html:
+        sys.exit(f"{template_name}: mangler {token}")
+    return html.replace(token, blog_css_href())
 
 
 def build_links_page(posts):
@@ -912,6 +932,7 @@ def build_arkiv_pages(posts, tpl):
     out = tpl
     for k, v in repl.items():
         out = out.replace(k, v)
+    out = apply_blog_css_href(out, "templates/arkiv.html")
     write_out(os.path.join("arkiv", "index.html"), out)
 
     # arkiv/<år>.html
@@ -931,6 +952,7 @@ def build_arkiv_pages(posts, tpl):
         out = tpl
         for k, v in repl.items():
             out = out.replace(k, v)
+        out = apply_blog_css_href(out, "templates/arkiv.html")
         write_out(os.path.join("arkiv", f"{y}.html"), out)
 
 
