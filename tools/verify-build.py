@@ -544,14 +544,18 @@ blog_pages = [
     ("arkiv/index.html", "../assets/blog.css"),
     ("arkiv/2026.html", "../assets/blog.css"),
 ]
-legal_line = "© 2026 NEMINEE STEFFENSEN ENK · ORG.NR. 926 490 486 · VESTERÅLEN"
+legal_line_1 = '<span class="footer-legal-line">© 2026 NEMINEE STEFFENSEN ENK</span>'
+legal_line_2 = '<span class="footer-legal-line">ORG.NR. 926 490 486 · VESTERÅLEN</span>'
 for relpath, css_prefix in blog_pages:
     page = read(relpath)
     check(f'href="{css_prefix}?v={blog_css_hash}"' in page,
           f"{relpath}: blog.css cache-bust ?v={blog_css_hash}")
     check('class="footer-magazine"' in page
           and 'class="footer-wordmark"' in page
-          and legal_line in page
+          and 'class="footer-legal footer-legal--caps"' in page
+          and legal_line_1 in page
+          and legal_line_2 in page
+          and "ENK · ORG.NR." not in page
           and 'href="https://x.com/N3XT3LIT3"' in page
           and 'href="https://www.youtube.com/@n3xt3lit3"' in page
           and 'href="https://www.instagram.com/neminesteffensen/"' in page
@@ -560,6 +564,10 @@ for relpath, css_prefix in blog_pages:
           and "skool.com/apex-crypto-community" in page
           and 'aria-label="Alle lenker"' in page,
           f"{relpath}: Alt 2 magasin-footer")
+blog_css = read("assets/blog.css")
+check(".footer-legal-line" in blog_css
+      and "white-space: nowrap" not in blog_css.split(".footer-legal--caps", 1)[-1][:400],
+      "blog.css: to-linjers legal uten nowrap-pyramide")
 check(not os.path.exists(os.path.join(ROOT, "preview-styles", "footer-options.html")),
       "preview-styles/footer-options.html er slettet")
 
