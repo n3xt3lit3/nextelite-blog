@@ -2,11 +2,31 @@
   "use strict";
 
   var data = window.NEMINEE_PORTFOLIO;
-  if (!data || !data.categories) {
+  if (!data || !data.categories || !data.plates) {
     return;
   }
 
-  var categories = data.categories;
+  var platesById = {};
+  data.plates.forEach(function (plate) {
+    platesById[plate.id] = plate;
+  });
+
+  var categories = data.categories.map(function (category) {
+    return {
+      id: category.id,
+      label: category.label,
+      cover: platesById[category.coverId],
+      spreads: category.spreads.map(function (spread) {
+        return {
+          id: spread.id,
+          plates: spread.plates.map(function (plateId) {
+            return platesById[plateId];
+          })
+        };
+      })
+    };
+  });
+
   var grid = document.getElementById("nm-grid");
   var viewer = document.getElementById("nm-viewer");
   var spreadEl = document.getElementById("nm-spread");
@@ -49,108 +69,40 @@
       .replace(/"/g, "&quot;");
   }
 
-  function templateMarkup(item) {
-    var kicker = escapeHtml(item.kicker);
-    var title = escapeHtml(item.title);
-    var meta = escapeHtml(item.meta);
-    var line = escapeHtml(item.line);
-    var t = item.template;
-
-    if (t === "monde-split") {
+  function wellMarkup(item) {
+    if (item.imageUrl) {
+      var fitClass = item.fit === "contain" ? " nm-plate__photo--contain" : "";
       return (
-        '<div class="nm-split">' +
-          '<div class="nm-split__top"><p class="nm-display">' + title + "</p></div>" +
-          '<div class="nm-split__bot"><p class="nm-kicker">' + kicker + '</p><p class="nm-line">' + line + "</p><p class=\"nm-meta\">" + meta + "</p></div>" +
+        '<div class="nm-well">' +
+          '<img class="nm-plate__photo' + fitClass + '" src="' + escapeHtml(item.imageUrl) +
+          '" alt="' + escapeHtml(item.alt || item.title || "Neminee plate") + '">' +
         "</div>"
       );
     }
-
-    if (t === "uomo-masthead" || t === "edit-coral") {
-      return (
-        '<div class="nm-field" aria-hidden="true"></div>' +
-        '<div class="nm-mast"><p class="nm-kicker">' + kicker + '</p><p class="nm-display">' + title + '</p><p class="nm-meta">' + meta + "</p></div>"
-      );
+    if (item.theme === "m-monde" || item.theme === "uomo-blush") {
+      return '<div class="nm-well nm-well--type"><p class="nm-mono" aria-hidden="true">N</p></div>';
     }
-
-    if (t === "uomo-column" || t === "edit-rule") {
-      return (
-        '<div class="nm-col" aria-hidden="true"></div>' +
-        '<div class="nm-stack"><p class="nm-kicker">' + kicker + '</p><p class="nm-display">' + title + '</p><p class="nm-meta">' + meta + "</p></div>"
-      );
+    if (item.theme === "gallery-serif") {
+      return '<div class="nm-well nm-well--serif" aria-hidden="true"></div>';
     }
-
-    if (t === "uomo-band" || t === "edit-caption") {
-      return (
-        '<div class="nm-band" aria-hidden="true"></div>' +
-        '<div class="nm-body"><p class="nm-kicker">' + kicker + '</p><p class="nm-display">' + title + '</p><p class="nm-line">' + line + '</p><p class="nm-meta">' + meta + "</p></div>"
-      );
-    }
-
-    if (t === "art-grid") {
-      return (
-        '<p class="nm-kicker">' + kicker + "</p>" +
-        '<div class="nm-cells" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +
-        '<p class="nm-display">' + title + '</p><p class="nm-meta">' + meta + "</p>"
-      );
-    }
-
-    if (t === "art-line") {
-      return (
-        '<p class="nm-kicker">' + kicker + "</p>" +
-        '<div class="nm-rule" aria-hidden="true"></div>' +
-        '<p class="nm-display">' + title + '</p><p class="nm-meta">' + meta + "</p>"
-      );
-    }
-
-    if (t === "film-bars" || t === "film-still") {
-      return (
-        '<div class="nm-bar-top" aria-hidden="true"></div>' +
-        '<div class="nm-gate"><p class="nm-kicker">' + kicker + '</p><p class="nm-display">' + title + '</p><p class="nm-meta">' + meta + "</p></div>" +
-        '<div class="nm-bar-bot" aria-hidden="true"></div>'
-      );
-    }
-
-    if (t === "art-type" || t === "monde-n") {
-      return (
-        '<p class="nm-kicker">' + kicker + "</p>" +
-        '<p class="nm-mono" aria-hidden="true">N</p>' +
-        '<div><p class="nm-display">' + title + '</p><p class="nm-line">' + line + '</p><p class="nm-meta">' + meta + "</p></div>"
-      );
-    }
-
-    if (t === "edit-stack") {
-      return (
-        '<p class="nm-kicker">' + kicker + "</p>" +
-        '<p class="nm-display">' + title + "</p>" +
-        '<p class="nm-display">' + title + "</p>" +
-        '<p class="nm-meta">' + meta + "</p>"
-      );
-    }
-
-    return (
-      '<p class="nm-kicker">' + kicker + "</p>" +
-      '<p class="nm-display">' + title + "</p>" +
-      '<p class="nm-line">' + line + "</p>" +
-      '<p class="nm-meta">' + meta + "</p>"
-    );
+    return '<div class="nm-well nm-well--tone" aria-hidden="true"></div>';
   }
 
   function plateNode(item, extraClass) {
     var figure = document.createElement("figure");
-    figure.className = "nm-plate nm-tpl-" + item.template + (extraClass ? " " + extraClass : "");
-
-    if (item.image) {
-      var img = document.createElement("img");
-      img.className = "nm-plate__photo" + (item.fit === "contain" ? " nm-plate__photo--contain" : "");
-      img.src = item.image;
-      img.alt = item.alt || item.title || "Neminee plate";
-      figure.appendChild(img);
-      return figure;
-    }
+    figure.className = "nm-plate nm-theme-" + item.theme + " nm-palette-" + item.palette +
+      " nm-font-" + item.fontPair + (extraClass ? " " + extraClass : "");
 
     var art = document.createElement("div");
     art.className = "nm-plate__art";
-    art.innerHTML = templateMarkup(item);
+    art.innerHTML =
+      '<p class="nm-kicker">' + escapeHtml(item.issue) + " · " + escapeHtml(item.subtitle) + "</p>" +
+      '<p class="nm-masthead">' + escapeHtml(item.masthead) + "</p>" +
+      wellMarkup(item) +
+      '<div class="nm-footline">' +
+        '<p class="nm-display">' + escapeHtml(item.title) + "</p>" +
+        '<p class="nm-meta">' + escapeHtml(item.category.toUpperCase()) + " · " + escapeHtml(item.issue) + "</p>" +
+      "</div>";
     figure.appendChild(art);
     figure.setAttribute("role", "img");
     figure.setAttribute("aria-label", item.alt || item.title || "Neminee plate");

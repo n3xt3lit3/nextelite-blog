@@ -1,0 +1,987 @@
+{
+  "brand": "NEMINEE",
+  "plates": [
+    {
+      "id": "posters-cover",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "EDITION 01",
+      "subtitle": "TEMPLATE EXAMPLE",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee poster template example, edition 01"
+    },
+    {
+      "id": "posters-01-a",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "EDITION 01",
+      "subtitle": "TEMPLATE EXAMPLE",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee poster template example, edition 01, plate A"
+    },
+    {
+      "id": "posters-01-b",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "N",
+      "title": "STUDIO PLATE",
+      "subtitle": "READY FOR PORTRAIT",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee poster template example, edition 01, plate B"
+    },
+    {
+      "id": "posters-02-a",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "EDITION 02",
+      "subtitle": "PINK RULE",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee poster, edition 02, plate A"
+    },
+    {
+      "id": "posters-02-b",
+      "category": "posters",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "N° 02",
+      "subtitle": "NIGHT PRESS",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee poster, edition 02, plate B"
+    },
+    {
+      "id": "posters-03-a",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "EDITION 03",
+      "subtitle": "WHITE MOUNT",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee poster, edition 03, plate A"
+    },
+    {
+      "id": "posters-03-b",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "N",
+      "title": "MONOGRAM",
+      "subtitle": "STUDIO MARK",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee poster, edition 03, plate B"
+    },
+    {
+      "id": "posters-04-a",
+      "category": "posters",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "N° 04",
+      "subtitle": "BLACK FIELD",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee poster, edition 04, plate A"
+    },
+    {
+      "id": "posters-04-b",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "EDITION 04",
+      "subtitle": "CUT PAGE",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee poster, edition 04, plate B"
+    },
+    {
+      "id": "posters-05-a",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "EDITION 05",
+      "subtitle": "LAST FORM",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee poster, edition 05, plate A"
+    },
+    {
+      "id": "posters-05-b",
+      "category": "posters",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ARCHIVE",
+      "subtitle": "STUDIO CLOSE",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee poster, edition 05, plate B"
+    },
+    {
+      "id": "artwork-cover",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "WORK 01",
+      "subtitle": "TEMPLATE EXAMPLE",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee gallery poster template example"
+    },
+    {
+      "id": "artwork-01-a",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "WORK 01",
+      "subtitle": "TEMPLATE EXAMPLE",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee gallery poster template example, plate A"
+    },
+    {
+      "id": "artwork-01-b",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "IVORY MOUNT",
+      "subtitle": "GALLERY FRAME",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee gallery plate, work 01, plate B"
+    },
+    {
+      "id": "artwork-02-a",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "WORK 02",
+      "subtitle": "QUIET FIELD",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee artwork, work 02, plate A"
+    },
+    {
+      "id": "artwork-02-b",
+      "category": "artwork",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "N",
+      "title": "MARK",
+      "subtitle": "MONOGRAM STUDY",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee artwork, work 02, plate B"
+    },
+    {
+      "id": "artwork-03-a",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "WORK 03",
+      "subtitle": "MEASURED GRID",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee artwork, work 03, plate A"
+    },
+    {
+      "id": "artwork-03-b",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "WORK 03",
+      "subtitle": "GALLERY EDGE",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee artwork, work 03, plate B"
+    },
+    {
+      "id": "artwork-04-a",
+      "category": "artwork",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "WORK 04",
+      "subtitle": "HAIRLINE",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee artwork, work 04, plate A"
+    },
+    {
+      "id": "artwork-04-b",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "TONE",
+      "subtitle": "WARM IVORY",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee artwork, work 04, plate B"
+    },
+    {
+      "id": "artwork-05-a",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "WORK 05",
+      "subtitle": "SET IN TYPE",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee artwork, work 05, plate A"
+    },
+    {
+      "id": "artwork-05-b",
+      "category": "artwork",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "CLOSE",
+      "subtitle": "LAST MEASURE",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee artwork, work 05, plate B"
+    },
+    {
+      "id": "editorial-cover",
+      "category": "editorial",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 01",
+      "subtitle": "TEMPLATE EXAMPLE",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee editorial gallery template example"
+    },
+    {
+      "id": "editorial-01-a",
+      "category": "editorial",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 01",
+      "subtitle": "TEMPLATE EXAMPLE",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee editorial gallery template example, plate A"
+    },
+    {
+      "id": "editorial-01-b",
+      "category": "editorial",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "FOLIO",
+      "subtitle": "LOWER THIRD",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee editorial plate, issue 01, plate B"
+    },
+    {
+      "id": "editorial-02-a",
+      "category": "editorial",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 02",
+      "subtitle": "COLUMN RULE",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee editorial, issue 02, plate A"
+    },
+    {
+      "id": "editorial-02-b",
+      "category": "editorial",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "INDEX",
+      "subtitle": "STACKED LINE",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee editorial, issue 02, plate B"
+    },
+    {
+      "id": "editorial-03-a",
+      "category": "editorial",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 03",
+      "subtitle": "CAPTION BAND",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee editorial, issue 03, plate A"
+    },
+    {
+      "id": "editorial-03-b",
+      "category": "editorial",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "03",
+      "subtitle": "TONAL FRAME",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee editorial, issue 03, plate B"
+    },
+    {
+      "id": "editorial-04-a",
+      "category": "editorial",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 04",
+      "subtitle": "NIGHT FOLIO",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee editorial, issue 04, plate A"
+    },
+    {
+      "id": "editorial-04-b",
+      "category": "editorial",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 04",
+      "subtitle": "CORAL MASTHEAD",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee editorial, issue 04, plate B"
+    },
+    {
+      "id": "editorial-05-a",
+      "category": "editorial",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 05",
+      "subtitle": "CLOSING LINE",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee editorial, issue 05, plate A"
+    },
+    {
+      "id": "editorial-05-b",
+      "category": "editorial",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "END",
+      "subtitle": "LAST COLUMN",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee editorial, issue 05, plate B"
+    },
+    {
+      "id": "covers-cover",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "COVER 01",
+      "subtitle": "TEMPLATE EXAMPLE",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee cover template example"
+    },
+    {
+      "id": "covers-01-a",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "COVER 01",
+      "subtitle": "TEMPLATE EXAMPLE",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee cover template example, plate A"
+    },
+    {
+      "id": "covers-01-b",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "COVER 01",
+      "subtitle": "2-UP SPREAD",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee cover template example, plate B"
+    },
+    {
+      "id": "covers-02-a",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "COVER 02",
+      "subtitle": "ARCHITECTURAL",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee cover 02, plate A"
+    },
+    {
+      "id": "covers-02-b",
+      "category": "covers",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "02",
+      "subtitle": "TONAL BAND",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee cover 02, plate B"
+    },
+    {
+      "id": "covers-03-a",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "COVER 03",
+      "subtitle": "IVORY GROUND",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee cover 03, plate A"
+    },
+    {
+      "id": "covers-03-b",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "COVER 03",
+      "subtitle": "MASTHEAD",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee cover 03, plate B"
+    },
+    {
+      "id": "covers-04-a",
+      "category": "covers",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "04",
+      "subtitle": "FOLIO MARK",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee cover 04, plate A"
+    },
+    {
+      "id": "covers-04-b",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "COVER 04",
+      "subtitle": "STONE FRAME",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee cover 04, plate B"
+    },
+    {
+      "id": "covers-05-a",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "COVER 05",
+      "subtitle": "LAST BAND",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee cover 05, plate A"
+    },
+    {
+      "id": "covers-05-b",
+      "category": "covers",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "05",
+      "subtitle": "CLOSING COVER",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee cover 05, plate B"
+    },
+    {
+      "id": "film-cover",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "REEL 01",
+      "subtitle": "TEMPLATE EXAMPLE",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee film plate template example"
+    },
+    {
+      "id": "film-01-a",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "REEL 01",
+      "subtitle": "TEMPLATE EXAMPLE",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee film plate template example, plate A"
+    },
+    {
+      "id": "film-01-b",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "SCENE 01",
+      "subtitle": "SLATE",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee film, reel 01, plate B"
+    },
+    {
+      "id": "film-02-a",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "REEL 02",
+      "subtitle": "GATE",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee film, reel 02, plate A"
+    },
+    {
+      "id": "film-02-b",
+      "category": "film",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "STILL",
+      "subtitle": "FRAME HOLD",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee film, reel 02, plate B"
+    },
+    {
+      "id": "film-03-a",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "REEL 03",
+      "subtitle": "END CARD",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee film, reel 03, plate A"
+    },
+    {
+      "id": "film-03-b",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "REEL 03",
+      "subtitle": "WIDE GATE",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee film, reel 03, plate B"
+    },
+    {
+      "id": "film-04-a",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "SCENE 04",
+      "subtitle": "TAKE MARK",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee film, reel 04, plate A"
+    },
+    {
+      "id": "film-04-b",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "REEL 04",
+      "subtitle": "INNER GATE",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee film, reel 04, plate B"
+    },
+    {
+      "id": "film-05-a",
+      "category": "film",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "REEL 05",
+      "subtitle": "LAST STILL",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee film, reel 05, plate A"
+    },
+    {
+      "id": "film-05-b",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "CLOSE",
+      "subtitle": "STUDIO CARD",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee film, reel 05, plate B"
+    }
+  ],
+  "categories": [
+    {
+      "id": "posters",
+      "label": "POSTERS",
+      "coverId": "posters-cover",
+      "spreads": [
+        {
+          "id": "posters-01",
+          "plates": [
+            "posters-01-a",
+            "posters-01-b"
+          ]
+        },
+        {
+          "id": "posters-02",
+          "plates": [
+            "posters-02-a",
+            "posters-02-b"
+          ]
+        },
+        {
+          "id": "posters-03",
+          "plates": [
+            "posters-03-a",
+            "posters-03-b"
+          ]
+        },
+        {
+          "id": "posters-04",
+          "plates": [
+            "posters-04-a",
+            "posters-04-b"
+          ]
+        },
+        {
+          "id": "posters-05",
+          "plates": [
+            "posters-05-a",
+            "posters-05-b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artwork",
+      "label": "ARTWORK",
+      "coverId": "artwork-cover",
+      "spreads": [
+        {
+          "id": "artwork-01",
+          "plates": [
+            "artwork-01-a",
+            "artwork-01-b"
+          ]
+        },
+        {
+          "id": "artwork-02",
+          "plates": [
+            "artwork-02-a",
+            "artwork-02-b"
+          ]
+        },
+        {
+          "id": "artwork-03",
+          "plates": [
+            "artwork-03-a",
+            "artwork-03-b"
+          ]
+        },
+        {
+          "id": "artwork-04",
+          "plates": [
+            "artwork-04-a",
+            "artwork-04-b"
+          ]
+        },
+        {
+          "id": "artwork-05",
+          "plates": [
+            "artwork-05-a",
+            "artwork-05-b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "editorial",
+      "label": "EDITORIAL",
+      "coverId": "editorial-cover",
+      "spreads": [
+        {
+          "id": "editorial-01",
+          "plates": [
+            "editorial-01-a",
+            "editorial-01-b"
+          ]
+        },
+        {
+          "id": "editorial-02",
+          "plates": [
+            "editorial-02-a",
+            "editorial-02-b"
+          ]
+        },
+        {
+          "id": "editorial-03",
+          "plates": [
+            "editorial-03-a",
+            "editorial-03-b"
+          ]
+        },
+        {
+          "id": "editorial-04",
+          "plates": [
+            "editorial-04-a",
+            "editorial-04-b"
+          ]
+        },
+        {
+          "id": "editorial-05",
+          "plates": [
+            "editorial-05-a",
+            "editorial-05-b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "covers",
+      "label": "COVERS",
+      "coverId": "covers-cover",
+      "spreads": [
+        {
+          "id": "covers-01",
+          "plates": [
+            "covers-01-a",
+            "covers-01-b"
+          ]
+        },
+        {
+          "id": "covers-02",
+          "plates": [
+            "covers-02-a",
+            "covers-02-b"
+          ]
+        },
+        {
+          "id": "covers-03",
+          "plates": [
+            "covers-03-a",
+            "covers-03-b"
+          ]
+        },
+        {
+          "id": "covers-04",
+          "plates": [
+            "covers-04-a",
+            "covers-04-b"
+          ]
+        },
+        {
+          "id": "covers-05",
+          "plates": [
+            "covers-05-a",
+            "covers-05-b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "label": "FILM",
+      "coverId": "film-cover",
+      "spreads": [
+        {
+          "id": "film-01",
+          "plates": [
+            "film-01-a",
+            "film-01-b"
+          ]
+        },
+        {
+          "id": "film-02",
+          "plates": [
+            "film-02-a",
+            "film-02-b"
+          ]
+        },
+        {
+          "id": "film-03",
+          "plates": [
+            "film-03-a",
+            "film-03-b"
+          ]
+        },
+        {
+          "id": "film-04",
+          "plates": [
+            "film-04-a",
+            "film-04-b"
+          ]
+        },
+        {
+          "id": "film-05",
+          "plates": [
+            "film-05-a",
+            "film-05-b"
+          ]
+        }
+      ]
+    }
+  ]
+}

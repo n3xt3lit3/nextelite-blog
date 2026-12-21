@@ -14,6 +14,7 @@ on:
       - "neminee/**"
       - "build.py"
       - "tools/verify-build.py"
+      - "tools/neminee_posters.py"
 
 permissions:
   contents: write

@@ -36,6 +36,8 @@ from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import neminee_posters
 POSTS_DIR = os.path.join(ROOT, "content", "posts")
 TEMPLATES_DIR = os.path.join(ROOT, "templates")
 
@@ -907,7 +909,15 @@ def build_links_page(posts):
 
 
 def build_neminee_page():
-    """Neminee portfolio at /neminee/. Isolated CSS/JS; does not touch blog or /links/."""
+    """Neminee portfolio at /neminee/. Isolated CSS/JS; does not touch blog or /links/.
+
+    Poster plates come from neminee/posters.json. build.py validates that catalog,
+    writes neminee/portfolio-data.js, then cache-busts CSS/JS on the page.
+    """
+    try:
+        neminee_posters.write_portfolio_data(ROOT)
+    except neminee_posters.CatalogError as exc:
+        sys.exit(f"neminee/posters.json: {exc}")
     tpl = read_template("neminee.html")
     required = ("{{NEMINEE_CSS_HREF}}", "{{NEMINEE_DATA_HREF}}", "{{NEMINEE_JS_HREF}}")
     for placeholder in required:
