@@ -33,6 +33,8 @@ def init_repo(repo: Path) -> None:
     (repo / "img" / ".gitkeep").write_text("", encoding="utf-8")
     (repo / "boxing" / "img").mkdir(parents=True)
     (repo / "boxing" / "img" / ".gitkeep").write_text("", encoding="utf-8")
+    (repo / "neminee" / "images").mkdir(parents=True)
+    (repo / "neminee" / "images" / ".gitkeep").write_text("", encoding="utf-8")
     run_git(repo, "add", ".")
     run_git(repo, "commit", "-m", "base")
     run_git(repo, "branch", "-M", "main")
@@ -181,6 +183,13 @@ class GuardrailTests(unittest.TestCase):
     def test_valid_small_blog_image_passes(self) -> None:
         self._write("img/snake-oil-hero.jpg", b"\xff\xd8\xff" + b"\x00" * 128)
         head = commit_all(self.repo, "blog image")
+        result = run_scan(self.repo, self.base, head)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("PASS", result.stdout)
+
+    def test_valid_small_neminee_image_passes(self) -> None:
+        self._write("neminee/images/studio-plate.jpg", b"\xff\xd8\xff" + b"\x00" * 128)
+        head = commit_all(self.repo, "neminee image")
         result = run_scan(self.repo, self.base, head)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("PASS", result.stdout)

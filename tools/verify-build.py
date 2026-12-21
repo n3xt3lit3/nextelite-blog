@@ -37,6 +37,8 @@ except ImportError:
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import neminee_posters
 SITE = "https://nextelite.no"
 
 failures = []
@@ -134,6 +136,10 @@ for relpath in [
     "arkiv/index.html", "arkiv/2026.html",
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
+    "neminee/index.html", "neminee/neminee.css", "neminee/neminee.js",
+    "neminee/portfolio-data.js", "neminee/posters.json", "neminee/README.md",
+    "neminee/images/nemine-portrait.jpg",
+    "templates/neminee.html", "tools/neminee_posters.py",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
 for d in ["img", "fonts", "share-cards"]:
@@ -382,7 +388,7 @@ locs = {el.text for el in sm.getroot().findall(".//s:url/s:loc", ns)}
 for required in [
     f"{SITE}/", f"{SITE}/forste-kamp", f"{SITE}/pakken-kom", f"{SITE}/fotball",
     f"{SITE}/arkiv/", f"{SITE}/arkiv/2026",
-    f"{SITE}/boxing/", f"{SITE}/medlemskap/",
+    f"{SITE}/boxing/", f"{SITE}/medlemskap/", f"{SITE}/neminee/",
 ]:
     check(required in locs, f"sitemap: {required}")
 
@@ -532,7 +538,103 @@ check('aria-label="Del lenkeside"' in links_page
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 
-print("(g) Alt 2 footer og blog.css cache-bust")
+print("(g) /neminee/ portfolio")
+neminee_page = read("neminee/index.html")
+neminee_css = read("neminee/neminee.css")
+neminee_js = read("neminee/neminee.js")
+neminee_data = read("neminee/portfolio-data.js")
+neminee_json = read("neminee/posters.json")
+neminee_readme = read("neminee/README.md")
+try:
+    neminee_catalog = neminee_posters.load_catalog(ROOT)
+    neminee_catalog_ok = True
+    neminee_catalog_error = ""
+except neminee_posters.CatalogError as exc:
+    neminee_catalog = None
+    neminee_catalog_ok = False
+    neminee_catalog_error = str(exc)
+check(neminee_catalog_ok, "neminee: posters.json schema" + (f" ({neminee_catalog_error})" if neminee_catalog_error else ""))
+if neminee_catalog_ok:
+    expected_data = neminee_posters.emit_js(neminee_catalog)
+    check(neminee_data == expected_data, "neminee: portfolio-data.js matcher posters.json")
+    themes = {plate["theme"] for plate in neminee_catalog["plates"]}
+    for theme in ("m-monde", "uomo-blush", "gallery-serif", "monochrome-frame"):
+        check(theme in themes, f"neminee: theme {theme} i posters.json")
+    portrait = "images/nemine-portrait.jpg"
+    posters_cover = next(p for p in neminee_catalog["plates"] if p["id"] == "posters-cover")
+    covers_cover = next(p for p in neminee_catalog["plates"] if p["id"] == "covers-cover")
+    check(posters_cover["imageUrl"] == portrait and posters_cover["theme"] == "m-monde",
+          "neminee: POSTERS cover bruker Nemines portrett")
+    check(covers_cover["imageUrl"] == portrait and covers_cover["theme"] == "uomo-blush",
+          "neminee: COVERS cover bruker Nemines portrett")
+    check(all(not plate["imageUrl"] or plate["imageUrl"] == portrait
+              for plate in neminee_catalog["plates"]),
+          "neminee: bare Nemines eget portrett i imageUrl")
+    check(all("TEMPLATE" not in (plate.get("subtitle") or "") and "TEMPLATE" not in plate.get("title", "")
+              for plate in neminee_catalog["plates"]),
+          "neminee: ingen TEMPLATE-etiketter i katalogen")
+check('rel="canonical" href="https://nextelite.no/neminee/"' in neminee_page,
+      "neminee: canonical https://nextelite.no/neminee/")
+check("<title>Neminee</title>" in neminee_page, "neminee: title Neminee")
+check('property="og:url" content="https://nextelite.no/neminee/"' in neminee_page
+      and 'property="og:type" content="website"' in neminee_page,
+      "neminee: Open Graph metadata")
+check("noindex" not in neminee_page.lower(), "neminee: ingen noindex")
+check('<p class="nm-hero__sub">INFLUENCER</p>' in neminee_page, "neminee: hero subtitle")
+check("·" not in neminee_page and "•" not in neminee_page
+      and "·" not in neminee_js and "•" not in neminee_js
+      and "·" not in neminee_data and "•" not in neminee_data
+      and "·" not in neminee_json and "•" not in neminee_json,
+      "neminee: ingen midtprikk eller bullet")
+check("TEMPLATE EXAMPLE" not in neminee_page and "TEMPLATE EXAMPLE" not in neminee_data
+      and "READY FOR PORTRAIT" not in neminee_data,
+      "neminee: ingen template-etiketter")
+check("BIOGRAPHY" in neminee_page and "Vesterålen" in neminee_page,
+      "neminee: biography from Vesterålen")
+check("© 2026 NEMINEE" in neminee_page, "neminee: footer copyright")
+neminee_blob = (neminee_page + neminee_css + neminee_js + neminee_data + neminee_json).lower()
+for banned in ("grok", "chatgpt", "openai", "automation"):
+    check(banned not in neminee_blob, f"neminee: ingen {banned}-ord")
+check("cursor.com" not in neminee_blob and "cursor.sh" not in neminee_blob,
+      "neminee: ingen Cursor-produktlenker")
+check("vogue" not in (neminee_page + neminee_data + neminee_json).lower()
+      and "chanel" not in (neminee_page + neminee_data + neminee_json).lower(),
+      "neminee: ingen fremmede magasin- eller motehusnavn")
+with open(os.path.join(ROOT, "neminee", "neminee.css"), "rb") as _nm_css:
+    neminee_css_hash = hashlib.sha256(_nm_css.read()).hexdigest()[:8]
+with open(os.path.join(ROOT, "neminee", "portfolio-data.js"), "rb") as _nm_data:
+    neminee_data_hash = hashlib.sha256(_nm_data.read()).hexdigest()[:8]
+with open(os.path.join(ROOT, "neminee", "neminee.js"), "rb") as _nm_js:
+    neminee_js_hash = hashlib.sha256(_nm_js.read()).hexdigest()[:8]
+check(f'<link rel="stylesheet" href="neminee.css?v={neminee_css_hash}">' in neminee_page,
+      f"neminee: stylesheet cache-bust neminee.css?v={neminee_css_hash}")
+check(f'<script src="portfolio-data.js?v={neminee_data_hash}"></script>' in neminee_page,
+      f"neminee: data cache-bust portfolio-data.js?v={neminee_data_hash}")
+check(f'<script src="neminee.js?v={neminee_js_hash}"></script>' in neminee_page,
+      f"neminee: script cache-bust neminee.js?v={neminee_js_hash}")
+check("repeat(5, 1fr)" in neminee_css and "aspect-ratio: 3 / 4" in neminee_css,
+      "neminee: 5-kolonne grid og 3:4-plater")
+check("#ffffff" in neminee_css.lower() and "#ff4fa3" in neminee_css.lower()
+      and "#ff8c8c" in neminee_css.lower() and "#0b0b0b" in neminee_css.lower(),
+      "neminee: gallery white, jet, electric pink, coral tokens")
+for cat in ("posters", "artwork", "editorial", "covers", "film"):
+    check(f'"id": "{cat}"' in neminee_data, f"neminee: kategori {cat} i portfolio-data.js")
+check('"imageUrl"' in neminee_json and "images/my-poster.jpg" in neminee_readme,
+      "neminee: posters.json og README dokumenterer imageUrl-bytte")
+check("python3 build.py" in neminee_readme and "neminee/posters.json" in neminee_readme,
+      "neminee: README beskriver 3-stegs platebytte")
+check("nm-theme-" in neminee_js and "imageUrl" in neminee_js,
+      "neminee: renderer tegner theme og legger bilde inn i layout")
+check(".nm-theme-m-monde" in neminee_css and ".nm-theme-uomo-blush" in neminee_css
+      and ".nm-theme-gallery-serif" in neminee_css,
+      "neminee: CSS for de tre cover-temaene")
+check("grayscale(100%)" in neminee_css and "contrast(1.12)" in neminee_css,
+      "neminee: monokrom filter på cover-portrett")
+check("VIEW ALL" in neminee_page and 'id="nm-viewer"' in neminee_page,
+      "neminee: spread viewer og VIEW ALL")
+check("style=" not in neminee_page, "neminee: ingen inline style-attributt")
+
+print("(h) Alt 2 footer og blog.css cache-bust")
 with open(os.path.join(ROOT, "assets", "blog.css"), "rb") as _blog_css_fh:
     blog_css_hash = hashlib.sha256(_blog_css_fh.read()).hexdigest()[:8]
 blog_pages = [

@@ -1,0 +1,987 @@
+{
+  "brand": "NEMINEE",
+  "plates": [
+    {
+      "id": "posters-cover",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "images/nemine-portrait.jpg",
+      "fit": "cover",
+      "alt": "Neminee poster, issue 01"
+    },
+    {
+      "id": "posters-01-a",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "images/nemine-portrait.jpg",
+      "fit": "cover",
+      "alt": "Neminee poster, issue 01"
+    },
+    {
+      "id": "posters-01-b",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "N",
+      "title": "VESTERÅLEN",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "images/nemine-portrait.jpg",
+      "fit": "cover",
+      "alt": "Neminee poster, Vesterålen"
+    },
+    {
+      "id": "posters-02-a",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 02"
+    },
+    {
+      "id": "posters-02-b",
+      "category": "posters",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 02"
+    },
+    {
+      "id": "posters-03-a",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 03"
+    },
+    {
+      "id": "posters-03-b",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "N",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 03"
+    },
+    {
+      "id": "posters-04-a",
+      "category": "posters",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 04"
+    },
+    {
+      "id": "posters-04-b",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 04"
+    },
+    {
+      "id": "posters-05-a",
+      "category": "posters",
+      "theme": "m-monde",
+      "palette": "white-pink",
+      "fontPair": "condensed-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 05"
+    },
+    {
+      "id": "posters-05-b",
+      "category": "posters",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 05"
+    },
+    {
+      "id": "artwork-cover",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 01"
+    },
+    {
+      "id": "artwork-01-a",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 01"
+    },
+    {
+      "id": "artwork-01-b",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "VESTERÅLEN",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee VESTERÅLEN"
+    },
+    {
+      "id": "artwork-02-a",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 02"
+    },
+    {
+      "id": "artwork-02-b",
+      "category": "artwork",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "N",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 02"
+    },
+    {
+      "id": "artwork-03-a",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 03"
+    },
+    {
+      "id": "artwork-03-b",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 03"
+    },
+    {
+      "id": "artwork-04-a",
+      "category": "artwork",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 04"
+    },
+    {
+      "id": "artwork-04-b",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 04"
+    },
+    {
+      "id": "artwork-05-a",
+      "category": "artwork",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 05"
+    },
+    {
+      "id": "artwork-05-b",
+      "category": "artwork",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 05"
+    },
+    {
+      "id": "editorial-cover",
+      "category": "editorial",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 01"
+    },
+    {
+      "id": "editorial-01-a",
+      "category": "editorial",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 01"
+    },
+    {
+      "id": "editorial-01-b",
+      "category": "editorial",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "VESTERÅLEN",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee VESTERÅLEN"
+    },
+    {
+      "id": "editorial-02-a",
+      "category": "editorial",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 02"
+    },
+    {
+      "id": "editorial-02-b",
+      "category": "editorial",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 02"
+    },
+    {
+      "id": "editorial-03-a",
+      "category": "editorial",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 03"
+    },
+    {
+      "id": "editorial-03-b",
+      "category": "editorial",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 03"
+    },
+    {
+      "id": "editorial-04-a",
+      "category": "editorial",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 04"
+    },
+    {
+      "id": "editorial-04-b",
+      "category": "editorial",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 04"
+    },
+    {
+      "id": "editorial-05-a",
+      "category": "editorial",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 05"
+    },
+    {
+      "id": "editorial-05-b",
+      "category": "editorial",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 05"
+    },
+    {
+      "id": "covers-cover",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "images/nemine-portrait.jpg",
+      "fit": "cover",
+      "alt": "Neminee cover, issue 01"
+    },
+    {
+      "id": "covers-01-a",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "images/nemine-portrait.jpg",
+      "fit": "cover",
+      "alt": "Neminee cover, issue 01"
+    },
+    {
+      "id": "covers-01-b",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "VESTERÅLEN",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "images/nemine-portrait.jpg",
+      "fit": "cover",
+      "alt": "Neminee cover, Vesterålen"
+    },
+    {
+      "id": "covers-02-a",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 02"
+    },
+    {
+      "id": "covers-02-b",
+      "category": "covers",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 02"
+    },
+    {
+      "id": "covers-03-a",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 03"
+    },
+    {
+      "id": "covers-03-b",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 03"
+    },
+    {
+      "id": "covers-04-a",
+      "category": "covers",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 04"
+    },
+    {
+      "id": "covers-04-b",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 04"
+    },
+    {
+      "id": "covers-05-a",
+      "category": "covers",
+      "theme": "uomo-blush",
+      "palette": "uomo-blush",
+      "fontPair": "display-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 05"
+    },
+    {
+      "id": "covers-05-b",
+      "category": "covers",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 05"
+    },
+    {
+      "id": "film-cover",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 01"
+    },
+    {
+      "id": "film-01-a",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 01"
+    },
+    {
+      "id": "film-01-b",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "VESTERÅLEN",
+      "subtitle": "VESTERÅLEN",
+      "issue": "01",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee VESTERÅLEN"
+    },
+    {
+      "id": "film-02-a",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 02"
+    },
+    {
+      "id": "film-02-b",
+      "category": "film",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
+      "issue": "02",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 02"
+    },
+    {
+      "id": "film-03-a",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 03"
+    },
+    {
+      "id": "film-03-b",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
+      "issue": "03",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 03"
+    },
+    {
+      "id": "film-04-a",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 04"
+    },
+    {
+      "id": "film-04-b",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
+      "issue": "04",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 04"
+    },
+    {
+      "id": "film-05-a",
+      "category": "film",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 05"
+    },
+    {
+      "id": "film-05-b",
+      "category": "film",
+      "theme": "monochrome-frame",
+      "palette": "mono-ink",
+      "fontPair": "mono-sans",
+      "masthead": "NEMINEE",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
+      "issue": "05",
+      "imageUrl": "",
+      "fit": "cover",
+      "alt": "Neminee ISSUE 05"
+    }
+  ],
+  "categories": [
+    {
+      "id": "posters",
+      "label": "POSTERS",
+      "coverId": "posters-cover",
+      "spreads": [
+        {
+          "id": "posters-01",
+          "plates": [
+            "posters-01-a",
+            "posters-01-b"
+          ]
+        },
+        {
+          "id": "posters-02",
+          "plates": [
+            "posters-02-a",
+            "posters-02-b"
+          ]
+        },
+        {
+          "id": "posters-03",
+          "plates": [
+            "posters-03-a",
+            "posters-03-b"
+          ]
+        },
+        {
+          "id": "posters-04",
+          "plates": [
+            "posters-04-a",
+            "posters-04-b"
+          ]
+        },
+        {
+          "id": "posters-05",
+          "plates": [
+            "posters-05-a",
+            "posters-05-b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artwork",
+      "label": "ARTWORK",
+      "coverId": "artwork-cover",
+      "spreads": [
+        {
+          "id": "artwork-01",
+          "plates": [
+            "artwork-01-a",
+            "artwork-01-b"
+          ]
+        },
+        {
+          "id": "artwork-02",
+          "plates": [
+            "artwork-02-a",
+            "artwork-02-b"
+          ]
+        },
+        {
+          "id": "artwork-03",
+          "plates": [
+            "artwork-03-a",
+            "artwork-03-b"
+          ]
+        },
+        {
+          "id": "artwork-04",
+          "plates": [
+            "artwork-04-a",
+            "artwork-04-b"
+          ]
+        },
+        {
+          "id": "artwork-05",
+          "plates": [
+            "artwork-05-a",
+            "artwork-05-b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "editorial",
+      "label": "EDITORIAL",
+      "coverId": "editorial-cover",
+      "spreads": [
+        {
+          "id": "editorial-01",
+          "plates": [
+            "editorial-01-a",
+            "editorial-01-b"
+          ]
+        },
+        {
+          "id": "editorial-02",
+          "plates": [
+            "editorial-02-a",
+            "editorial-02-b"
+          ]
+        },
+        {
+          "id": "editorial-03",
+          "plates": [
+            "editorial-03-a",
+            "editorial-03-b"
+          ]
+        },
+        {
+          "id": "editorial-04",
+          "plates": [
+            "editorial-04-a",
+            "editorial-04-b"
+          ]
+        },
+        {
+          "id": "editorial-05",
+          "plates": [
+            "editorial-05-a",
+            "editorial-05-b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "covers",
+      "label": "COVERS",
+      "coverId": "covers-cover",
+      "spreads": [
+        {
+          "id": "covers-01",
+          "plates": [
+            "covers-01-a",
+            "covers-01-b"
+          ]
+        },
+        {
+          "id": "covers-02",
+          "plates": [
+            "covers-02-a",
+            "covers-02-b"
+          ]
+        },
+        {
+          "id": "covers-03",
+          "plates": [
+            "covers-03-a",
+            "covers-03-b"
+          ]
+        },
+        {
+          "id": "covers-04",
+          "plates": [
+            "covers-04-a",
+            "covers-04-b"
+          ]
+        },
+        {
+          "id": "covers-05",
+          "plates": [
+            "covers-05-a",
+            "covers-05-b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "label": "FILM",
+      "coverId": "film-cover",
+      "spreads": [
+        {
+          "id": "film-01",
+          "plates": [
+            "film-01-a",
+            "film-01-b"
+          ]
+        },
+        {
+          "id": "film-02",
+          "plates": [
+            "film-02-a",
+            "film-02-b"
+          ]
+        },
+        {
+          "id": "film-03",
+          "plates": [
+            "film-03-a",
+            "film-03-b"
+          ]
+        },
+        {
+          "id": "film-04",
+          "plates": [
+            "film-04-a",
+            "film-04-b"
+          ]
+        },
+        {
+          "id": "film-05",
+          "plates": [
+            "film-05-a",
+            "film-05-b"
+          ]
+        }
+      ]
+    }
+  ]
+}

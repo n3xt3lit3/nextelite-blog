@@ -9,7 +9,8 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
   - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post
-  - sitemap.xml        alle poster + arkiv + boxing/medlemskap
+  - neminee/index.html Neminee portfolio; CSS/JS cache-bustes fra neminee/
+  - sitemap.xml        alle poster + arkiv + boxing/medlemskap/neminee
   - feed.xml           RSS 2.0
 
 To markup-varianter, bevart 1:1 fra de to originale JS-rendererne:
@@ -35,6 +36,8 @@ from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import neminee_posters
 POSTS_DIR = os.path.join(ROOT, "content", "posts")
 TEMPLATES_DIR = os.path.join(ROOT, "templates")
 
@@ -62,6 +65,7 @@ MARQUEE_LOOP_COPIES = 6
 STATIC_SECTIONS = [
     "/boxing/",
     "/medlemskap/",
+    "/neminee/",
 ]
 
 
@@ -864,6 +868,13 @@ def links_css_content_hash():
         return hashlib.sha256(fh.read()).hexdigest()[:8]
 
 
+def file_content_hash(relpath):
+    """Short deterministic SHA-256 of a repo file for cache-busting."""
+    path = os.path.join(ROOT, relpath)
+    with open(path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:8]
+
+
 def blog_css_content_hash():
     """Short deterministic SHA-256 of assets/blog.css for cache-busting."""
     css_path = os.path.join(ROOT, "assets", "blog.css")
@@ -895,6 +906,30 @@ def build_links_page(posts):
     out = tpl.replace("{{NEWEST_HREF}}", attr(newest_href))
     out = out.replace("{{LINKS_CSS_HREF}}", attr(css_href))
     write_out(os.path.join("links", "index.html"), out)
+
+
+def build_neminee_page():
+    """Neminee portfolio at /neminee/. Isolated CSS/JS; does not touch blog or /links/.
+
+    Poster plates come from neminee/posters.json. build.py validates that catalog,
+    writes neminee/portfolio-data.js, then cache-busts CSS/JS on the page.
+    """
+    try:
+        neminee_posters.write_portfolio_data(ROOT)
+    except neminee_posters.CatalogError as exc:
+        sys.exit(f"neminee/posters.json: {exc}")
+    tpl = read_template("neminee.html")
+    required = ("{{NEMINEE_CSS_HREF}}", "{{NEMINEE_DATA_HREF}}", "{{NEMINEE_JS_HREF}}")
+    for placeholder in required:
+        if placeholder not in tpl:
+            sys.exit(f"templates/neminee.html: mangler {placeholder}")
+    css_href = f"neminee.css?v={file_content_hash(os.path.join('neminee', 'neminee.css'))}"
+    data_href = f"portfolio-data.js?v={file_content_hash(os.path.join('neminee', 'portfolio-data.js'))}"
+    js_href = f"neminee.js?v={file_content_hash(os.path.join('neminee', 'neminee.js'))}"
+    out = tpl.replace("{{NEMINEE_CSS_HREF}}", attr(css_href))
+    out = out.replace("{{NEMINEE_DATA_HREF}}", attr(data_href))
+    out = out.replace("{{NEMINEE_JS_HREF}}", attr(js_href))
+    write_out(os.path.join("neminee", "index.html"), out)
 
 
 def arkiv_list_item(post, root="../"):
@@ -1106,6 +1141,7 @@ def main():
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
     build_links_page(posts)
+    build_neminee_page()
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")

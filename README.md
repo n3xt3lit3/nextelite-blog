@@ -28,6 +28,7 @@ Repoet inneholder alltid ferdigbygd HTML — GitHub Pages serverer roten direkte
 | `tools/verify-build.py` | Beviser URL- og innholds-bevaring. Exit 0 = trygt. |
 | `*.html`, `arkiv/`, `sitemap.xml`, `feed.xml` | Generert output — ikke rediger for hånd. |
 | `boxing/`, `medlemskap/` | Egne seksjoner, urørt av build. |
+| `neminee/`, `templates/neminee.html` | Neminee-portefølje. Plater ligger i `neminee/posters.json`. `build.py` sjekker katalogen, skriver `portfolio-data.js` og `neminee/index.html` med cache-bust. Bytt bilde: se `neminee/README.md`. |
 
 Innholdsformat: frontmatter mellom `---`-linjer, deretter blokker som starter
 med `::paragraph`, `::image`, `::video`, `::section-label`, `::pull-quote` osv.
