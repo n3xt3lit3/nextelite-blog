@@ -9,12 +9,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "white-pink",
       "fontPair": "condensed-sans",
       "masthead": "NEMINEE",
-      "title": "EDITION 01",
-      "subtitle": "TEMPLATE EXAMPLE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
-      "imageUrl": "",
+      "imageUrl": "images/nemine-portrait.jpg",
       "fit": "cover",
-      "alt": "Neminee poster template example, edition 01"
+      "alt": "Neminee poster, issue 01"
     },
     {
       "id": "posters-01-a",
@@ -23,12 +23,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "white-pink",
       "fontPair": "condensed-sans",
       "masthead": "NEMINEE",
-      "title": "EDITION 01",
-      "subtitle": "TEMPLATE EXAMPLE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
-      "imageUrl": "",
+      "imageUrl": "images/nemine-portrait.jpg",
       "fit": "cover",
-      "alt": "Neminee poster template example, edition 01, plate A"
+      "alt": "Neminee poster, issue 01"
     },
     {
       "id": "posters-01-b",
@@ -37,12 +37,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "white-pink",
       "fontPair": "condensed-sans",
       "masthead": "N",
-      "title": "STUDIO PLATE",
-      "subtitle": "READY FOR PORTRAIT",
+      "title": "VESTERÅLEN",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
-      "imageUrl": "",
+      "imageUrl": "images/nemine-portrait.jpg",
       "fit": "cover",
-      "alt": "Neminee poster template example, edition 01, plate B"
+      "alt": "Neminee poster, Vesterålen"
     },
     {
       "id": "posters-02-a",
@@ -51,12 +51,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "white-pink",
       "fontPair": "condensed-sans",
       "masthead": "NEMINEE",
-      "title": "EDITION 02",
-      "subtitle": "PINK RULE",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
       "issue": "02",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee poster, edition 02, plate A"
+      "alt": "Neminee ISSUE 02"
     },
     {
       "id": "posters-02-b",
@@ -65,12 +65,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "N° 02",
-      "subtitle": "NIGHT PRESS",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
       "issue": "02",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee poster, edition 02, plate B"
+      "alt": "Neminee ISSUE 02"
     },
     {
       "id": "posters-03-a",
@@ -79,12 +79,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "white-pink",
       "fontPair": "condensed-sans",
       "masthead": "NEMINEE",
-      "title": "EDITION 03",
-      "subtitle": "WHITE MOUNT",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
       "issue": "03",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee poster, edition 03, plate A"
+      "alt": "Neminee ISSUE 03"
     },
     {
       "id": "posters-03-b",
@@ -93,12 +93,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "white-pink",
       "fontPair": "condensed-sans",
       "masthead": "N",
-      "title": "MONOGRAM",
-      "subtitle": "STUDIO MARK",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
       "issue": "03",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee poster, edition 03, plate B"
+      "alt": "Neminee ISSUE 03"
     },
     {
       "id": "posters-04-a",
@@ -107,12 +107,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "N° 04",
-      "subtitle": "BLACK FIELD",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
       "issue": "04",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee poster, edition 04, plate A"
+      "alt": "Neminee ISSUE 04"
     },
     {
       "id": "posters-04-b",
@@ -121,12 +121,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "white-pink",
       "fontPair": "condensed-sans",
       "masthead": "NEMINEE",
-      "title": "EDITION 04",
-      "subtitle": "CUT PAGE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
       "issue": "04",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee poster, edition 04, plate B"
+      "alt": "Neminee ISSUE 04"
     },
     {
       "id": "posters-05-a",
@@ -135,12 +135,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "white-pink",
       "fontPair": "condensed-sans",
       "masthead": "NEMINEE",
-      "title": "EDITION 05",
-      "subtitle": "LAST FORM",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
       "issue": "05",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee poster, edition 05, plate A"
+      "alt": "Neminee ISSUE 05"
     },
     {
       "id": "posters-05-b",
@@ -149,12 +149,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "ARCHIVE",
-      "subtitle": "STUDIO CLOSE",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
       "issue": "05",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee poster, edition 05, plate B"
+      "alt": "Neminee ISSUE 05"
     },
     {
       "id": "artwork-cover",
@@ -163,12 +163,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "WORK 01",
-      "subtitle": "TEMPLATE EXAMPLE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee gallery poster template example"
+      "alt": "Neminee ISSUE 01"
     },
     {
       "id": "artwork-01-a",
@@ -177,12 +177,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "WORK 01",
-      "subtitle": "TEMPLATE EXAMPLE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee gallery poster template example, plate A"
+      "alt": "Neminee ISSUE 01"
     },
     {
       "id": "artwork-01-b",
@@ -191,12 +191,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "IVORY MOUNT",
-      "subtitle": "GALLERY FRAME",
+      "title": "VESTERÅLEN",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee gallery plate, work 01, plate B"
+      "alt": "Neminee VESTERÅLEN"
     },
     {
       "id": "artwork-02-a",
@@ -205,12 +205,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "WORK 02",
-      "subtitle": "QUIET FIELD",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
       "issue": "02",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee artwork, work 02, plate A"
+      "alt": "Neminee ISSUE 02"
     },
     {
       "id": "artwork-02-b",
@@ -219,12 +219,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "N",
-      "title": "MARK",
-      "subtitle": "MONOGRAM STUDY",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
       "issue": "02",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee artwork, work 02, plate B"
+      "alt": "Neminee ISSUE 02"
     },
     {
       "id": "artwork-03-a",
@@ -233,12 +233,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "WORK 03",
-      "subtitle": "MEASURED GRID",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
       "issue": "03",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee artwork, work 03, plate A"
+      "alt": "Neminee ISSUE 03"
     },
     {
       "id": "artwork-03-b",
@@ -247,12 +247,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "WORK 03",
-      "subtitle": "GALLERY EDGE",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
       "issue": "03",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee artwork, work 03, plate B"
+      "alt": "Neminee ISSUE 03"
     },
     {
       "id": "artwork-04-a",
@@ -261,12 +261,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "WORK 04",
-      "subtitle": "HAIRLINE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
       "issue": "04",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee artwork, work 04, plate A"
+      "alt": "Neminee ISSUE 04"
     },
     {
       "id": "artwork-04-b",
@@ -275,12 +275,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "TONE",
-      "subtitle": "WARM IVORY",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
       "issue": "04",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee artwork, work 04, plate B"
+      "alt": "Neminee ISSUE 04"
     },
     {
       "id": "artwork-05-a",
@@ -289,12 +289,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "WORK 05",
-      "subtitle": "SET IN TYPE",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
       "issue": "05",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee artwork, work 05, plate A"
+      "alt": "Neminee ISSUE 05"
     },
     {
       "id": "artwork-05-b",
@@ -303,12 +303,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "CLOSE",
-      "subtitle": "LAST MEASURE",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
       "issue": "05",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee artwork, work 05, plate B"
+      "alt": "Neminee ISSUE 05"
     },
     {
       "id": "editorial-cover",
@@ -318,11 +318,11 @@ window.NEMINEE_PORTFOLIO = {
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
       "title": "ISSUE 01",
-      "subtitle": "TEMPLATE EXAMPLE",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee editorial gallery template example"
+      "alt": "Neminee ISSUE 01"
     },
     {
       "id": "editorial-01-a",
@@ -332,25 +332,25 @@ window.NEMINEE_PORTFOLIO = {
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
       "title": "ISSUE 01",
-      "subtitle": "TEMPLATE EXAMPLE",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee editorial gallery template example, plate A"
+      "alt": "Neminee ISSUE 01"
     },
     {
       "id": "editorial-01-b",
       "category": "editorial",
-      "theme": "uomo-blush",
-      "palette": "uomo-blush",
-      "fontPair": "display-sans",
-      "masthead": "NEMINEE",
-      "title": "FOLIO",
-      "subtitle": "LOWER THIRD",
+      "theme": "gallery-serif",
+      "palette": "gallery-ivory",
+      "fontPair": "editorial-serif",
+      "masthead": "Neminee",
+      "title": "VESTERÅLEN",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee editorial plate, issue 01, plate B"
+      "alt": "Neminee VESTERÅLEN"
     },
     {
       "id": "editorial-02-a",
@@ -360,11 +360,11 @@ window.NEMINEE_PORTFOLIO = {
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
       "title": "ISSUE 02",
-      "subtitle": "COLUMN RULE",
+      "subtitle": "VESTERÅLEN",
       "issue": "02",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee editorial, issue 02, plate A"
+      "alt": "Neminee ISSUE 02"
     },
     {
       "id": "editorial-02-b",
@@ -373,12 +373,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "INDEX",
-      "subtitle": "STACKED LINE",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
       "issue": "02",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee editorial, issue 02, plate B"
+      "alt": "Neminee ISSUE 02"
     },
     {
       "id": "editorial-03-a",
@@ -388,11 +388,11 @@ window.NEMINEE_PORTFOLIO = {
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
       "title": "ISSUE 03",
-      "subtitle": "CAPTION BAND",
+      "subtitle": "VESTERÅLEN",
       "issue": "03",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee editorial, issue 03, plate A"
+      "alt": "Neminee ISSUE 03"
     },
     {
       "id": "editorial-03-b",
@@ -401,12 +401,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "uomo-blush",
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
-      "title": "03",
-      "subtitle": "TONAL FRAME",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
       "issue": "03",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee editorial, issue 03, plate B"
+      "alt": "Neminee ISSUE 03"
     },
     {
       "id": "editorial-04-a",
@@ -416,11 +416,11 @@ window.NEMINEE_PORTFOLIO = {
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
       "title": "ISSUE 04",
-      "subtitle": "NIGHT FOLIO",
+      "subtitle": "VESTERÅLEN",
       "issue": "04",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee editorial, issue 04, plate A"
+      "alt": "Neminee ISSUE 04"
     },
     {
       "id": "editorial-04-b",
@@ -430,11 +430,11 @@ window.NEMINEE_PORTFOLIO = {
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
       "title": "ISSUE 04",
-      "subtitle": "CORAL MASTHEAD",
+      "subtitle": "VESTERÅLEN",
       "issue": "04",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee editorial, issue 04, plate B"
+      "alt": "Neminee ISSUE 04"
     },
     {
       "id": "editorial-05-a",
@@ -444,11 +444,11 @@ window.NEMINEE_PORTFOLIO = {
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
       "title": "ISSUE 05",
-      "subtitle": "CLOSING LINE",
+      "subtitle": "VESTERÅLEN",
       "issue": "05",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee editorial, issue 05, plate A"
+      "alt": "Neminee ISSUE 05"
     },
     {
       "id": "editorial-05-b",
@@ -457,12 +457,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "uomo-blush",
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
-      "title": "END",
-      "subtitle": "LAST COLUMN",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
       "issue": "05",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee editorial, issue 05, plate B"
+      "alt": "Neminee ISSUE 05"
     },
     {
       "id": "covers-cover",
@@ -471,12 +471,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "uomo-blush",
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
-      "title": "COVER 01",
-      "subtitle": "TEMPLATE EXAMPLE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
-      "imageUrl": "",
+      "imageUrl": "images/nemine-portrait.jpg",
       "fit": "cover",
-      "alt": "Neminee cover template example"
+      "alt": "Neminee cover, issue 01"
     },
     {
       "id": "covers-01-a",
@@ -485,12 +485,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "uomo-blush",
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
-      "title": "COVER 01",
-      "subtitle": "TEMPLATE EXAMPLE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
-      "imageUrl": "",
+      "imageUrl": "images/nemine-portrait.jpg",
       "fit": "cover",
-      "alt": "Neminee cover template example, plate A"
+      "alt": "Neminee cover, issue 01"
     },
     {
       "id": "covers-01-b",
@@ -499,12 +499,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "uomo-blush",
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
-      "title": "COVER 01",
-      "subtitle": "2-UP SPREAD",
+      "title": "VESTERÅLEN",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
-      "imageUrl": "",
+      "imageUrl": "images/nemine-portrait.jpg",
       "fit": "cover",
-      "alt": "Neminee cover template example, plate B"
+      "alt": "Neminee cover, Vesterålen"
     },
     {
       "id": "covers-02-a",
@@ -513,12 +513,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "uomo-blush",
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
-      "title": "COVER 02",
-      "subtitle": "ARCHITECTURAL",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
       "issue": "02",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee cover 02, plate A"
+      "alt": "Neminee ISSUE 02"
     },
     {
       "id": "covers-02-b",
@@ -527,12 +527,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "02",
-      "subtitle": "TONAL BAND",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
       "issue": "02",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee cover 02, plate B"
+      "alt": "Neminee ISSUE 02"
     },
     {
       "id": "covers-03-a",
@@ -541,12 +541,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "uomo-blush",
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
-      "title": "COVER 03",
-      "subtitle": "IVORY GROUND",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
       "issue": "03",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee cover 03, plate A"
+      "alt": "Neminee ISSUE 03"
     },
     {
       "id": "covers-03-b",
@@ -555,12 +555,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "uomo-blush",
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
-      "title": "COVER 03",
-      "subtitle": "MASTHEAD",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
       "issue": "03",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee cover 03, plate B"
+      "alt": "Neminee ISSUE 03"
     },
     {
       "id": "covers-04-a",
@@ -569,12 +569,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "04",
-      "subtitle": "FOLIO MARK",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
       "issue": "04",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee cover 04, plate A"
+      "alt": "Neminee ISSUE 04"
     },
     {
       "id": "covers-04-b",
@@ -583,12 +583,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "uomo-blush",
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
-      "title": "COVER 04",
-      "subtitle": "STONE FRAME",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
       "issue": "04",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee cover 04, plate B"
+      "alt": "Neminee ISSUE 04"
     },
     {
       "id": "covers-05-a",
@@ -597,12 +597,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "uomo-blush",
       "fontPair": "display-sans",
       "masthead": "NEMINEE",
-      "title": "COVER 05",
-      "subtitle": "LAST BAND",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
       "issue": "05",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee cover 05, plate A"
+      "alt": "Neminee ISSUE 05"
     },
     {
       "id": "covers-05-b",
@@ -611,12 +611,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "05",
-      "subtitle": "CLOSING COVER",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
       "issue": "05",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee cover 05, plate B"
+      "alt": "Neminee ISSUE 05"
     },
     {
       "id": "film-cover",
@@ -625,12 +625,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "REEL 01",
-      "subtitle": "TEMPLATE EXAMPLE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee film plate template example"
+      "alt": "Neminee ISSUE 01"
     },
     {
       "id": "film-01-a",
@@ -639,12 +639,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "REEL 01",
-      "subtitle": "TEMPLATE EXAMPLE",
+      "title": "ISSUE 01",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee film plate template example, plate A"
+      "alt": "Neminee ISSUE 01"
     },
     {
       "id": "film-01-b",
@@ -653,12 +653,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "SCENE 01",
-      "subtitle": "SLATE",
+      "title": "VESTERÅLEN",
+      "subtitle": "VESTERÅLEN",
       "issue": "01",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee film, reel 01, plate B"
+      "alt": "Neminee VESTERÅLEN"
     },
     {
       "id": "film-02-a",
@@ -667,12 +667,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "REEL 02",
-      "subtitle": "GATE",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
       "issue": "02",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee film, reel 02, plate A"
+      "alt": "Neminee ISSUE 02"
     },
     {
       "id": "film-02-b",
@@ -681,12 +681,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "STILL",
-      "subtitle": "FRAME HOLD",
+      "title": "ISSUE 02",
+      "subtitle": "VESTERÅLEN",
       "issue": "02",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee film, reel 02, plate B"
+      "alt": "Neminee ISSUE 02"
     },
     {
       "id": "film-03-a",
@@ -695,12 +695,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "REEL 03",
-      "subtitle": "END CARD",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
       "issue": "03",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee film, reel 03, plate A"
+      "alt": "Neminee ISSUE 03"
     },
     {
       "id": "film-03-b",
@@ -709,12 +709,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "REEL 03",
-      "subtitle": "WIDE GATE",
+      "title": "ISSUE 03",
+      "subtitle": "VESTERÅLEN",
       "issue": "03",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee film, reel 03, plate B"
+      "alt": "Neminee ISSUE 03"
     },
     {
       "id": "film-04-a",
@@ -723,12 +723,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "SCENE 04",
-      "subtitle": "TAKE MARK",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
       "issue": "04",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee film, reel 04, plate A"
+      "alt": "Neminee ISSUE 04"
     },
     {
       "id": "film-04-b",
@@ -737,12 +737,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "REEL 04",
-      "subtitle": "INNER GATE",
+      "title": "ISSUE 04",
+      "subtitle": "VESTERÅLEN",
       "issue": "04",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee film, reel 04, plate B"
+      "alt": "Neminee ISSUE 04"
     },
     {
       "id": "film-05-a",
@@ -751,12 +751,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "gallery-ivory",
       "fontPair": "editorial-serif",
       "masthead": "Neminee",
-      "title": "REEL 05",
-      "subtitle": "LAST STILL",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
       "issue": "05",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee film, reel 05, plate A"
+      "alt": "Neminee ISSUE 05"
     },
     {
       "id": "film-05-b",
@@ -765,12 +765,12 @@ window.NEMINEE_PORTFOLIO = {
       "palette": "mono-ink",
       "fontPair": "mono-sans",
       "masthead": "NEMINEE",
-      "title": "CLOSE",
-      "subtitle": "STUDIO CARD",
+      "title": "ISSUE 05",
+      "subtitle": "VESTERÅLEN",
       "issue": "05",
       "imageUrl": "",
       "fit": "cover",
-      "alt": "Neminee film, reel 05, plate B"
+      "alt": "Neminee ISSUE 05"
     }
   ],
   "categories": [

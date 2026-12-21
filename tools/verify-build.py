@@ -138,6 +138,7 @@ for relpath in [
     "img/baklengs-nyksund.jpg",
     "neminee/index.html", "neminee/neminee.css", "neminee/neminee.js",
     "neminee/portfolio-data.js", "neminee/posters.json", "neminee/README.md",
+    "neminee/images/nemine-portrait.jpg",
     "templates/neminee.html", "tools/neminee_posters.py",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
@@ -559,15 +560,19 @@ if neminee_catalog_ok:
     themes = {plate["theme"] for plate in neminee_catalog["plates"]}
     for theme in ("m-monde", "uomo-blush", "gallery-serif", "monochrome-frame"):
         check(theme in themes, f"neminee: theme {theme} i posters.json")
-    check(any(plate["subtitle"] == "TEMPLATE EXAMPLE" and plate["theme"] == "m-monde"
+    portrait = "images/nemine-portrait.jpg"
+    posters_cover = next(p for p in neminee_catalog["plates"] if p["id"] == "posters-cover")
+    covers_cover = next(p for p in neminee_catalog["plates"] if p["id"] == "covers-cover")
+    check(posters_cover["imageUrl"] == portrait and posters_cover["theme"] == "m-monde",
+          "neminee: POSTERS cover bruker Nemines portrett")
+    check(covers_cover["imageUrl"] == portrait and covers_cover["theme"] == "uomo-blush",
+          "neminee: COVERS cover bruker Nemines portrett")
+    check(all(not plate["imageUrl"] or plate["imageUrl"] == portrait
               for plate in neminee_catalog["plates"]),
-          "neminee: m-monde template example")
-    check(any(plate["subtitle"] == "TEMPLATE EXAMPLE" and plate["theme"] == "uomo-blush"
+          "neminee: bare Nemines eget portrett i imageUrl")
+    check(all("TEMPLATE" not in (plate.get("subtitle") or "") and "TEMPLATE" not in plate.get("title", "")
               for plate in neminee_catalog["plates"]),
-          "neminee: uomo-blush template example")
-    check(any(plate["subtitle"] == "TEMPLATE EXAMPLE" and plate["theme"] == "gallery-serif"
-              for plate in neminee_catalog["plates"]),
-          "neminee: gallery-serif template example")
+          "neminee: ingen TEMPLATE-etiketter i katalogen")
 check('rel="canonical" href="https://nextelite.no/neminee/"' in neminee_page,
       "neminee: canonical https://nextelite.no/neminee/")
 check("<title>Neminee</title>" in neminee_page, "neminee: title Neminee")
@@ -575,7 +580,15 @@ check('property="og:url" content="https://nextelite.no/neminee/"' in neminee_pag
       and 'property="og:type" content="website"' in neminee_page,
       "neminee: Open Graph metadata")
 check("noindex" not in neminee_page.lower(), "neminee: ingen noindex")
-check("ARTIST · INFLUENCER · POSTERS" in neminee_page, "neminee: hero subtitle")
+check('<p class="nm-hero__sub">INFLUENCER</p>' in neminee_page, "neminee: hero subtitle")
+check("·" not in neminee_page and "•" not in neminee_page
+      and "·" not in neminee_js and "•" not in neminee_js
+      and "·" not in neminee_data and "•" not in neminee_data
+      and "·" not in neminee_json and "•" not in neminee_json,
+      "neminee: ingen midtprikk eller bullet")
+check("TEMPLATE EXAMPLE" not in neminee_page and "TEMPLATE EXAMPLE" not in neminee_data
+      and "READY FOR PORTRAIT" not in neminee_data,
+      "neminee: ingen template-etiketter")
 check("BIOGRAPHY" in neminee_page and "Vesterålen" in neminee_page,
       "neminee: biography from Vesterålen")
 check("© 2026 NEMINEE" in neminee_page, "neminee: footer copyright")
@@ -614,7 +627,9 @@ check("nm-theme-" in neminee_js and "imageUrl" in neminee_js,
       "neminee: renderer tegner theme og legger bilde inn i layout")
 check(".nm-theme-m-monde" in neminee_css and ".nm-theme-uomo-blush" in neminee_css
       and ".nm-theme-gallery-serif" in neminee_css,
-      "neminee: CSS for de tre template-eksemplene")
+      "neminee: CSS for de tre cover-temaene")
+check("grayscale(100%)" in neminee_css and "contrast(1.12)" in neminee_css,
+      "neminee: monokrom filter på cover-portrett")
 check("VIEW ALL" in neminee_page and 'id="nm-viewer"' in neminee_page,
       "neminee: spread viewer og VIEW ALL")
 check("style=" not in neminee_page, "neminee: ingen inline style-attributt")

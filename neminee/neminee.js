@@ -72,10 +72,11 @@
   function wellMarkup(item) {
     if (item.imageUrl) {
       var fitClass = item.fit === "contain" ? " nm-plate__photo--contain" : "";
+      var toneClass = item.theme === "uomo-blush" ? " nm-plate__photo--mono" : "";
       return (
         '<div class="nm-well">' +
-          '<img class="nm-plate__photo' + fitClass + '" src="' + escapeHtml(item.imageUrl) +
-          '" alt="' + escapeHtml(item.alt || item.title || "Neminee plate") + '">' +
+          '<img class="nm-plate__photo' + fitClass + toneClass + '" src="' + escapeHtml(item.imageUrl) +
+          '" alt="' + escapeHtml(item.alt || item.title || "Neminee") + '">' +
         "</div>"
       );
     }
@@ -95,14 +96,13 @@
 
     var art = document.createElement("div");
     art.className = "nm-plate__art";
-    art.innerHTML =
-      '<p class="nm-kicker">' + escapeHtml(item.issue) + " · " + escapeHtml(item.subtitle) + "</p>" +
-      '<p class="nm-masthead">' + escapeHtml(item.masthead) + "</p>" +
-      wellMarkup(item) +
-      '<div class="nm-footline">' +
-        '<p class="nm-display">' + escapeHtml(item.title) + "</p>" +
-        '<p class="nm-meta">' + escapeHtml(item.category.toUpperCase()) + " · " + escapeHtml(item.issue) + "</p>" +
-      "</div>";
+    var masthead = '<p class="nm-masthead">' + escapeHtml(item.masthead) + "</p>";
+    var headline = '<p class="nm-display">' + escapeHtml(item.title) + "</p>";
+    if (item.theme === "uomo-blush") {
+      art.innerHTML = wellMarkup(item) + '<div class="nm-footline">' + masthead + headline + "</div>";
+    } else {
+      art.innerHTML = masthead + wellMarkup(item) + '<div class="nm-footline">' + headline + "</div>";
+    }
     figure.appendChild(art);
     figure.setAttribute("role", "img");
     figure.setAttribute("aria-label", item.alt || item.title || "Neminee plate");
