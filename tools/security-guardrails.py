@@ -10,8 +10,9 @@ Diff mode inspects added/modified files between --base and --head.
 --all inspects every file in the working tree (except .git).
 
 Approved image folders on this repo (from main):
-  img/            blog photos, share cards, and published derivatives
-  boxing/img/     boxing-section photos
+  img/              blog photos, share cards, and published derivatives
+  boxing/img/       boxing-section photos
+  neminee/images/   Neminee portfolio plates swapped in by the studio
 
 Intentional public contact already published on main (not treated as a leak):
   nemine@nextelite.no
@@ -32,7 +33,7 @@ MAX_IMAGE_BYTES = 2 * 1024 * 1024
 MAX_BINARY_BYTES = 5 * 1024 * 1024
 MAX_NEW_IMAGES = 15
 
-APPROVED_IMAGE_PREFIXES = ("img/", "boxing/img/")
+APPROVED_IMAGE_PREFIXES = ("img/", "boxing/img/", "neminee/images/")
 
 IMAGE_EXTENSIONS = {
     ".png",
@@ -383,7 +384,7 @@ def scan_file(root: Path, rel: str, *, new_image: bool, enforce_image_count: boo
                 Finding(
                     rel,
                     "image outside approved blog asset folders",
-                    "allowed folders: img/, boxing/img/",
+                    "allowed folders: img/, boxing/img/, neminee/images/",
                 )
             )
         if size > MAX_IMAGE_BYTES:

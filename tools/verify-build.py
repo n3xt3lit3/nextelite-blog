@@ -134,6 +134,8 @@ for relpath in [
     "arkiv/index.html", "arkiv/2026.html",
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
+    "neminee/index.html", "neminee/neminee.css", "neminee/neminee.js",
+    "neminee/portfolio-data.js", "templates/neminee.html",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
 for d in ["img", "fonts", "share-cards"]:
@@ -382,7 +384,7 @@ locs = {el.text for el in sm.getroot().findall(".//s:url/s:loc", ns)}
 for required in [
     f"{SITE}/", f"{SITE}/forste-kamp", f"{SITE}/pakken-kom", f"{SITE}/fotball",
     f"{SITE}/arkiv/", f"{SITE}/arkiv/2026",
-    f"{SITE}/boxing/", f"{SITE}/medlemskap/",
+    f"{SITE}/boxing/", f"{SITE}/medlemskap/", f"{SITE}/neminee/",
 ]:
     check(required in locs, f"sitemap: {required}")
 
@@ -532,7 +534,56 @@ check('aria-label="Del lenkeside"' in links_page
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 
-print("(g) Alt 2 footer og blog.css cache-bust")
+print("(g) /neminee/ portfolio")
+neminee_page = read("neminee/index.html")
+neminee_css = read("neminee/neminee.css")
+neminee_js = read("neminee/neminee.js")
+neminee_data = read("neminee/portfolio-data.js")
+check('rel="canonical" href="https://nextelite.no/neminee/"' in neminee_page,
+      "neminee: canonical https://nextelite.no/neminee/")
+check("<title>Neminee</title>" in neminee_page, "neminee: title Neminee")
+check('property="og:url" content="https://nextelite.no/neminee/"' in neminee_page
+      and 'property="og:type" content="website"' in neminee_page,
+      "neminee: Open Graph metadata")
+check("noindex" not in neminee_page.lower(), "neminee: ingen noindex")
+check("ARTIST · INFLUENCER · POSTERS" in neminee_page, "neminee: hero subtitle")
+check("BIOGRAPHY" in neminee_page and "Vesterålen" in neminee_page,
+      "neminee: biography from Vesterålen")
+check("© 2026 NEMINEE" in neminee_page, "neminee: footer copyright")
+neminee_blob = (neminee_page + neminee_css + neminee_js + neminee_data).lower()
+for banned in ("grok", "chatgpt", "openai", "automation"):
+    check(banned not in neminee_blob, f"neminee: ingen {banned}-ord")
+check("cursor.com" not in neminee_blob and "cursor.sh" not in neminee_blob,
+      "neminee: ingen Cursor-produktlenker")
+check("vogue" not in (neminee_page + neminee_data).lower()
+      and "chanel" not in (neminee_page + neminee_data).lower(),
+      "neminee: ingen fremmede magasin- eller motehusnavn")
+with open(os.path.join(ROOT, "neminee", "neminee.css"), "rb") as _nm_css:
+    neminee_css_hash = hashlib.sha256(_nm_css.read()).hexdigest()[:8]
+with open(os.path.join(ROOT, "neminee", "portfolio-data.js"), "rb") as _nm_data:
+    neminee_data_hash = hashlib.sha256(_nm_data.read()).hexdigest()[:8]
+with open(os.path.join(ROOT, "neminee", "neminee.js"), "rb") as _nm_js:
+    neminee_js_hash = hashlib.sha256(_nm_js.read()).hexdigest()[:8]
+check(f'<link rel="stylesheet" href="neminee.css?v={neminee_css_hash}">' in neminee_page,
+      f"neminee: stylesheet cache-bust neminee.css?v={neminee_css_hash}")
+check(f'<script src="portfolio-data.js?v={neminee_data_hash}"></script>' in neminee_page,
+      f"neminee: data cache-bust portfolio-data.js?v={neminee_data_hash}")
+check(f'<script src="neminee.js?v={neminee_js_hash}"></script>' in neminee_page,
+      f"neminee: script cache-bust neminee.js?v={neminee_js_hash}")
+check("repeat(5, 1fr)" in neminee_css and "aspect-ratio: 3 / 4" in neminee_css,
+      "neminee: 5-kolonne grid og 3:4-plater")
+check("#ffffff" in neminee_css.lower() and "#ff4fa3" in neminee_css.lower()
+      and "#ff8c8c" in neminee_css.lower() and "#0b0b0b" in neminee_css.lower(),
+      "neminee: gallery white, jet, electric pink, coral tokens")
+for cat in ("posters", "artwork", "editorial", "covers", "film"):
+    check(f'id: "{cat}"' in neminee_data, f"neminee: kategori {cat} i portfolio-data.js")
+check('image: "images/' in neminee_data or "images/my-poster.jpg" in neminee_data,
+      "neminee: data-fil dokumenterer image: images/… bytte")
+check("VIEW ALL" in neminee_page and 'id="nm-viewer"' in neminee_page,
+      "neminee: spread viewer og VIEW ALL")
+check("style=" not in neminee_page, "neminee: ingen inline style-attributt")
+
+print("(h) Alt 2 footer og blog.css cache-bust")
 with open(os.path.join(ROOT, "assets", "blog.css"), "rb") as _blog_css_fh:
     blog_css_hash = hashlib.sha256(_blog_css_fh.read()).hexdigest()[:8]
 blog_pages = [

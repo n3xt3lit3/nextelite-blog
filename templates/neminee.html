@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Neminee — artist, influencer, and posters. Visual art, music, and editorial work by Nemine Steffensen from Vesterålen, Norway.">
+  <meta name="author" content="Nemine Steffensen">
+  <link rel="canonical" href="https://nextelite.no/neminee/">
+  <meta property="og:title" content="Neminee">
+  <meta property="og:description" content="Artist, influencer, and posters. Visual art, music, and editorial work from Vesterålen.">
+  <meta property="og:url" content="https://nextelite.no/neminee/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Neminee">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Neminee">
+  <meta name="twitter:description" content="Artist, influencer, and posters. Visual art, music, and editorial work from Vesterålen.">
+  <title>Neminee</title>
+  <link rel="stylesheet" href="/fonts/site-fonts.css">
+  <!-- built from templates/neminee.html — edit the template, not this file -->
+  <link rel="stylesheet" href="{{NEMINEE_CSS_HREF}}">
+  <script defer src="https://umami-alpha-gilt.vercel.app/script.js" data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"></script>
+</head>
+<body>
+  <a class="nm-skip" href="#portfolios">Skip to portfolios</a>
+
+  <header class="nm-top" id="top">
+    <div class="nm-top__inner">
+      <div class="nm-brand">
+        <a class="nm-wordmark" href="#top" data-nav="overview">NEMINEE</a>
+        <p class="nm-crumb" id="nm-crumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true"> &gt; </span>
+          <span>Neminee</span>
+        </p>
+      </div>
+      <nav class="nm-nav" aria-label="Neminee">
+        <a class="nm-nav__link is-active" href="#top" data-nav="overview">NEMINEE</a>
+        <a class="nm-nav__link" href="#portfolios" data-nav="portfolios">PORTFOLIOS</a>
+        <a class="nm-nav__link" href="#biography" data-nav="bio">BIO</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="nm-hero" id="overview" aria-labelledby="nm-title">
+      <h1 class="nm-hero__title" id="nm-title">Neminee</h1>
+      <p class="nm-hero__sub">ARTIST · INFLUENCER · POSTERS</p>
+    </section>
+
+    <section class="nm-portfolios" id="portfolios" aria-labelledby="nm-portfolios-label">
+      <div class="nm-portfolios__head">
+        <h2 class="nm-section-label" id="nm-portfolios-label">PORTFOLIOS</h2>
+        <div class="nm-views" role="group" aria-label="Portfolio view">
+          <button class="nm-view is-active" type="button" data-view="overview" aria-pressed="true" aria-label="Overview grid">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <rect x="2" y="2" width="6.5" height="6.5"></rect>
+              <rect x="11.5" y="2" width="6.5" height="6.5"></rect>
+              <rect x="2" y="11.5" width="6.5" height="6.5"></rect>
+              <rect x="11.5" y="11.5" width="6.5" height="6.5"></rect>
+            </svg>
+          </button>
+          <button class="nm-view" type="button" data-view="spread" aria-pressed="false" aria-label="Open spread viewer">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <rect x="1.5" y="3.5" width="7.5" height="13"></rect>
+              <rect x="11" y="3.5" width="7.5" height="13"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="nm-grid" id="nm-grid"></div>
+      <noscript>
+        <p class="nm-noscript">Posters, Artwork, Editorial, Covers, Film.</p>
+      </noscript>
+    </section>
+
+    <section class="nm-viewer" id="nm-viewer" hidden aria-label="Portfolio spread viewer">
+      <div class="nm-stage">
+        <button class="nm-edge nm-edge--prev" type="button" data-step="-1" aria-label="Previous spread">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <div class="nm-spread" id="nm-spread"></div>
+        <button class="nm-edge nm-edge--next" type="button" data-step="1" aria-label="Next spread">
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+      <div class="nm-bar">
+        <p class="nm-bar__cat" id="nm-bar-cat">POSTERS</p>
+        <div class="nm-bar__tools">
+          <p class="nm-bar__count" id="nm-bar-count">[ 01 / 05 ]</p>
+          <button class="nm-bar__all" type="button" id="nm-view-all">VIEW ALL</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="nm-bio" id="biography" aria-labelledby="nm-bio-label">
+      <h2 class="nm-section-label" id="nm-bio-label">BIOGRAPHY</h2>
+      <p class="nm-bio__text">Neminee is Nemine Steffensen’s creative umbrella across visual art, posters, music, and editorial storytelling, rooted in Vesterålen, Norway. The work holds sharp tailoring, high-contrast monochrome, and electric editorial color in the same frame. Each plate is a study of type, cut, and the quiet space around a figure. This page is the working archive of that studio.</p>
+    </section>
+  </main>
+
+  <footer class="nm-foot">
+    <p>© 2026 NEMINEE</p>
+  </footer>
+
+  <script src="{{NEMINEE_DATA_HREF}}"></script>
+  <script src="{{NEMINEE_JS_HREF}}"></script>
+</body>
+</html>
