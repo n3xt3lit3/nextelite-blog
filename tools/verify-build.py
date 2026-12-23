@@ -571,6 +571,57 @@ check(".footer-legal-line" in blog_css
 check(not os.path.exists(os.path.join(ROOT, "preview-styles", "footer-options.html")),
       "preview-styles/footer-options.html er slettet")
 
+# ── (h) Google Analytics 4 gtag ────────────────
+
+print("(h) Google Analytics 4 G-K72WD6CGP9 paa offentlige sider")
+GA_ID = "G-K72WD6CGP9"
+GA_SRC = f"https://www.googletagmanager.com/gtag/js?id={GA_ID}"
+GA_CONFIG = f"gtag('config', '{GA_ID}')"
+SKIP_HTML_DIRS = {".git", "templates", "share-cards", "content", "tools",
+                  "assets", "img", "fonts", "preview-styles"}
+
+
+def public_html_pages():
+    pages = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_HTML_DIRS]
+        for name in filenames:
+            if name.endswith(".html"):
+                pages.append(os.path.relpath(os.path.join(dirpath, name), ROOT))
+    pages.sort()
+    return pages
+
+
+ga_pages = public_html_pages()
+check(len(ga_pages) >= 10, f"GA4: fant {len(ga_pages)} offentlige HTML-sider")
+for relpath in ga_pages:
+    page = read(relpath)
+    head_match = re.search(r"<head\b[^>]*>(.*?)</head>", page, flags=re.I | re.S)
+    head = head_match.group(1) if head_match else ""
+    src_count = page.count(GA_SRC)
+    config_count = page.count(GA_CONFIG)
+    id_count = page.count(GA_ID)
+    check(bool(head_match), f"{relpath}: har <head>")
+    check(src_count == 1, f"{relpath}: gtag.js lastes én gang",
+          f"fant {src_count}")
+    check(config_count == 1, f"{relpath}: gtag config én gang",
+          f"fant {config_count}")
+    check(id_count == 2, f"{relpath}: {GA_ID} kun i src og config",
+          f"fant {id_count}")
+    check(GA_SRC in head and GA_CONFIG in head,
+          f"{relpath}: GA4-tag ligger i <head>")
+    check("window.dataLayer = window.dataLayer || [];" in head
+          and "function gtag(){dataLayer.push(arguments);}" in head
+          and "gtag('js', new Date());" in head,
+          f"{relpath}: standard gtag-init i <head>")
+
+for tpl in ("templates/index.html", "templates/post.html",
+            "templates/arkiv.html", "templates/links.html"):
+    tpl_html = read(tpl)
+    check(tpl_html.count(GA_SRC) == 1 and tpl_html.count(GA_CONFIG) == 1
+          and tpl_html.count(GA_ID) == 2,
+          f"{tpl}: GA4-kilde uten duplikat")
+
 # ── resultat ───────────────────────────────────
 
 print()
