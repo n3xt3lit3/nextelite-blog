@@ -9,7 +9,7 @@ Sjekker (Krav 7 / dvl:// catch):
       JS-innholdsarrayene (git show main:...) OG mot content/posts/*.md
   (c) canonical / og:url / JSON-LD korrekt per side
       (selv-canonical, BlogPosting på alle poster)
-  (d) sitemap.xml komplett inkl. boxing/ og medlemskap/
+  (d) sitemap.xml komplett inkl. boxing/, medlemskap/ og personvern/
   (e) feed.xml er well-formed XML med riktig antall items
 
 Exit 0 = alle PASS. Exit 1 = minst én FAIL.
@@ -128,7 +128,7 @@ def git_show(ref_path):
 print("(a) Dagens URL-stier finnes som filer")
 for relpath in [
     "index.html", "forste-kamp.html", "pakken-kom.html", "fotball.html",
-    "boxing/index.html", "medlemskap/index.html",
+    "boxing/index.html", "medlemskap/index.html", "personvern/index.html",
     "CNAME", "robots.txt", "sitemap.xml", "feed.xml",
     "lang.js", "lang-toggle.css",
     "arkiv/index.html", "arkiv/2026.html",
@@ -382,7 +382,7 @@ locs = {el.text for el in sm.getroot().findall(".//s:url/s:loc", ns)}
 for required in [
     f"{SITE}/", f"{SITE}/forste-kamp", f"{SITE}/pakken-kom", f"{SITE}/fotball",
     f"{SITE}/arkiv/", f"{SITE}/arkiv/2026",
-    f"{SITE}/boxing/", f"{SITE}/medlemskap/",
+    f"{SITE}/boxing/", f"{SITE}/medlemskap/", f"{SITE}/personvern/",
 ]:
     check(required in locs, f"sitemap: {required}")
 
@@ -543,6 +543,7 @@ blog_pages = [
     ("snake-oil.html", "assets/blog.css"),
     ("arkiv/index.html", "../assets/blog.css"),
     ("arkiv/2026.html", "../assets/blog.css"),
+    ("personvern/index.html", "../assets/blog.css"),
 ]
 legal_line_1 = '<span class="footer-legal-line">© 2026 NEMINEE STEFFENSEN ENK</span>'
 legal_line_2 = '<span class="footer-legal-line">ORG.NR. 926 490 486 · VESTERÅLEN</span>'
@@ -570,6 +571,134 @@ check(".footer-legal-line" in blog_css
       "blog.css: to-linjers legal uten nowrap-pyramide")
 check(not os.path.exists(os.path.join(ROOT, "preview-styles", "footer-options.html")),
       "preview-styles/footer-options.html er slettet")
+
+# ── (h) Google Analytics 4 gtag ────────────────
+
+print("(h) Google Analytics 4 G-K72WD6CGP9 paa offentlige sider")
+GA_ID = "G-K72WD6CGP9"
+GA_SRC = f"https://www.googletagmanager.com/gtag/js?id={GA_ID}"
+GA_CONFIG = f"gtag('config', '{GA_ID}')"
+SKIP_HTML_DIRS = {".git", "templates", "share-cards", "content", "tools",
+                  "assets", "img", "fonts", "preview-styles"}
+
+
+def public_html_pages():
+    pages = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_HTML_DIRS]
+        for name in filenames:
+            if name.endswith(".html"):
+                pages.append(os.path.relpath(os.path.join(dirpath, name), ROOT))
+    pages.sort()
+    return pages
+
+
+ga_pages = public_html_pages()
+check(len(ga_pages) >= 10, f"GA4: fant {len(ga_pages)} offentlige HTML-sider")
+for relpath in ga_pages:
+    page = read(relpath)
+    head_match = re.search(r"<head\b[^>]*>(.*?)</head>", page, flags=re.I | re.S)
+    head = head_match.group(1) if head_match else ""
+    src_count = page.count(GA_SRC)
+    config_count = page.count(GA_CONFIG)
+    id_count = page.count(GA_ID)
+    check(bool(head_match), f"{relpath}: har <head>")
+    check(src_count == 1, f"{relpath}: gtag.js lastes én gang",
+          f"fant {src_count}")
+    check(config_count == 1, f"{relpath}: gtag config én gang",
+          f"fant {config_count}")
+    if relpath == "personvern/index.html":
+        check(head.count(GA_ID) == 2, f"{relpath}: {GA_ID} kun i src og config i <head>",
+              f"fant {head.count(GA_ID)}")
+        check(GA_ID in page, f"{relpath}: nevner {GA_ID}")
+    else:
+        check(id_count == 2, f"{relpath}: {GA_ID} kun i src og config",
+              f"fant {id_count}")
+    check(GA_SRC in head and GA_CONFIG in head,
+          f"{relpath}: GA4-tag ligger i <head>")
+    check("window.dataLayer = window.dataLayer || [];" in head
+          and "function gtag(){dataLayer.push(arguments);}" in head
+          and "gtag('js', new Date());" in head,
+          f"{relpath}: standard gtag-init i <head>")
+
+for tpl in ("templates/index.html", "templates/post.html",
+            "templates/arkiv.html", "templates/links.html",
+            "templates/personvern.html"):
+    tpl_html = read(tpl)
+    check(tpl_html.count(GA_SRC) == 1 and tpl_html.count(GA_CONFIG) == 1,
+          f"{tpl}: GA4-kilde uten duplikat")
+    if tpl == "templates/personvern.html":
+        check(tpl_html.count(GA_ID) >= 2, f"{tpl}: GA4-ID i src og config")
+    else:
+        check(tpl_html.count(GA_ID) == 2, f"{tpl}: GA4-kilde uten duplikat")
+
+# ── (i) Consent Mode v2, personvern og footer ──
+
+print("(i) Consent Mode v2, /personvern/ og footer-lenke")
+CONSENT_DEFAULT = "gtag('consent', 'default'"
+CONSENT_DENIED = "analytics_storage: 'denied'"
+CONSENT_KEY = "nextelite_analytics_consent"
+check(os.path.exists(os.path.join(ROOT, "personvern", "index.html")),
+      "finnes: /personvern/index.html")
+check(os.path.exists(os.path.join(ROOT, "assets", "consent.js")),
+      "finnes: /assets/consent.js")
+check(os.path.exists(os.path.join(ROOT, "assets", "consent.css")),
+      "finnes: /assets/consent.css")
+consent_js = read("assets/consent.js")
+check(CONSENT_KEY in consent_js
+      and "Godta" in consent_js
+      and "Avslå" in consent_js
+      and 'href="/personvern/"' in consent_js
+      and "gtag(\"consent\", \"update\"" in consent_js,
+      "consent.js: lagrer valg, Godta/Avslå og personvern-lenke")
+
+personvern = read("personvern/index.html")
+check("Neminee Steffensen ENK" in personvern
+      and "926 490 486" in personvern
+      and "Google Analytics 4" in personvern
+      and "Umami" in personvern
+      and "Datatilsynet" in personvern
+      and "Endre cookie-valg" in personvern
+      and "data-consent-manage" in personvern
+      and "data-consent-status" in personvern
+      and "Godtatt" in consent_js
+      and "Avslått" in consent_js
+      and "Ikke valgt" in personvern,
+      "personvern: ansvarlig, GA4, Umami, rettigheter og cookie-valg")
+check('href="mailto:nemine@nextelite.no"' in personvern,
+      "personvern: offentlig kontaktadresse")
+
+for relpath in ga_pages:
+    page = read(relpath)
+    head_match = re.search(r"<head\b[^>]*>(.*?)</head>", page, flags=re.I | re.S)
+    head = head_match.group(1) if head_match else ""
+    default_idx = head.find(CONSENT_DEFAULT)
+    js_idx = head.find("gtag('js', new Date());")
+    config_idx = head.find(GA_CONFIG)
+    check(default_idx != -1 and CONSENT_DENIED in head
+          and "ad_storage: 'denied'" in head
+          and "ad_user_data: 'denied'" in head
+          and "ad_personalization: 'denied'" in head,
+          f"{relpath}: Consent Mode default denied")
+    check(default_idx != -1 and js_idx != -1 and config_idx != -1
+          and default_idx < js_idx < config_idx,
+          f"{relpath}: consent default før gtag js og config")
+    check(CONSENT_KEY in head
+          and "analytics_storage: 'granted'" in head,
+          f"{relpath}: lagret Godta gjenopprettes før config")
+    check("/assets/consent.css" in head and "/assets/consent.js" in page,
+          f"{relpath}: delt consent.css og consent.js")
+    check('href="/personvern/"' in page,
+          f"{relpath}: footer-lenke til /personvern/")
+
+for tpl in ("templates/index.html", "templates/post.html",
+            "templates/arkiv.html", "templates/links.html",
+            "templates/personvern.html"):
+    tpl_html = read(tpl)
+    check(CONSENT_DEFAULT in tpl_html and CONSENT_DENIED in tpl_html
+          and 'href="/personvern/"' in tpl_html
+          and "/assets/consent.js" in tpl_html,
+          f"{tpl}: consent default og Personvern-lenke")
 
 # ── resultat ───────────────────────────────────
 
