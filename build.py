@@ -58,10 +58,11 @@ SITE_PLAYLIST = {
 MARQUEE_LOOP_COPIES = 6
 
 # Statisk innhold utenfor bloggen — inn i sitemap (Krav 7d).
-# personvern/ og salgsbetingelser/ er fjernet fra nettstedet.
+# salgsbetingelser/ er fjernet fra nettstedet.
 STATIC_SECTIONS = [
     "/boxing/",
     "/medlemskap/",
+    "/personvern/",
 ]
 
 
@@ -882,6 +883,20 @@ def apply_blog_css_href(html, template_name):
     return html.replace(placeholder, blog_css_href())
 
 
+def build_personvern_page(posts):
+    """Kort personvernside. Samme skall som arkiv: marquee, nav og magasin-footer."""
+    tpl = read_template("personvern.html")
+    repl = {
+        "{{NAV}}": nav_html("index", "arkiv", root="../"),
+        "{{MARQUEE}}": marquee_html(posts[0], root="../"),
+    }
+    out = tpl
+    for k, v in repl.items():
+        out = out.replace(k, v)
+    out = apply_blog_css_href(out, "templates/personvern.html")
+    write_out(os.path.join("personvern", "index.html"), out)
+
+
 def build_links_page(posts):
     """Photo-free /links/ page. Newest-post CTA follows posts[0] after date sort."""
     latest = posts[0]
@@ -1106,6 +1121,7 @@ def main():
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
     build_links_page(posts)
+    build_personvern_page(posts)
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")

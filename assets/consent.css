@@ -1,0 +1,141 @@
+/* Shared cookie bar and consent controls. Tokens live here so boxing,
+   medlemskap, and /links/ can load the bar without the blog stylesheet. */
+:root {
+  --consent-bg: #ffffff;
+  --consent-text: #67645d;
+  --consent-ink: #000000;
+  --consent-border: rgba(74, 74, 74, 0.16);
+  --consent-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.consent-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 16px clamp(20px, 6vw, 120px);
+  background: var(--bg, var(--consent-bg));
+  color: var(--text, var(--consent-text));
+  border-top: 1px solid var(--border, var(--consent-border));
+  font-family: var(--font, var(--consent-font));
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.consent-bar[hidden] {
+  display: none;
+}
+
+body.consent-bar-visible {
+  padding-bottom: var(--consent-bar-space, 8rem);
+}
+
+.consent-bar p {
+  margin: 0;
+  max-width: 42rem;
+}
+
+.consent-bar a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consent-bar__actions,
+.consent-manage__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.consent-bar__actions button,
+.consent-manage__actions button {
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--heading-color, var(--consent-ink));
+  background: var(--bg, var(--consent-bg));
+  color: var(--heading-color, var(--consent-ink));
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.consent-bar__actions button:focus-visible,
+.consent-manage__actions button:focus-visible,
+.consent-bar a:focus-visible {
+  outline: 2px solid var(--heading-color, var(--consent-ink));
+  outline-offset: 2px;
+}
+
+.consent-manage {
+  margin-top: 32px;
+}
+
+.consent-manage__status {
+  margin: 0 0 16px 0;
+}
+
+.consent-manage p {
+  margin: 0 0 16px 0;
+}
+
+.footer-privacy {
+  margin: 0;
+  font-family: var(--font, var(--consent-font));
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-privacy a {
+  color: var(--text-light, var(--consent-text));
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-privacy a:hover,
+.footer-privacy a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.links-privacy {
+  margin: 32px 0 0 0;
+  text-align: center;
+  font-family: var(--ps-font, var(--consent-font));
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.links-privacy a {
+  color: var(--ps-muted, var(--consent-text));
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .consent-bar {
+    padding: 16px 20px 20px;
+  }
+
+  .consent-bar__actions {
+    width: 100%;
+  }
+
+  .consent-bar__actions button {
+    flex: 1;
+  }
+}
