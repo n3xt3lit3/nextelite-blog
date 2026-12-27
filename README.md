@@ -21,7 +21,8 @@ Repoet inneholder alltid ferdigbygd HTML — GitHub Pages serverer roten direkte
 | Sti | Hva |
 |---|---|
 | `content/posts/` | Kilden. Én `.md`-fil per post, NO+EN sammen. |
-| `templates/` | HTML-skall for post, forside og arkiv. |
+| `data/challenges.json` | Challenges på `/links/`. Ny rad = ett objekt + `python3 build.py`. |
+| `templates/` | HTML-skall for post, forside, arkiv og lenkeside. |
 | `assets/blog.css` | All stil. Blog-paletten er CEO-smak, egen fra brand-tokens. |
 | `assets/blog.js` | Språkbryter, fade-in, nav-skjuling. |
 | `build.py` | Generatoren. `python3 build.py`, ingen avhengigheter. |

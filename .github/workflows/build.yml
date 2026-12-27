@@ -11,6 +11,8 @@ on:
       - "content/**"
       - "templates/**"
       - "assets/**"
+      - "data/**"
+      - "links/links.css"
       - "build.py"
       - "tools/verify-build.py"
 

@@ -334,6 +334,78 @@ a.ps-btn,
   outline-color: var(--ps-white);
 }
 
+.ps-challenges {
+  margin-top: 28px;
+}
+
+.ps-challenges-heading {
+  margin: 0 0 8px;
+  color: var(--ps-ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.ps-challenges-note {
+  margin: 0 0 12px;
+  color: var(--ps-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.ps-challenge-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps-challenge-row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  min-height: var(--ps-touch);
+  padding: 14px 16px;
+  background: var(--ps-card);
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius-card);
+  box-shadow: var(--ps-shadow-soft);
+}
+
+.ps-challenge-num {
+  color: var(--ps-muted);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  padding-top: 1px;
+}
+
+.ps-challenge-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.ps-challenge-copy strong {
+  color: var(--ps-ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.ps-challenge-copy time {
+  color: var(--ps-muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
 @media (min-width: 720px) {
   .ps-page {
     padding: 28px 24px 64px;
