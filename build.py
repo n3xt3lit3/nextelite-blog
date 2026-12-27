@@ -8,7 +8,8 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - index.html         forsiden = nyeste post + post-nav (dagens semantikk)
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
-  - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post
+  - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post;
+                       Challenges-seksjonen leses fra data/challenges.json
   - sitemap.xml        alle poster + arkiv + boxing/medlemskap
   - feed.xml           RSS 2.0
 
@@ -37,6 +38,12 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.abspath(__file__))
 POSTS_DIR = os.path.join(ROOT, "content", "posts")
 TEMPLATES_DIR = os.path.join(ROOT, "templates")
+CHALLENGES_PATH = os.path.join(ROOT, "data", "challenges.json")
+
+NO_MONTHS = (
+    "januar", "februar", "mars", "april", "mai", "juni",
+    "juli", "august", "september", "oktober", "november", "desember",
+)
 
 SITE = "https://nextelite.no"
 SITE_NAME = "nextelite"
@@ -882,6 +889,99 @@ def apply_blog_css_href(html, template_name):
     return html.replace(placeholder, blog_css_href())
 
 
+def format_challenge_date_no(iso_date):
+    """ISO-dato → '26. desember 2026' for /links/."""
+    parsed = datetime.date.fromisoformat(iso_date)
+    return f"{parsed.day}. {NO_MONTHS[parsed.month - 1]} {parsed.year}"
+
+
+def load_challenges():
+    """Les data/challenges.json. Ny challenge = ett objekt + python3 build.py."""
+    if not os.path.isfile(CHALLENGES_PATH):
+        sys.exit("data/challenges.json mangler")
+    with open(CHALLENGES_PATH, encoding="utf-8") as fh:
+        try:
+            payload = json.load(fh)
+        except json.JSONDecodeError as exc:
+            sys.exit(f"data/challenges.json: ugyldig JSON ({exc})")
+    if not isinstance(payload, dict):
+        sys.exit("data/challenges.json: roten må være et objekt")
+    heading = payload.get("heading")
+    if not isinstance(heading, str) or not heading.strip():
+        sys.exit("data/challenges.json: heading må være en ikke-tom streng")
+    subtitle = payload.get("subtitle", "")
+    if subtitle is None:
+        subtitle = ""
+    if not isinstance(subtitle, str):
+        sys.exit("data/challenges.json: subtitle må være en streng")
+    items = payload.get("challenges")
+    if not isinstance(items, list) or not items:
+        sys.exit("data/challenges.json: challenges må være en ikke-tom liste")
+    cleaned = []
+    seen = set()
+    for index, item in enumerate(items, start=1):
+        if not isinstance(item, dict):
+            sys.exit(f"data/challenges.json: challenges[{index}] må være et objekt")
+        number = item.get("number")
+        date = item.get("date")
+        name = item.get("name")
+        if not isinstance(number, int) or isinstance(number, bool) or number < 1:
+            sys.exit(f"data/challenges.json: challenges[{index}].number må være et positivt heltall")
+        if number in seen:
+            sys.exit(f"data/challenges.json: duplikat challenge-nummer {number}")
+        seen.add(number)
+        if not isinstance(date, str):
+            sys.exit(f"data/challenges.json: challenges[{index}].date må være YYYY-MM-DD")
+        try:
+            datetime.date.fromisoformat(date)
+        except ValueError:
+            sys.exit(f"data/challenges.json: challenges[{index}].date må være YYYY-MM-DD")
+        if not isinstance(name, str) or not name.strip():
+            sys.exit(f"data/challenges.json: challenges[{index}].name må være en ikke-tom streng")
+        cleaned.append({
+            "number": number,
+            "date": date,
+            "date_label": format_challenge_date_no(date),
+            "name": name.strip(),
+        })
+    cleaned.sort(key=lambda row: row["number"])
+    return {
+        "heading": heading.strip(),
+        "subtitle": subtitle.strip(),
+        "challenges": cleaned,
+    }
+
+
+def challenges_html(data=None):
+    """Statisk Challenges-seksjon for /links/. Ingen statusmerker på vanlige rader."""
+    data = data if data is not None else load_challenges()
+    rows = []
+    for item in data["challenges"]:
+        rows.append(
+            "        <li class=\"ps-challenge-row\">\n"
+            f"          <span class=\"ps-challenge-num\">#{item['number']}</span>\n"
+            "          <span class=\"ps-challenge-copy\">\n"
+            f"            <strong>{esc_text(item['name'])}</strong>\n"
+            f"            <time datetime=\"{attr(item['date'])}\">{esc_text(item['date_label'])}</time>\n"
+            "          </span>\n"
+            "        </li>"
+        )
+    subtitle_html = ""
+    if data["subtitle"]:
+        subtitle_html = (
+            f'      <p class="ps-challenges-note">{esc_text(data["subtitle"])}</p>\n'
+        )
+    return (
+        '    <section id="challenges" class="ps-challenges" aria-labelledby="challenges-heading">\n'
+        f'      <h2 id="challenges-heading" class="ps-challenges-heading">{esc_text(data["heading"])}</h2>\n'
+        f"{subtitle_html}"
+        '      <ol class="ps-challenge-list">\n'
+        + "\n".join(rows)
+        + "\n      </ol>\n"
+        "    </section>"
+    )
+
+
 def build_links_page(posts):
     """Photo-free /links/ page. Newest-post CTA follows posts[0] after date sort."""
     latest = posts[0]
@@ -891,9 +991,12 @@ def build_links_page(posts):
         sys.exit("templates/links.html: mangler {{NEWEST_HREF}}")
     if "{{LINKS_CSS_HREF}}" not in tpl:
         sys.exit("templates/links.html: mangler {{LINKS_CSS_HREF}}")
+    if "{{CHALLENGES}}" not in tpl:
+        sys.exit("templates/links.html: mangler {{CHALLENGES}}")
     css_href = f"links.css?v={links_css_content_hash()}"
     out = tpl.replace("{{NEWEST_HREF}}", attr(newest_href))
     out = out.replace("{{LINKS_CSS_HREF}}", attr(css_href))
+    out = out.replace("{{CHALLENGES}}", challenges_html())
     write_out(os.path.join("links", "index.html"), out)
 
 

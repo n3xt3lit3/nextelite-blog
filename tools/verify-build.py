@@ -133,6 +133,7 @@ for relpath in [
     "lang.js", "lang-toggle.css",
     "arkiv/index.html", "arkiv/2026.html",
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
+    "data/challenges.json",
     "img/baklengs-nyksund.jpg",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
@@ -529,6 +530,62 @@ check('aria-label="Del lenkeside"' in links_page
       and 'role="status"' in links_page
       and 'aria-live="polite"' in links_page,
       "links: del-knapp, navigator.share og Kopiert-bekreftelse")
+
+print("(f2) /links/ Challenges")
+challenges_path = os.path.join(ROOT, "data", "challenges.json")
+check(os.path.isfile(challenges_path), "links: data/challenges.json finnes")
+challenges_data = {}
+if os.path.isfile(challenges_path):
+    with open(challenges_path, encoding="utf-8") as _challenges_fh:
+        try:
+            challenges_data = json.load(_challenges_fh)
+        except json.JSONDecodeError as exc:
+            check(False, "links: data/challenges.json er gyldig JSON", str(exc))
+            challenges_data = {}
+check(isinstance(challenges_data, dict), "links: challenges.json rot er et objekt")
+challenge_items = challenges_data.get("challenges") if isinstance(challenges_data, dict) else None
+check(isinstance(challenge_items, list) and len(challenge_items) >= 1,
+      "links: challenges.json har minst én challenge")
+check(challenges_data.get("heading") == "Challenges",
+      "links: challenges.json heading er Challenges")
+section_match = re.search(
+    r'<section id="challenges" class="ps-challenges"[^>]*>(.*?)</section>',
+    links_page, flags=re.S)
+section_html = section_match.group(0) if section_match else ""
+section_text = norm(section_html)
+check(bool(section_match), "links: Challenges-seksjon rendres på links/index.html")
+check('<h2 id="challenges-heading" class="ps-challenges-heading">Challenges</h2>' in links_page,
+      "links: Challenges-overskrift er plain")
+check("#1" in section_text, "links: challenge #1 vises")
+check("2. juledag Challenge" in section_text, "links: 2. juledag Challenge vises")
+check("26. desember 2026" in section_text, "links: 26. desember 2026 vises")
+check('datetime="2026-12-26"' in section_html, "links: challenge #1 har datetime 2026-12-26")
+if isinstance(challenge_items, list):
+    rendered_rows = re.findall(r'<li class="ps-challenge-row">', section_html)
+    check(len(rendered_rows) == len(challenge_items),
+          f"links: {len(rendered_rows)} challenge-rader == {len(challenge_items)} JSON-rader")
+    for item in challenge_items:
+        if not isinstance(item, dict):
+            check(False, "links: hver challenge i JSON er et objekt")
+            continue
+        number = item.get("number")
+        name = item.get("name", "")
+        date = item.get("date", "")
+        check(f"#{number}" in section_text and name in section_text,
+              f"links: challenge #{number} {name} rendres fra JSON")
+        check(f'datetime="{date}"' in section_html,
+              f"links: challenge #{number} datetime={date}")
+check("badge" not in section_html.lower() and "status" not in section_html.lower(),
+      "links: ingen statusmerker på challenge-rader")
+check("border-left" not in links_css.split(".ps-challenges", 1)[-1][:1200],
+      "links: Challenges-CSS uten dekorativ venstrekant")
+check(".ps-challenge-row" in links_css and ".ps-challenges-heading" in links_css,
+      "links: Challenges-stil ligger i links.css")
+check("®" not in links_page and "Patent Pending" not in links_page,
+      "links: ingen ® eller Patent Pending")
+builder = runpy.run_path(os.path.join(ROOT, "build.py"))
+check(builder["format_challenge_date_no"]("2026-12-26") == "26. desember 2026",
+      "links: ISO-dato formateres til 26. desember 2026")
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 
