@@ -675,8 +675,8 @@ check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and 'target="_blank"' in newsletter_page
       and "Join APEX on Skool ↗" in newsletter_page
       and "Bli med i APEX på Skool ↗" in newsletter_page
-      and "I follow APEX for the daily briefing." in newsletter_page
-      and "Jeg følger APEX for den daglige briefingen." in newsletter_page
+      and "I follow APEX for documentation." in newsletter_page
+      and "Jeg følger APEX for dokumentasjon." in newsletter_page
       and "Avspillingen startet ikke" not in newsletter_page
       and "Åpne på YouTube" not in newsletter_page
       and "data-apex-video-feedback" not in newsletter_page,
