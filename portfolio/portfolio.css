@@ -1,0 +1,326 @@
+/* /portfolio/ — Nordic Series I. Tokens come from assets/blog.css. */
+
+body.portfolio-layout main {
+  max-width: 1120px;
+  padding: 128px var(--side) 80px;
+}
+
+.portfolio-header {
+  margin-bottom: 40px;
+}
+
+.portfolio-kicker {
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+
+.portfolio-title {
+  font-family: var(--heading);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--heading-color);
+  margin: 0 0 12px;
+}
+
+.portfolio-place {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 24px;
+  margin: 0 0 64px;
+}
+
+.portfolio-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card-bg);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.portfolio-card:hover {
+  box-shadow: 0 8px 22px rgba(17, 17, 17, 0.08);
+}
+
+.portfolio-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg-warm);
+}
+
+.portfolio-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-card-copy {
+  display: grid;
+  gap: 4px;
+  padding: 16px 16px 18px;
+}
+
+.portfolio-card-number {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolio-card-title {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--heading-color);
+}
+
+.portfolio-card-meta {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.portfolio-specs {
+  margin: 0 0 24px;
+}
+
+.portfolio-specs h2 {
+  font-family: var(--heading);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--heading-color);
+  margin: 0 0 16px;
+}
+
+.portfolio-specs-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.portfolio-specs table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.portfolio-specs th,
+.portfolio-specs td {
+  padding: 16px 18px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 15px;
+  line-height: 1.55;
+  border-top: 1px solid var(--border);
+}
+
+.portfolio-specs tr:first-child th,
+.portfolio-specs tr:first-child td {
+  border-top: 0;
+}
+
+.portfolio-specs th {
+  width: 38%;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.portfolio-specs td {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.portfolio-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 10, 10, 0.78);
+}
+
+.portfolio-lightbox.is-open {
+  display: flex;
+}
+
+.portfolio-lightbox-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1080px);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 16px 20px;
+}
+
+.portfolio-lightbox-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.portfolio-lightbox-count {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolio-lightbox-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.portfolio-lightbox-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--heading-color);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.portfolio-lightbox-figure {
+  margin: 0;
+}
+
+.portfolio-lightbox-frame {
+  display: block;
+  width: min(100%, calc((100vh - 280px) * 4 / 3));
+  max-height: calc(100vh - 280px);
+  margin-inline: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg-warm);
+  border-radius: 12px;
+}
+
+.portfolio-lightbox-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--color-near-black, var(--heading-color));
+}
+
+.portfolio-lightbox-copy {
+  display: grid;
+  gap: 6px;
+  padding: 16px 4px 0;
+}
+
+.portfolio-lightbox-title {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--heading-color);
+}
+
+.portfolio-lightbox-meta,
+.portfolio-lightbox-print,
+.portfolio-lightbox-credit {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+body.portfolio-lightbox-open {
+  overflow: hidden;
+}
+
+body.portfolio-layout .footer-legal {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 768px) {
+  body.portfolio-layout main {
+    padding: 104px 20px 64px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .portfolio-specs th,
+  .portfolio-specs td {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  .portfolio-specs th {
+    padding-bottom: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .portfolio-specs tr:first-child th {
+    border-top: 0;
+  }
+
+  .portfolio-specs td {
+    border-top: 0;
+    padding-top: 4px;
+  }
+
+  .portfolio-lightbox {
+    padding: 12px;
+  }
+
+  .portfolio-lightbox-panel {
+    max-height: calc(100vh - 24px);
+    padding: 12px;
+  }
+
+  .portfolio-lightbox-frame {
+    width: 100%;
+    max-height: calc(100vh - 320px);
+  }
+}

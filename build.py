@@ -9,6 +9,7 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
   - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post
+  - portfolio/index.html  Nordic Series I fra data/nordic-series-i.json
   - sitemap.xml        alle poster + arkiv + boxing/medlemskap
   - feed.xml           RSS 2.0
 
@@ -62,6 +63,7 @@ MARQUEE_LOOP_COPIES = 6
 STATIC_SECTIONS = [
     "/boxing/",
     "/medlemskap/",
+    "/portfolio/",
 ]
 
 
@@ -875,6 +877,105 @@ def blog_css_href():
     return f"assets/blog.css?v={blog_css_content_hash()}"
 
 
+def portfolio_css_content_hash():
+    """Short deterministic SHA-256 of portfolio/portfolio.css for cache-busting."""
+    css_path = os.path.join(ROOT, "portfolio", "portfolio.css")
+    with open(css_path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:8]
+
+
+def load_portfolio_series():
+    path = os.path.join(ROOT, "data", "nordic-series-i.json")
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    pieces = data.get("pieces") or []
+    if len(pieces) != 4:
+        sys.exit("data/nordic-series-i.json: forventet 4 pieces")
+    for piece in pieces:
+        for key in ("number", "title", "location", "date", "alt", "thumb", "full"):
+            if not piece.get(key):
+                sys.exit(f"data/nordic-series-i.json: piece mangler {key}")
+        for rel in (piece["thumb"], piece["full"]):
+            full = os.path.join(ROOT, "portfolio", rel)
+            if not os.path.isfile(full):
+                sys.exit(f"portfolio asset mangler: {rel}")
+    return data
+
+
+def render_portfolio_content(series):
+    cards = []
+    total = len(series["pieces"])
+    print_note = series.get("print_note", "Archival fine-art print, 4:3")
+    credit = series.get("copyright", "© 2026 Neminee")
+    for i, piece in enumerate(series["pieces"]):
+        meta = f'{piece["location"]} · {piece["date"]}'
+        loading = "eager" if i == 0 else "lazy"
+        cards.append(
+            f'''    <button class="portfolio-card" type="button" data-piece-index="{i}"'''
+            f''' data-full="{attr(piece["full"])}" data-alt="{attr(piece["alt"])}"'''
+            f''' data-title="{attr(piece["title"])}" data-meta="{attr(meta)}"'''
+            f''' data-print="{attr(print_note)}" data-credit="{attr(credit)}">
+      <span class="portfolio-frame">
+        <img src="{attr(piece["thumb"])}" srcset="{attr(piece["thumb"])} 1200w, {attr(piece["full"])} 2400w" sizes="(max-width: 768px) 100vw, 540px" width="{int(piece.get("thumb_width", 1200))}" height="{int(piece.get("thumb_height", 900))}" alt="{attr(piece["alt"])}" loading="{loading}">
+      </span>
+      <span class="portfolio-card-copy">
+        <span class="portfolio-card-number">{esc_text(piece["number"])} / {total:02d}</span>
+        <span class="portfolio-card-title">{esc_text(piece["title"])}</span>
+        <span class="portfolio-card-meta">{esc_text(meta)}</span>
+      </span>
+    </button>'''
+        )
+    rows = []
+    for spec in series.get("print_specs") or []:
+        rows.append(
+            "        <tr>"
+            f'<th scope="row">{esc_text(spec["label"])}</th>'
+            f'<td>{esc_text(spec["value"])}</td>'
+            "</tr>"
+        )
+    return f'''  <header class="portfolio-header">
+    <p class="portfolio-kicker">{esc_text(series["artist"])}</p>
+    <h1 class="portfolio-title">{esc_text(series["title"])}</h1>
+    <p class="portfolio-place">{esc_text(series["place"])}</p>
+  </header>
+  <section class="portfolio-grid" aria-label="{attr(series["title"])}">
+{chr(10).join(cards)}
+  </section>
+  <section class="portfolio-specs" aria-labelledby="print-specifications">
+    <h2 id="print-specifications">Print specifications</h2>
+    <div class="portfolio-specs-card">
+      <table>
+        <tbody>
+{chr(10).join(rows)}
+        </tbody>
+      </table>
+    </div>
+  </section>'''
+
+
+def build_portfolio_page():
+    series = load_portfolio_series()
+    tpl = read_template("portfolio.html")
+    css_href = f"portfolio.css?v={portfolio_css_content_hash()}"
+    repl = {
+        "{{DESCRIPTION}}": attr(series["description"]),
+        "{{CANONICAL}}": attr(series["canonical"]),
+        "{{OG_TITLE}}": attr(f'{series["artist"]} — {series["title"]}'),
+        "{{OG_IMAGE}}": attr(series["og_image"]),
+        "{{NAV}}": nav_html("index", "post", root="../"),
+        "{{CONTENT}}": render_portfolio_content(series),
+        "{{PORTFOLIO_CSS_HREF}}": attr(css_href),
+        "{{FOOTER_COPYRIGHT}}": esc_text(series["footer_copyright"]),
+        "{{BLOG_CSS_HREF}}": blog_css_href(),
+    }
+    out = tpl
+    for key, value in repl.items():
+        if key not in out:
+            sys.exit(f"templates/portfolio.html: mangler {key}")
+        out = out.replace(key, value)
+    write_out(os.path.join("portfolio", "index.html"), out)
+
+
 def apply_blog_css_href(html, template_name):
     placeholder = "{{BLOG_CSS_HREF}}"
     if placeholder not in html:
@@ -1106,6 +1207,7 @@ def main():
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
     build_links_page(posts)
+    build_portfolio_page()
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")

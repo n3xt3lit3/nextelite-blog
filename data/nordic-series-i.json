@@ -1,0 +1,85 @@
+{
+  "slug": "nordic-series-i",
+  "artist": "Neminee",
+  "title": "Nordic Series I",
+  "place": "Nyksund & Vesterålen, Norway",
+  "canonical": "https://nextelite.no/portfolio/",
+  "description": "Nordic Series I by Neminee. Four photographs from Nyksund and Vesterålen, Norway.",
+  "copyright": "© 2026 Neminee",
+  "footer_copyright": "© 2026 Neminee Steffensen ENK / Neminee. All rights reserved.",
+  "print_note": "Archival fine-art print, 4:3",
+  "aspect_ratio": "4:3",
+  "og_image": "https://nextelite.no/portfolio/images/01-nyksund-winter-pier-2400px-srgb.jpg",
+  "pieces": [
+    {
+      "number": "01",
+      "title": "Nyksund Winter Pier",
+      "location": "Nyksund, Norway",
+      "date": "March 2019",
+      "alt": "Nyksund harbour in winter, red and pale houses along a rocky shore, snow-covered mountains under a grey sky",
+      "thumb": "images/01-nyksund-winter-pier-1200px-srgb.jpg",
+      "full": "images/01-nyksund-winter-pier-2400px-srgb.jpg",
+      "width": 2400,
+      "height": 1800,
+      "thumb_width": 1200,
+      "thumb_height": 900
+    },
+    {
+      "number": "02",
+      "title": "Arctic Harbor Dusk",
+      "location": "Vesterålen, Norway",
+      "date": "April 2019",
+      "alt": "Arctic harbour at dusk, a cargo ship at the quay, snow-covered peaks reflected in still water",
+      "thumb": "images/02-arctic-harbor-dusk-1200px-srgb.jpg",
+      "full": "images/02-arctic-harbor-dusk-2400px-srgb.jpg",
+      "width": 2400,
+      "height": 1800,
+      "thumb_width": 1200,
+      "thumb_height": 900
+    },
+    {
+      "number": "03",
+      "title": "Golden Fjord Reflection",
+      "location": "Vesterålen, Norway",
+      "date": "April 2019",
+      "alt": "Golden evening light over a fjord, snow-covered mountains mirrored in calm water beside a harbour quay",
+      "thumb": "images/03-golden-fjord-reflection-1200px-srgb.jpg",
+      "full": "images/03-golden-fjord-reflection-2400px-srgb.jpg",
+      "width": 2400,
+      "height": 1800,
+      "thumb_width": 1200,
+      "thumb_height": 900
+    },
+    {
+      "number": "04",
+      "title": "Still Winter Bay",
+      "location": "Vesterålen, Norway",
+      "date": "April 2019",
+      "alt": "Still winter bay with a pale shore, calm water, and snow-covered mountains under a light sky",
+      "thumb": "images/04-still-winter-bay-1200px-srgb.jpg",
+      "full": "images/04-still-winter-bay-2400px-srgb.jpg",
+      "width": 2400,
+      "height": 1800,
+      "thumb_width": 1200,
+      "thumb_height": 900
+    }
+  ],
+  "print_specs": [
+    {
+      "label": "Aspect ratio",
+      "value": "4:3"
+    },
+    {
+      "label": "Gallery fine art (300 DPI)",
+      "value": "up to 34 × 25.6 cm (A4 or 30 × 40 cm matted)"
+    },
+    {
+      "label": "Framed wall print (200 DPI)",
+      "value": "up to 51 × 38.4 cm (A3 or 40 × 50 cm frame)"
+    },
+    {
+      "label": "Large format",
+      "value": "50 × 70 cm (68 × 51 cm @ 300 DPI / up to 102 × 76 cm @ 200 DPI large-print editions)"
+    }
+  ]
+}
