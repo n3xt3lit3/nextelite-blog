@@ -134,6 +134,7 @@ for relpath in [
     "arkiv/index.html", "arkiv/2026.html",
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
+    "img/xrp-playbook-tile.jpg", "img/share-cards/xrp-playbook-og.jpg",
     "xrp-playbook/index.html", "xrp-playbook/xrp-playbook.css", "data/xrp-playbook.json",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
@@ -424,17 +425,23 @@ check("All previews" not in links_page, "links: ingen All previews-knapp")
 check("preview-styles" not in links_page and "preview-styles" not in links_css,
       "links: ingen preview-styles-referanser")
 img_tags = re.findall(r"<img\b[^>]*>", links_page, flags=re.I)
-check(len(img_tags) == 2, "links: to img-tag (profilavatar og nextelite.no-foto)",
+check(len(img_tags) == 3, "links: tre img-tag (profilavatar, nextelite.no-foto og xrp playbook-miniatyr)",
       f"fant {len(img_tags)}")
 check(any("links-avatar." in tag and 'alt="Nemine Steffensen"' in tag
           for tag in img_tags),
       "links: profilavatar peker på img/links-avatar.*")
+check(any('src="../img/xrp-playbook-tile.jpg"' in tag
+          and 'alt="xrp playbook"' in tag
+          and 'width="512"' in tag
+          and 'height="512"' in tag
+          for tag in img_tags),
+      "links: xrp playbook-kort bruker xrp-playbook-tile.jpg")
 card_html = "".join(re.findall(r'<a class="ps-link-card[^"]*".*?</a>', links_page, flags=re.S))
 check('class="ps-link-card ps-link-card--blog"' in links_page
       and 'src="../img/baklengs-nyksund.jpg"' in card_html
       and "ps-blog-arrow" in card_html,
       "links: nextelite.no bruker Alt 5 foto-kort")
-check(card_html.count('class="ps-tile') == 7 and card_html.count("<svg") == 7,
+check(card_html.count('class="ps-tile') == 7 and card_html.count("<svg") == 6,
       "links: øvrige lenkekort bruker ikon-tiles og inline SVG")
 check("linktree" not in links_page.lower(), "links: ingen Linktree-branding")
 check("grok" not in links_page.lower() and "grok bot" not in links_page.lower(),
@@ -512,11 +519,13 @@ for href, event, label in required_links:
           and label in links_page,
           f"links: {event} → {href}")
 check(links_page.count("data-umami-event=") == 10, "links: 10 Umami-klikk-events")
-check(card_html.count("<svg") == 7,
-      "links: inline SVG-ikoner på xrp playbook, APEX, YouTube, X, Instagram, TikTok, Facebook")
+check(card_html.count("<svg") == 6,
+      "links: inline SVG-ikoner på APEX, YouTube, X, Instagram, TikTok, Facebook")
 check('href="https://nextelite.no/xrp-playbook/"' in links_page
       and ">xrp playbook</strong>" in links_page
       and "Daily video picks" in links_page
+      and 'src="../img/xrp-playbook-tile.jpg"' in links_page
+      and "object-fit: cover" in links_css
       and "border-left" not in links_css,
       "links: xrp playbook-kort peker på /xrp-playbook/")
 check("M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" in links_page,
@@ -607,6 +616,15 @@ check("aspect-ratio: 16 / 9" in newsletter_css
       "newsletter: kompakte horisontale videokort med 16:9-miniatyrer")
 check('rel="canonical" href="https://nextelite.no/xrp-playbook/"' in newsletter_page,
       "xrp playbook: canonical https://nextelite.no/xrp-playbook/")
+check('property="og:image" content="https://nextelite.no/img/share-cards/xrp-playbook-og.jpg"' in newsletter_page
+      and 'property="og:image:width" content="1200"' in newsletter_page
+      and 'property="og:image:height" content="630"' in newsletter_page
+      and 'property="og:image:alt" content="xrp playbook"' in newsletter_page
+      and 'name="twitter:card" content="summary_large_image"' in newsletter_page
+      and 'name="twitter:image" content="https://nextelite.no/img/share-cards/xrp-playbook-og.jpg"' in newsletter_page
+      and os.path.exists(os.path.join(ROOT, "img/xrp-playbook-tile.jpg"))
+      and os.path.exists(os.path.join(ROOT, "img/share-cards/xrp-playbook-og.jpg")),
+      "xrp playbook: og:image og twitter:image peker på share-kortet")
 check('class="nav-logo"' in newsletter_page
       and ">nextelite</a>" in newsletter_page
       and 'data-lang-btn="no"' in newsletter_page

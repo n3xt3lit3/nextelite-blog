@@ -216,6 +216,19 @@ a.ps-btn,
   height: 22px;
 }
 
+.ps-tile--thumb {
+  overflow: hidden;
+  padding: 0;
+}
+
+.ps-tile--thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
 .ps-tile--apex { color: var(--ps-icon-apex); }
 .ps-tile--youtube { color: var(--ps-icon-youtube); }
 .ps-tile--instagram { color: var(--ps-icon-instagram); }
