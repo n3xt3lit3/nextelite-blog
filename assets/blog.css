@@ -9,38 +9,34 @@
 :root {
   --youtube-red: #ff0000;
   --youtube-play-white: #ffffff;
-  --bg: #ffffff;
+  --bg: var(--surface-page);
   --bg-warm: #f1f0ec;
-  --card-bg: #f5f5f5;
-  --badge-bg: #67645d;
-  --badge-text: #ffffff;
-  --heading-color: #000000;
-  --text: #67645d;
-  --text-light: #67645d;
-  --text-dark: #67645d;
+  --card-bg: var(--surface-card);
+  --badge-bg: var(--text-muted);
+  --badge-text: var(--surface-page);
+  --heading-color: var(--text-heading);
+  --text: var(--text-body);
+  --text-light: var(--text-muted);
+  --text-dark: var(--text-body);
   /* Readable muted text on both white pages and warm-gray cards. */
-  --text-secondary: #67645d;
+  --text-secondary: var(--text-muted);
   /* Neutral interaction tone matched to the supplied Rhode screenshots. */
   --accent: var(--text);
   /* Brand-magenta: matcher rhode-versjonens hjerte-farge (rhode/blog-rhode.css:42
      --accent) og den delte kanon (assets/ds/nextelite-base.css --brand-magenta).
      Kun for punkt-aksenter (<3-glyf, play-glyph i paused-state); ikke button-bg. */
   --brand-magenta: #E8197A;
-  --border: rgba(74, 74, 74, 0.1);
-  --side: clamp(20px, 6vw, 120px);
+  --border: var(--line);
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   --heading: 'Clash Display', 'Inter', -apple-system, sans-serif;
   --display-heavy: 'Rektorat Heavy', 'Clash Display', 'Inter', -apple-system, sans-serif;
 }
 
 /* ═══════════════════════════════════════
-   DS BRIDGE — l1ft0ff, Mission Gemini, 2026-09-02
-   assets/ds/nextelite-base.css is now loaded before this file (design-system
-   compliance, fl4w #1). base.css is @layer'ed, so unlayered blog.css wins on
-   every property it sets. The element-level rules below are the base-layer
-   declarations blog.css never set; they are pinned to their pre-import
-   (user-agent) values so the import is pixel-neutral on the CEO-verified look.
-   Lifting any line here changes the look and needs <B> sign-off first.
+   BASELINE PIN — keeps nextelite-base.css from changing the approved look.
+   Tokens live in assets/ds/design-tokens.css. blog.css aliases those tokens
+   above and sets the site chrome. The element rules below pin properties
+   that blog.css never set, so the layered baseline stays pixel-neutral.
    ═══════════════════════════════════════ */
 @view-transition { navigation: none; }
 * { transition-timing-function: revert; }
@@ -565,7 +561,7 @@ main {
 
 .post-nav-title {
   display: block;
-  font-family: var(--font-display, var(--font));
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 28px;
   font-weight: 700;
   line-height: 1.15;
@@ -811,7 +807,7 @@ footer.footer-magazine {
 }
 .x-rail:hover { color: var(--text); }
 .x-rail .xx { font-weight: 700; letter-spacing: .1em; }
-@media (max-width: 980px) { .x-rail { display: none; } }
+@media (max-width: 1200px) { .x-rail { display: none; } }
 /* PARKED 260803 CEO: side-X-lenke, footer dekker (revert: fjern denne regelen) */
 .x-rail { display: none !important; }
 
@@ -877,7 +873,7 @@ footer.footer-magazine {
 }
 
 /* Mobil: rail blir horisontal sveip-karusell nederst (CEO 260723). */
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .promo-rail {
     position: static;
     transform: none;
@@ -996,45 +992,6 @@ footer.footer-magazine {
   }
 }
 
-@media (max-width: 375px) {
-  body {
-    font-size: 16px;
-  }
-
-  main {
-    padding: 100px 20px 60px;
-  }
-
-  .article-header-image {
-    margin: 0 -20px 32px;
-  }
-
-  .article-header-image img {
-    border-radius: 0;
-  }
-
-  .article-image {
-    margin: 32px -20px;
-  }
-
-  .article-image figcaption {
-    padding: 0 20px;
-  }
-
-  .image-pair {
-    margin: 32px -20px;
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .image-pair img {
-    border-radius: 0;
-  }
-
-  .image-pair figcaption {
-    padding: 0 20px;
-  }
-}
 
 /* ═══════════════════════════════════════
    VARIANT: VEGA (forste-kamp.html-mønsteret)
@@ -1245,7 +1202,7 @@ body.has-marquee main { padding-top: 184px; }
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .marquee__viewport {
     /* Enda strammere for telefon: 14s. 1214px translation / 14s = 86.7 px/s.
        Item-crossing på 480px: (373+480)/86.7 = 9.8s. På 375px:
@@ -1255,23 +1212,6 @@ body.has-marquee main { padding-top: 184px; }
   }
 }
 
-@media (max-width: 375px) {
-  .marquee__viewport {
-    gap: 24px;
-    padding-left: 12px;
-    padding-right: 48px;
-  }
-  /* <B> gate-note 2026-07-09: 10px whitespace mellom marquee-bunn (44px)
-     og nav-topp så small-screen ikke føles crammed. Nav skyves til top:54.
-     Main padding kompenserer: 44 (marquee) + 10 (gap) + ~60 (compact nav)
-     + ~50 (breathe) = 164 → oppjustert til 174. */
-  body.has-marquee nav {
-    top: 54px;
-  }
-  body.has-marquee main {
-    padding-top: 174px;
-  }
-}
 
 
 /* Spotify mini-kort (CEO 260719: v14-designet i mindre versjon). Moerke farger = bevisst komponent-unntak. */
@@ -1368,7 +1308,7 @@ body.has-marquee main { padding-top: 184px; }
 #apex-title { scroll-margin-top: 180px; }
 
 /* Give the video the available left gutter; use the full content width below this. */
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .affiliate-feature {
     position: fixed;
     left: clamp(16px, 2.5vw, 40px);
@@ -1404,7 +1344,7 @@ body.has-marquee main { padding-top: 184px; }
 .apex-video-close { display: block; min-height: 44px; position: absolute; top: 12px; right: 12px; margin: 0; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--text-dark); font: inherit; font-size: 12px; cursor: pointer; }
 .apex-video-close:hover { background: var(--border); }
 .apex-video-close:focus-visible { outline: 2px solid var(--text-dark); outline-offset: 2px; }
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .affiliate-feature.is-playing { position: fixed; width: 512px; top: 144px; max-height: calc(100dvh - 168px); padding: 16px; z-index: 60; }
   .affiliate-feature.is-playing:hover { transform: none; }
   .affiliate-feature.is-playing h2 { padding-right: 104px; }
@@ -1413,7 +1353,7 @@ body.has-marquee main { padding-top: 184px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @media (min-width: 1280px) {
+  @media (min-width: 1200px) {
     .affiliate-feature { transition: width 480ms cubic-bezier(.22, 1, .36, 1), top 480ms cubic-bezier(.22, 1, .36, 1), padding 480ms cubic-bezier(.22, 1, .36, 1), max-height 480ms cubic-bezier(.22, 1, .36, 1), transform 240ms ease; }
   }
   .affiliate-feature.is-playing iframe { animation: apex-player-enter 420ms ease both; }
@@ -1431,7 +1371,7 @@ body.has-marquee main { padding-top: 184px; }
 #apex-details[hidden] { display: none; }
 
 .affiliate-feature:not(.is-playing) { padding: 14px 12px; }
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .affiliate-feature:not(.is-playing) { width: 280px; }
 }
 .affiliate-feature .affiliate-feature-disclosure,
@@ -1446,7 +1386,7 @@ body.has-marquee main { padding-top: 184px; }
 .post-nav-label, .post-nav-title, .post-nav-date { color: var(--heading-color); }
 
 /* When the menu moves below the post, Apex spans both menu columns. */
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .promo-rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 88px; column-gap: 14px; overflow: visible; scroll-snap-type: none; }
   .promo-rail > .affiliate-feature { grid-column: 1 / -1; position: relative; width: 100%; max-width: none; margin: 0; padding: 14px 16px; }
   .promo-rail > .affiliate-feature.is-playing { padding: 16px; }
@@ -1455,18 +1395,10 @@ body.has-marquee main { padding-top: 184px; }
   .promo-rail .affiliate-feature.is-playing h2 { padding-right: 104px; }
   .promo-rail .sidebar-promo { min-width: 0; }
 }
-@media (min-width: 1101px) and (max-width: 1279px) {
-  .promo-rail > .affiliate-feature { position: fixed; left: 16px; top: 170px; width: 230px; max-height: calc(100dvh - 194px); overflow-y: auto; margin: 0; padding: 14px 12px; }
-  .promo-rail .affiliate-feature-name { font-size: 64px; }
-  .promo-rail .affiliate-feature-category { font-size: 12px; }
-  .promo-rail > .affiliate-feature.is-playing { width: 512px; padding: 16px; z-index: 60; }
-  .promo-rail .affiliate-feature.is-playing h2 { padding-right: 104px; }
-}
-
 .affiliate-feature .apex-video-caption { margin: 10px 0 16px; font-family: var(--font); font-size: 12px; font-weight: 300; line-height: 1.6; color: var(--text-light); letter-spacing: .02em; }
 
 /* Tighter rhythm on phones; keep the approved tablet spacing. */
-@media (max-width: 440px) {
+@media (max-width: 640px) {
   main { padding-bottom: 32px; }
   .promo-rail { row-gap: 48px; }
   .promo-top { gap: 8px; margin-bottom: 12px; }
@@ -1577,7 +1509,7 @@ body:where(.editorial-layout).has-marquee main {
 :where(body.editorial-layout) .promo-rail .promo-word { font-size: 26px; line-height: 1; }
 :where(body.editorial-layout) .promo-rail .promo-pill { font-size: 12px; padding: 8px 12px; line-height: 1.4; margin: 0; }
 :where(body.editorial-layout) .promo-rail .promo-img { width: 100%; height: 132px; object-fit: cover; border-radius: 8px; }
-@media (min-width: 1280px) and (min-height: 720px) {
+@media (min-width: 1200px) and (min-height: 720px) {
 :where(body.editorial-layout) .promo-rail {
     position: fixed; right: 32px; top: 176px; width: var(--card-width);
     display: flex; flex-direction: column; gap: 16px;
@@ -1590,7 +1522,7 @@ body:where(.editorial-layout).has-marquee main {
     max-height: calc(100dvh - 200px); overflow-y: auto;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 640px) {
 body:where(.editorial-layout),
 body:where(.editorial-layout).v-vega { font-size: 17px; }
 :where(body.editorial-layout) main,
@@ -1607,17 +1539,7 @@ body:where(.editorial-layout).has-marquee main { padding-top: 152px; padding-bot
 :where(body.editorial-layout) .promo-rail { grid-template-columns: repeat(2, var(--card-width)); }
 :where(body.editorial-layout) .promo-rail > .affiliate-feature { grid-column: 1 / -1; justify-self: center; }
 }
-@media (max-width: 359px) {
-:where(body.editorial-layout) { --layout-gutter: 20px; }
-:where(body.editorial-layout) main,
-body:where(.editorial-layout).has-marquee main { width: 100%; }
-:where(body.editorial-layout) .article-header-image,
-:where(body.editorial-layout) .article-image,
-:where(body.editorial-layout) .image-pair { margin-inline: -20px; }
-:where(body.editorial-layout) .article-image figcaption,
-:where(body.editorial-layout) .image-pair figcaption { padding-inline: 20px; }
-}
-@media (max-width: 519px) {
+@media (max-width: 640px) {
 :where(body.editorial-layout) .promo-rail {
     position: static; inset: auto; transform: none;
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1658,13 +1580,10 @@ body:where(.editorial-layout).has-marquee main { width: 100%; }
 :where(body.editorial-layout) .promo-rail .promo-pill { font-size: 14px; line-height: 1.75; padding: 8px 12px; margin-top: 5px; }
 :where(body.editorial-layout) .promo-rail .promo-img { width: 100%; height: 132px; border-radius: 10px; }
 }
-@media (max-width: 440px) {
+@media (max-width: 640px) {
 :where(body.editorial-layout) .promo-rail { row-gap: 48px; }
 :where(body.editorial-layout) .promo-rail .promo-top { gap: 8px; margin-bottom: 12px; }
 :where(body.editorial-layout) .promo-rail .promo-pill { font-size: 12px; padding: 6px 10px; margin-top: 0; }
-}
-@media (max-width: 375px) {
-:where(body.editorial-layout) .promo-rail { font-size: 16px; line-height: 1.75; }
 }
 
 /* Selected 15 October: compact Apex entry below the article, expanding inline. */
@@ -1693,7 +1612,7 @@ body.editorial-layout .apex-bottom-section .affiliate-feature-link { width: fit-
 body.editorial-layout .apex-bottom-section .apex-video-close { position: absolute; top: 24px; right: 16px; margin: 0; min-height: 44px; padding: 8px 12px; font-size: 12px; }
 body.editorial-layout .promo-rail { position: static; inset: auto; display: grid; grid-template-columns: repeat(2,minmax(0,220px)); width: calc(100% - 48px); max-width: 640px; justify-content: start; gap: 16px; padding: 0; margin: 0 auto 48px; transform: none; z-index: auto; }
 body.editorial-layout .promo-rail .sidebar-promo { width: auto; min-width: 0; }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   body.editorial-layout .apex-bottom-section, body.editorial-layout .promo-rail { width: calc(100% - 40px); }
   body.editorial-layout .apex-bottom-section > .affiliate-feature.is-playing { padding: 16px; }
   body.editorial-layout .apex-bottom-section .is-playing h2 { padding-right: 86px; }
@@ -1703,7 +1622,7 @@ body.editorial-layout .promo-rail .sidebar-promo { width: auto; min-width: 0; }
   body.editorial-layout .promo-rail { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 /* Retain the approved phone card width and type while moving the desktop card. */
-@media (max-width: 519px) {
+@media (max-width: 640px) {
   body.editorial-layout .apex-bottom-section { width: calc(100% - 2 * var(--side)); margin-bottom: 88px; }
   body.editorial-layout .apex-bottom-section > .affiliate-feature,
   body.editorial-layout .apex-bottom-section > .affiliate-feature:not(.is-playing) { width: 100%; padding: 14px 16px; }
@@ -1713,7 +1632,7 @@ body.editorial-layout .promo-rail .sidebar-promo { width: auto; min-width: 0; }
   body.editorial-layout .apex-bottom-section .is-playing .apex-expand { padding-right: 0; }
   body.editorial-layout .promo-rail { width: auto; margin: 0; padding: 0 var(--side) 56px; column-gap: 14px; }
 }
-@media (max-width: 440px) { body.editorial-layout .apex-bottom-section { margin-bottom: 48px; } }
+@media (max-width: 640px) { body.editorial-layout .apex-bottom-section { margin-bottom: 48px; } }
 @media (prefers-reduced-motion: no-preference) {
   body.editorial-layout .apex-bottom-section > .affiliate-feature { transition: width 400ms cubic-bezier(.22,1,.36,1), padding 400ms cubic-bezier(.22,1,.36,1); }
   body.editorial-layout .apex-bottom-section .is-playing #apex-details { animation: apex-inline-reveal 350ms ease both; }
@@ -1745,7 +1664,7 @@ body.editorial-layout .article-body .protocol-entry[data-chapter-entry] .protoco
 }
 body.editorial-layout .article-body .protocol-entry[data-chapter-entry] + .article-image { margin-top: 24px; margin-bottom: 0; }
 body.editorial-layout .article-body .article-image + .protocol-entry[data-chapter-entry] { margin-top: 36px; }
-@media (max-width: 700px) {
+@media (max-width: 640px) {
   body.editorial-layout .article-body .protocol-chapter > .section-label { font-size: 25px; }
   body.editorial-layout .protocol-chapter-index { gap: 0 16px; }
   body.editorial-layout .article-body .protocol-chapter + .protocol-entry { margin-top: 24px; }
@@ -1889,6 +1808,16 @@ body.editorial-layout .home-bento-rail .promo-img {
   outline-offset: -1px;
   margin-top: auto;
 }
+@media (max-width: 640px) {
+  body.editorial-layout .home-bento-rail,
+  body.editorial-layout .home-bento-rail.promo-rail {
+    width: 100%;
+    max-width: 316px;
+    margin: 0 auto 56px;
+    padding: 0;
+    gap: 10px;
+  }
+}
 @media (min-width: 640px) {
   body.editorial-layout .home-bento-rail,
   body.editorial-layout .home-bento-rail.promo-rail {
@@ -1914,7 +1843,7 @@ body.editorial-layout .home-bento-rail .promo-img {
     margin: 0 0 10px;
   }
 }
-@media (min-width: 1280px) and (min-height: 720px) {
+@media (min-width: 1200px) and (min-height: 720px) {
   body.editorial-layout .home-bento-rail,
   body.editorial-layout .home-bento-rail.promo-rail {
     position: static;
@@ -1928,15 +1857,5 @@ body.editorial-layout .home-bento-rail .promo-img {
   }
   body.editorial-layout .home-bento-rail .sidebar-promo {
     width: auto;
-  }
-}
-@media (max-width: 639px) {
-  body.editorial-layout .home-bento-rail,
-  body.editorial-layout .home-bento-rail.promo-rail {
-    width: 100%;
-    max-width: 316px;
-    margin: 0 auto 56px;
-    padding: 0;
-    gap: 10px;
   }
 }
