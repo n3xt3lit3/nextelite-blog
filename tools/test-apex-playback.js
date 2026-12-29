@@ -166,7 +166,10 @@ test('language switching still updates the page and the shared template stays bi
 });
 
 test('the playbook Apex card stays open with a lazy native embed and no close control', () => {
+  assert.match(playbook, /<div class="apex-card-header">/);
   assert.match(playbook, /<h2 id="apex-title"><span class="affiliate-feature-name">Apex<\/span><span class="affiliate-feature-category">Crypto Community<\/span><\/h2>/);
+  assert.match(playbook, /class="apex-skool-mark"[^>]*aria-label="APEX on Skool"/);
+  assert.match(playbook, /class="apex-skool-mark"[^>]*data-umami-event="playbook-apex"/);
   assert.match(playbook, /src="https:\/\/www\.youtube-nocookie\.com\/embed\/gMKWIcmWru0\?playsinline=1&amp;rel=0"/);
   assert.match(playbook, /loading="lazy"/);
   assert.doesNotMatch(playbook, /autoplay=1/);

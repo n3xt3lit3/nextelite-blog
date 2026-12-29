@@ -222,6 +222,43 @@ body.xrp-playbook-page.editorial-layout .apex-bottom-section > .affiliate-featur
   cursor: default;
 }
 
+body.xrp-playbook-page .apex-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body.xrp-playbook-page .apex-skool-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px -10px 0 0;
+  color: var(--heading-color);
+  text-decoration: none;
+  opacity: 0.72;
+  flex: 0 0 auto;
+}
+
+body.xrp-playbook-page .apex-skool-mark:hover,
+body.xrp-playbook-page .apex-skool-mark:focus-visible {
+  opacity: 1;
+  color: var(--heading-color);
+}
+
+body.xrp-playbook-page .apex-skool-mark:focus-visible {
+  outline: 2px solid var(--heading-color);
+  outline-offset: 2px;
+}
+
+body.xrp-playbook-page .apex-skool-mark svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
 body.xrp-playbook-page.editorial-layout .apex-bottom-section .affiliate-feature-name {
   font-size: 28px;
   line-height: 0.95;
