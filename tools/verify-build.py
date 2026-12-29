@@ -568,32 +568,69 @@ check(0 <= first_video < second_video,
 check(newsletter_page.count('target="_blank"') >= 2
       and newsletter_page.count('rel="noopener noreferrer"') >= 2,
       "newsletter: videokort åpner i ny fane med noopener noreferrer")
-check(newsletter_page.count('class="ps-link-card"') >= 2
-      and newsletter_page.count("ps-card-chevron") >= 2,
-      "newsletter: to klikkbare YouTube-kort med chevron")
+check(newsletter_page.count('class="nl-bento-card"') >= 2
+      and newsletter_page.count('class="nl-arrow"') >= 2
+      and "↗" in newsletter_page,
+      "newsletter: to klikkbare bento-videokort med ↗")
 check('src="https://i.ytimg.com/vi/g-eBE_sNJ30/' in newsletter_page
       and 'src="https://i.ytimg.com/vi/7Hc1I1k0ZOk/' in newsletter_page
-      and newsletter_page.count('<img class="ps-thumb"') >= 2,
+      and newsletter_page.count('<img class="nl-thumb"') >= 2,
       "newsletter: hvert videokort har YouTube-miniatyr fra i.ytimg.com")
+check("Austin Hilton · @AustinHilton" in newsletter_page
+      and "Crypto Sensei · @CryptoSenseii" in newsletter_page,
+      "newsletter: kanalnavn Austin Hilton og Crypto Sensei")
 check("aspect-ratio: 16 / 9" in newsletter_css
       and "object-fit: cover" in newsletter_css,
       "newsletter: miniatyrer er 16:9 med object-fit cover")
 check('rel="canonical" href="https://nextelite.no/newsletter/"' in newsletter_page,
       "newsletter: canonical https://nextelite.no/newsletter/")
-check("© 2026 Neminee Steffensen ENK / NextElite" in newsletter_page
+check('class="nav-logo"' in newsletter_page
+      and ">nextelite</a>" in newsletter_page
+      and 'data-lang-btn="no"' in newsletter_page
+      and 'data-lang-btn="en"' in newsletter_page
+      and 'class="marquee"' in newsletter_page
+      and "&lt;3" in newsletter_page,
+      "newsletter: nextelite-header med NO / EN og announcement bar")
+check('class="footer-magazine"' in newsletter_page
+      and 'class="footer-wordmark"' in newsletter_page
+      and '© 2026 NEMINEE STEFFENSEN ENK' in newsletter_page
+      and "ORG.NR. 926 490 486 · VESTERÅLEN" in newsletter_page
+      and 'href="https://x.com/N3XT3LIT3"' in newsletter_page
+      and 'href="https://www.youtube.com/@n3xt3lit3"' in newsletter_page
+      and 'href="https://www.instagram.com/neminesteffensen/"' in newsletter_page
+      and 'href="https://www.tiktok.com/@n3xt3lit3"' in newsletter_page
+      and 'href="https://www.facebook.com/nemines/"' in newsletter_page
+      and 'aria-label="Alle lenker"' in newsletter_page
       and "®" not in newsletter_page
       and "Patent Pending" not in newsletter_page,
-      "newsletter: copyright-footer uten ekstra merker")
+      "newsletter: full nextelite-footer med sosiale ikoner og org.nr.")
+check('class="affiliate-feature-name">Apex</span>' in newsletter_page
+      and "Crypto Community" in newsletter_page
+      and "https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" in newsletter_page
+      and 'src="../img/apex-video-gMKWIcmWru0.jpg"' in newsletter_page,
+      "newsletter: apex CRYPTO COMMUNITY-kort")
+check('class="promo-word">Week 1</span>' in newsletter_page
+      and 'class="promo-pill">spotify</span>' in newsletter_page
+      and "https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL" in newsletter_page
+      and 'src="../img/baklengs-spotify-week1.jpg"' in newsletter_page,
+      "newsletter: week 1 spotify-kort")
 check("border-left" not in newsletter_css,
       "newsletter: ingen farget venstrekant på kort")
 with open(os.path.join(ROOT, "newsletter", "newsletter.css"), "rb") as _newsletter_css_fh:
     newsletter_css_hash = hashlib.sha256(_newsletter_css_fh.read()).hexdigest()[:8]
+with open(os.path.join(ROOT, "assets", "blog.css"), "rb") as _newsletter_blog_css_fh:
+    newsletter_blog_css_hash = hashlib.sha256(_newsletter_blog_css_fh.read()).hexdigest()[:8]
 check(f'<link rel="stylesheet" href="newsletter.css?v={newsletter_css_hash}">' in newsletter_page,
       f"newsletter: stylesheet cache-bust newsletter.css?v={newsletter_css_hash}")
-check("#fafafa" in newsletter_css.lower() and "#ffffff" in newsletter_css.lower()
-      and "#f3f4f6" in newsletter_css.lower() and "18px" in newsletter_css
-      and "440px" in newsletter_css,
-      "newsletter: samme bakgrunn, kort, tiles, radius og kolonne som /links/")
+check(f'href="../assets/blog.css?v={newsletter_blog_css_hash}"' in newsletter_page
+      and 'href="../assets/ds/design-tokens.css"' in newsletter_page
+      and 'href="../assets/ds/nextelite-base.css"' in newsletter_page,
+      "newsletter: homepage design-tokens, nextelite-base og blog.css")
+check("var(--card-bg)" in newsletter_css
+      and "border-radius: 24px" in newsletter_css
+      and "#fafafa" not in newsletter_css.lower()
+      and "440px" not in newsletter_css,
+      "newsletter: soft-grey bento-kort fra homepage-tokens")
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 

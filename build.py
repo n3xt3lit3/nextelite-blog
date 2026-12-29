@@ -1042,17 +1042,19 @@ def load_newsletter_days():
 
 def newsletter_video_card(video):
     return (
-        f'        <a class="ps-link-card" href="{attr(video["url"])}" '
+        f'        <a class="nl-bento-card" href="{attr(video["url"])}" '
         f'target="_blank" rel="noopener noreferrer">\n'
-        f'          <img class="ps-thumb" src="{attr(video["thumbnail"])}" '
+        f'          <img class="nl-thumb" src="{attr(video["thumbnail"])}" '
         f'data-fallback="{attr(video["thumbnail_fallback"])}" '
         f'width="1280" height="720" alt="{attr(video["title"])}" '
         f'loading="eager" decoding="async">\n'
-        f'          <span class="ps-card-copy">\n'
-        f'            <strong>{esc_text(video["title"])}</strong>\n'
-        f'            <span class="ps-micro">{esc_text(video["channel"])}</span>\n'
+        f'          <span class="nl-bento-meta">\n'
+        f'            <span class="nl-bento-copy">\n'
+        f'              <strong>{esc_text(video["title"])}</strong>\n'
+        f'              <span class="nl-channel">{esc_text(video["channel"])}</span>\n'
+        f'            </span>\n'
+        f'            <span class="nl-arrow" aria-hidden="true">↗</span>\n'
         f'          </span>\n'
-        f'          <span class="ps-card-chevron" aria-hidden="true">›</span>\n'
         f'        </a>'
     )
 
@@ -1063,9 +1065,9 @@ def newsletter_days_html(days):
         heading = format_newsletter_date(day["iso"])
         cards = "\n".join(newsletter_video_card(video) for video in day["videos"])
         sections.append(
-            f'      <section class="ps-day">\n'
-            f'        <h2 class="ps-day-heading">{esc_text(heading)}</h2>\n'
-            f'        <div class="ps-stack">\n'
+            f'      <section class="nl-day">\n'
+            f'        <h2 class="nl-day-heading">{esc_text(heading)}</h2>\n'
+            f'        <div class="nl-stack">\n'
             f'{cards}\n'
             f'        </div>\n'
             f'      </section>'
@@ -1073,16 +1075,57 @@ def newsletter_days_html(days):
     return "\n".join(sections)
 
 
-def build_newsletter_page():
+def newsletter_footer_html():
+    """Reuse the homepage magazine footer, with /newsletter/ relative links."""
+    index_tpl = read_template("index.html")
+    start = index_tpl.find('<footer class="footer-magazine">')
+    end = index_tpl.find("</footer>", start)
+    if start < 0 or end < 0:
+        sys.exit("templates/index.html: mangler footer-magazine")
+    footer = index_tpl[start:end + len("</footer>")]
+    return footer.replace('href="links/"', 'href="../links/"')
+
+
+def newsletter_apex_card_html():
+    card = read_template("apex-card.html")
+    return card.replace('src="img/', 'src="../img/')
+
+
+def newsletter_playlist_html():
+    playlist = sidebar_playlist_html({"_blocks": []})
+    return playlist.replace('src="img/', 'src="../img/')
+
+
+def build_newsletter_page(posts):
     """Daily video newsletter. Cards and dates come from data/newsletter.json."""
     tpl = read_template("newsletter.html")
-    if "{{NEWSLETTER_CSS_HREF}}" not in tpl:
-        sys.exit("templates/newsletter.html: mangler {{NEWSLETTER_CSS_HREF}}")
-    if "{{NEWSLETTER_DAYS}}" not in tpl:
-        sys.exit("templates/newsletter.html: mangler {{NEWSLETTER_DAYS}}")
-    css_href = f"newsletter.css?v={newsletter_css_content_hash()}"
-    out = tpl.replace("{{NEWSLETTER_CSS_HREF}}", attr(css_href))
-    out = out.replace("{{NEWSLETTER_DAYS}}", newsletter_days_html(load_newsletter_days()))
+    required = (
+        "{{NEWSLETTER_CSS_HREF}}",
+        "{{BLOG_CSS_HREF}}",
+        "{{NEWSLETTER_DAYS}}",
+        "{{MARQUEE}}",
+        "{{NAV}}",
+        "{{APEX_CARD}}",
+        "{{SIDEBAR_PLAYLIST}}",
+        "{{FOOTER}}",
+    )
+    for placeholder in required:
+        if placeholder not in tpl:
+            sys.exit(f"templates/newsletter.html: mangler {placeholder}")
+    latest = posts[0]
+    replacements = {
+        "{{NEWSLETTER_CSS_HREF}}": attr(f"newsletter.css?v={newsletter_css_content_hash()}"),
+        "{{BLOG_CSS_HREF}}": attr(f"../assets/blog.css?v={blog_css_content_hash()}"),
+        "{{NEWSLETTER_DAYS}}": newsletter_days_html(load_newsletter_days()),
+        "{{MARQUEE}}": marquee_html(latest, root="../"),
+        "{{NAV}}": nav_html("index", "home").replace('href="arkiv/"', 'href="../arkiv/"'),
+        "{{APEX_CARD}}": newsletter_apex_card_html(),
+        "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html(),
+        "{{FOOTER}}": newsletter_footer_html(),
+    }
+    out = tpl
+    for placeholder, value in replacements.items():
+        out = out.replace(placeholder, value)
     write_out(os.path.join("newsletter", "index.html"), out)
 
 
@@ -1295,7 +1338,7 @@ def main():
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
     build_links_page(posts)
-    build_newsletter_page()
+    build_newsletter_page(posts)
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")

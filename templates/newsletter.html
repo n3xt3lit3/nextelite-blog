@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,44 +18,62 @@
   <title>Newsletter</title>
   <link rel="stylesheet" href="/fonts/site-fonts.css">
   <!-- generert av build.py — rediger templates/newsletter.html, ikke denne fila -->
+  <link rel="stylesheet" href="../assets/ds/design-tokens.css">
+  <link rel="stylesheet" href="../assets/ds/nextelite-base.css">
+  <link rel="stylesheet" href="{{BLOG_CSS_HREF}}">
   <link rel="stylesheet" href="{{NEWSLETTER_CSS_HREF}}">
   <script defer src="https://umami-alpha-gilt.vercel.app/script.js" data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"></script>
 </head>
-<body>
-  <a class="ps-skip" href="#videos">Skip to videos</a>
-  <main class="ps-page ps-page--narrow">
-    <header class="ps-newsletter-header">
-      <h1 class="ps-display">Newsletter</h1>
-      <p class="ps-newsletter-lead">Here are a few videos for today.</p>
-    </header>
-    <div id="videos">
+<body data-lang="no" class="has-marquee editorial-layout newsletter-page">
+
+{{MARQUEE}}
+
+<!-- NAV -->
+{{NAV}}
+
+<main class="newsletter-main">
+  <a class="nl-skip" href="#videos">Skip to videos</a>
+  <header class="nl-intro">
+    <h1>Newsletter</h1>
+    <p>Here are a few videos for today.</p>
+  </header>
+  <div id="videos">
 {{NEWSLETTER_DAYS}}
-    </div>
-    <footer class="ps-footer">
-      <p class="ps-footer-legal">© 2026 Neminee Steffensen ENK / NextElite</p>
-    </footer>
-  </main>
-  <script>
-  (function () {
-    function useFallback(img) {
-      var next = img.getAttribute("data-fallback");
-      if (!next || img.getAttribute("data-fallback-used") === "1") return;
-      img.setAttribute("data-fallback-used", "1");
-      img.src = next;
-    }
-    var thumbs = document.querySelectorAll("img.ps-thumb");
-    for (var i = 0; i < thumbs.length; i++) {
-      (function (img) {
-        img.addEventListener("error", function () { useFallback(img); });
-        img.addEventListener("load", function () {
-          if (img.naturalWidth <= 120) useFallback(img);
-        });
-        if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) {
-          useFallback(img);
-        }
-      })(thumbs[i]);
-    }
-  })();
-  </script>
+  </div>
+</main>
+
+<section class="apex-bottom-section" aria-label="Apex community">
+{{APEX_CARD}}
+</section>
+
+<div class="promo-rail">
+{{SIDEBAR_PLAYLIST}}
+</div>
+
+{{FOOTER}}
+
+<script src="../assets/blog.js?v=footer-icons-20261220" defer></script>
+<script>
+(function () {
+  function useFallback(img) {
+    var next = img.getAttribute("data-fallback");
+    if (!next || img.getAttribute("data-fallback-used") === "1") return;
+    img.setAttribute("data-fallback-used", "1");
+    img.src = next;
+  }
+  var thumbs = document.querySelectorAll("img.nl-thumb");
+  for (var i = 0; i < thumbs.length; i++) {
+    (function (img) {
+      img.addEventListener("error", function () { useFallback(img); });
+      img.addEventListener("load", function () {
+        if (img.naturalWidth <= 120) useFallback(img);
+      });
+      if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) {
+        useFallback(img);
+      }
+    })(thumbs[i]);
+  }
+})();
+</script>
 </body>
 </html>
