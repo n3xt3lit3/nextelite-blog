@@ -569,9 +569,15 @@ check(newsletter_page.count('target="_blank"') >= 2
       and newsletter_page.count('rel="noopener noreferrer"') >= 2,
       "newsletter: videokort åpner i ny fane med noopener noreferrer")
 check(newsletter_page.count('class="ps-link-card"') >= 2
-      and newsletter_page.count("ps-tile--youtube") >= 2
       and newsletter_page.count("ps-card-chevron") >= 2,
       "newsletter: to klikkbare YouTube-kort med chevron")
+check('src="https://i.ytimg.com/vi/g-eBE_sNJ30/' in newsletter_page
+      and 'src="https://i.ytimg.com/vi/7Hc1I1k0ZOk/' in newsletter_page
+      and newsletter_page.count('<img class="ps-thumb"') >= 2,
+      "newsletter: hvert videokort har YouTube-miniatyr fra i.ytimg.com")
+check("aspect-ratio: 16 / 9" in newsletter_css
+      and "object-fit: cover" in newsletter_css,
+      "newsletter: miniatyrer er 16:9 med object-fit cover")
 check('rel="canonical" href="https://nextelite.no/newsletter/"' in newsletter_page,
       "newsletter: canonical https://nextelite.no/newsletter/")
 check("© 2026 Neminee Steffensen ENK / NextElite" in newsletter_page

@@ -35,5 +35,27 @@
       <p class="ps-footer-legal">© 2026 Neminee Steffensen ENK / NextElite</p>
     </footer>
   </main>
+  <script>
+  (function () {
+    function useFallback(img) {
+      var next = img.getAttribute("data-fallback");
+      if (!next || img.getAttribute("data-fallback-used") === "1") return;
+      img.setAttribute("data-fallback-used", "1");
+      img.src = next;
+    }
+    var thumbs = document.querySelectorAll("img.ps-thumb");
+    for (var i = 0; i < thumbs.length; i++) {
+      (function (img) {
+        img.addEventListener("error", function () { useFallback(img); });
+        img.addEventListener("load", function () {
+          if (img.naturalWidth <= 120) useFallback(img);
+        });
+        if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) {
+          useFallback(img);
+        }
+      })(thumbs[i]);
+    }
+  })();
+  </script>
 </body>
 </html>

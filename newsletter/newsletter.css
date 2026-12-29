@@ -10,7 +10,6 @@
   --ps-line: #ececee;
   --ps-tile: #f3f4f6;
   --ps-white: #ffffff;
-  --ps-icon-youtube: #ff0033;
   --ps-shadow-soft: 0 2px 10px rgba(17, 17, 17, 0.04);
   --ps-shadow-hover: 0 8px 22px rgba(17, 17, 17, 0.12);
   --ps-radius-card: 18px;
@@ -103,31 +102,21 @@ a {
   gap: 12px;
 }
 
-.ps-tile {
-  flex: 0 0 46px;
-  width: 46px;
-  height: 46px;
+.ps-thumb {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border-radius: var(--ps-radius-tile);
   background: var(--ps-tile);
-  color: var(--ps-ink);
-  display: grid;
-  place-items: center;
-}
-
-.ps-tile svg {
-  width: 22px;
-  height: 22px;
-}
-
-.ps-tile--youtube {
-  color: var(--ps-icon-youtube);
 }
 
 .ps-card-copy {
   min-width: 0;
   display: grid;
   gap: 4px;
-  flex: 1 1 auto;
 }
 
 .ps-card-copy strong {
@@ -170,10 +159,11 @@ a {
 }
 
 .ps-link-card {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
+  gap: 12px 14px;
+  padding: 12px;
   text-decoration: none;
   color: inherit;
   background: var(--ps-card);
@@ -187,8 +177,6 @@ a {
 }
 
 .ps-card-chevron {
-  flex: 0 0 auto;
-  margin-left: auto;
   color: var(--ps-muted);
   font-size: 18px;
   font-weight: 600;

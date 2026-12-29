@@ -33,6 +33,7 @@ import os
 import re
 import sys
 from email.utils import format_datetime
+from urllib.parse import parse_qs, urlparse
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -903,11 +904,16 @@ NEWSLETTER_MONTHS = (
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December",
 )
-NEWSLETTER_YOUTUBE_SVG = (
-    '<svg viewBox="0 0 24 24" aria-hidden="true">'
-    '<rect x="3" y="6" width="18" height="12" rx="3" fill="currentColor"/>'
-    '<path d="M11 9.5v5l4.2-2.5z" fill="var(--ps-white)"/></svg>'
-)
+NEWSLETTER_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
+NEWSLETTER_YOUTUBE_HOSTS = {
+    "youtu.be",
+    "www.youtu.be",
+    "youtube.com",
+    "www.youtube.com",
+    "m.youtube.com",
+    "youtube-nocookie.com",
+    "www.youtube-nocookie.com",
+}
 
 
 def newsletter_css_content_hash():
@@ -920,6 +926,38 @@ def newsletter_css_content_hash():
 def format_newsletter_date(iso_date):
     day = datetime.date.fromisoformat(iso_date)
     return f"{day.day} {NEWSLETTER_MONTHS[day.month - 1]} {day.year}"
+
+
+def youtube_video_id(url, explicit_id=None):
+    """Return an 11-character YouTube ID from video_id or a watch/share URL."""
+    if isinstance(explicit_id, str) and explicit_id.strip():
+        video_id = explicit_id.strip()
+        if NEWSLETTER_VIDEO_ID_RE.match(video_id):
+            return video_id
+        return None
+
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if host not in NEWSLETTER_YOUTUBE_HOSTS:
+        return None
+    path = parsed.path or ""
+    candidate = ""
+    if host in ("youtu.be", "www.youtu.be"):
+        candidate = path.lstrip("/").split("/", 1)[0]
+    elif path.startswith("/watch"):
+        candidate = (parse_qs(parsed.query).get("v") or [""])[0]
+    else:
+        parts = [part for part in path.split("/") if part]
+        if len(parts) >= 2 and parts[0] in ("embed", "shorts", "live", "v"):
+            candidate = parts[1]
+    if NEWSLETTER_VIDEO_ID_RE.match(candidate):
+        return candidate
+    return None
+
+
+def newsletter_thumbnail_urls(video_id):
+    base = f"https://i.ytimg.com/vi/{video_id}"
+    return f"{base}/maxresdefault.jpg", f"{base}/hqdefault.jpg"
 
 
 def load_newsletter_days():
@@ -971,10 +1009,30 @@ def load_newsletter_days():
                     f"data/newsletter.json[{index}].videos[{video_index}]: "
                     "url må starte med https://"
                 )
+            video_id = youtube_video_id(url.strip(), video.get("video_id"))
+            if not video_id:
+                sys.exit(
+                    f"data/newsletter.json[{index}].videos[{video_index}]: "
+                    "kunne ikke lese YouTube video-id fra url"
+                )
+            thumbnail = video.get("thumbnail")
+            if thumbnail is None:
+                thumbnail, fallback = newsletter_thumbnail_urls(video_id)
+            else:
+                if not isinstance(thumbnail, str) or not thumbnail.startswith("https://"):
+                    sys.exit(
+                        f"data/newsletter.json[{index}].videos[{video_index}]: "
+                        "thumbnail må være en https-URL"
+                    )
+                thumbnail = thumbnail.strip()
+                fallback = newsletter_thumbnail_urls(video_id)[1]
             cleaned.append({
                 "title": title.strip(),
                 "channel": channel.strip(),
                 "url": url.strip(),
+                "video_id": video_id,
+                "thumbnail": thumbnail,
+                "thumbnail_fallback": fallback,
             })
         days.append({"date": parsed, "iso": iso_date, "videos": cleaned})
 
@@ -986,9 +1044,10 @@ def newsletter_video_card(video):
     return (
         f'        <a class="ps-link-card" href="{attr(video["url"])}" '
         f'target="_blank" rel="noopener noreferrer">\n'
-        f'          <span class="ps-tile ps-tile--youtube" aria-hidden="true">\n'
-        f'            {NEWSLETTER_YOUTUBE_SVG}\n'
-        f'          </span>\n'
+        f'          <img class="ps-thumb" src="{attr(video["thumbnail"])}" '
+        f'data-fallback="{attr(video["thumbnail_fallback"])}" '
+        f'width="1280" height="720" alt="{attr(video["title"])}" '
+        f'loading="eager" decoding="async">\n'
         f'          <span class="ps-card-copy">\n'
         f'            <strong>{esc_text(video["title"])}</strong>\n'
         f'            <span class="ps-micro">{esc_text(video["channel"])}</span>\n'
