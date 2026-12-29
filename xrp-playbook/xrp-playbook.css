@@ -162,7 +162,7 @@
 }
 
 .xrp-playbook-affiliates {
-  padding-bottom: 4px;
+  padding-bottom: 0;
 }
 
 .nl-refs {
@@ -196,10 +196,18 @@
 }
 
 .nl-disclosure {
-  margin: 0 0 14px;
+  margin: 0 auto 38px;
+  margin-inline: auto;
+  text-align: center;
   color: var(--text);
   font-size: 12px;
   line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .nl-disclosure {
+    margin-bottom: 46px;
+  }
 }
 
 /* Apex and week 1 keep the nextelite.no homepage card proportions.
