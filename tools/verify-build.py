@@ -134,6 +134,8 @@ for relpath in [
     "arkiv/index.html", "arkiv/2026.html",
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
+    "img/xrp-playbook-tile.jpg", "img/share-cards/xrp-playbook-og.jpg",
+    "xrp-playbook/index.html", "xrp-playbook/xrp-playbook.css", "data/xrp-playbook.json",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
 for d in ["img", "fonts", "share-cards"]:
@@ -423,11 +425,19 @@ check("All previews" not in links_page, "links: ingen All previews-knapp")
 check("preview-styles" not in links_page and "preview-styles" not in links_css,
       "links: ingen preview-styles-referanser")
 img_tags = re.findall(r"<img\b[^>]*>", links_page, flags=re.I)
-check(len(img_tags) == 2, "links: to img-tag (profilavatar og nextelite.no-foto)",
+check(len(img_tags) == 4, "links: fire img-tag (profilavatar, nextelite.no-foto, week 1 og xrp playbook)",
       f"fant {len(img_tags)}")
 check(any("links-avatar." in tag and 'alt="Nemine Steffensen"' in tag
           for tag in img_tags),
       "links: profilavatar peker på img/links-avatar.*")
+check(any('src="../img/xrp-playbook-tile.jpg"' in tag
+          and 'alt="xrp playbook"' in tag
+          and 'width="512"' in tag
+          and 'height="512"' in tag
+          for tag in img_tags),
+      "links: xrp playbook-kort bruker xrp-playbook-tile.jpg")
+check(any('src="../img/baklengs-spotify-week1.jpg"' in tag for tag in img_tags),
+      "links: week 1-kort bruker baklengs-spotify-week1.jpg")
 card_html = "".join(re.findall(r'<a class="ps-link-card[^"]*".*?</a>', links_page, flags=re.S))
 check('class="ps-link-card ps-link-card--blog"' in links_page
       and 'src="../img/baklengs-nyksund.jpg"' in card_html
@@ -469,6 +479,10 @@ with open(os.path.join(ROOT, "links", "links.css"), "rb") as _links_css_fh:
     links_css_hash = hashlib.sha256(_links_css_fh.read()).hexdigest()[:8]
 check(f'<link rel="stylesheet" href="links.css?v={links_css_hash}">' in links_page,
       f"links: stylesheet cache-bust links.css?v={links_css_hash}")
+check(".ps-micro" in links_css
+      and "letter-spacing: normal" in links_css
+      and "letter-spacing: 0.14em" not in links_css,
+      "links: kort-undertekster uten strukket letter-spacing")
 check("#fafafa" in links_css.lower() and "#ffffff" in links_css.lower()
       and "#f3f4f6" in links_css.lower() and "18px" in links_css,
       "links: godkjent bakgrunn, kort, tiles og 18px radius")
@@ -493,6 +507,7 @@ check(f'href="../{newest_slug}.html"' in links_page
 
 required_links = [
     ("https://nextelite.no/", "links-blog", "nextelite.no"),
+    ("https://nextelite.no/xrp-playbook/", "links-xrp-playbook", "xrp playbook"),
     ("https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589",
      "links-apex", "APEX"),
     ("https://www.youtube.com/@n3xt3lit3", "links-youtube", "YouTube"),
@@ -505,9 +520,35 @@ for href, event, label in required_links:
     check(f'href="{href}"' in links_page and f'data-umami-event="{event}"' in links_page
           and label in links_page,
           f"links: {event} → {href}")
-check(links_page.count("data-umami-event=") == 9, "links: 9 Umami-klikk-events")
+check(links_page.count("data-umami-event=") == 10, "links: 10 Umami-klikk-events")
 check(card_html.count("<svg") == 6,
       "links: inline SVG-ikoner på APEX, YouTube, X, Instagram, TikTok, Facebook")
+check('href="https://nextelite.no/xrp-playbook/"' in links_page
+      and 'class="promo-word">xrp playbook</span>' in links_page
+      and 'class="promo-pill">crypto</span>' in links_page
+      and 'class="promo-word">Week 1</span>' in links_page
+      and 'class="promo-pill">spotify</span>' in links_page
+      and 'href="https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL"' in links_page
+      and 'src="../img/baklengs-spotify-week1.jpg"' in links_page
+      and 'src="../img/xrp-playbook-tile.jpg"' in links_page
+      and 'class="links-bento-rail"' in links_page
+      and "Daily video picks" not in links_page
+      and "object-fit: cover" in links_css
+      and "border-left" not in links_css,
+      "links: xrp playbook-kort peker på /xrp-playbook/")
+links_blog_pos = links_page.find('data-umami-event="links-blog"')
+links_apex_pos = links_page.find('data-umami-event="links-apex"')
+links_facebook_pos = links_page.find('data-umami-event="links-facebook"')
+links_playbook_pos = links_page.find('data-umami-event="links-xrp-playbook"')
+links_rail_pos = links_page.find('class="links-bento-rail"')
+check(0 <= links_blog_pos < links_apex_pos < links_facebook_pos < links_rail_pos < links_playbook_pos
+      and links_page.count('data-umami-event="links-xrp-playbook"') == 1
+      and 'rel="noopener sponsored"' in links_page[links_apex_pos - 220:links_apex_pos + 80]
+      and "Crypto community · Annonselenke" in links_page
+      and "tangem.com" not in links_page
+      and "nexo.com" not in links_page
+      and links_page.find('class="promo-word">Week 1</span>') < links_page.find('class="promo-word">xrp playbook</span>'),
+      "links: twin week 1 og xrp playbook under Facebook, APEX med annonselenke, uten Tangem/Nexo")
 check("M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" in links_page,
       "links: offisiell X-logo path")
 check('fill="var(--ps-icon-skool-s, #1b36a8)"' in links_page
@@ -529,6 +570,209 @@ check('aria-label="Del lenkeside"' in links_page
       and 'role="status"' in links_page
       and 'aria-live="polite"' in links_page,
       "links: del-knapp, navigator.share og Kopiert-bekreftelse")
+
+# ── (f2) /xrp-playbook/ daglige videovalgt ────
+
+print("(f2) /xrp-playbook/ videovalgt")
+check(not os.path.exists(os.path.join(ROOT, "newsletter", "index.html"))
+      and not os.path.exists(os.path.join(ROOT, "newsletter"))
+      and not os.path.exists(os.path.join(ROOT, "playbook", "index.html"))
+      and not os.path.exists(os.path.join(ROOT, "playbook")),
+      "xrp playbook: gamle /newsletter/- og /playbook/-ruter er fjernet")
+newsletter_page = read("xrp-playbook/index.html")
+newsletter_css = read("xrp-playbook/xrp-playbook.css")
+with open(os.path.join(ROOT, "data", "xrp-playbook.json"), encoding="utf-8") as _newsletter_fh:
+    newsletter_days = json.load(_newsletter_fh)
+check(isinstance(newsletter_days, list) and newsletter_days,
+      "xrp playbook: data/xrp-playbook.json er en ikke-tom liste")
+newsletter_dates = [day.get("date") for day in newsletter_days]
+check(newsletter_dates == sorted(newsletter_dates, reverse=True),
+      "xrp playbook: datoer står nyeste først")
+check("<title>xrp playbook — nextelite</title>" in newsletter_page
+      and ">xrp playbook</h1>" in newsletter_page
+      and "Here are a few videos for today." in newsletter_page
+      and "Newsletter" not in newsletter_page
+      and "the playbook" not in newsletter_page
+      and "/newsletter/" not in newsletter_page
+      and "nextelite.no/playbook/" not in newsletter_page,
+      "xrp playbook: tittel og undertittel")
+check("29 December 2026" in newsletter_page,
+      "newsletter: 29 December 2026")
+check("SOMETHING BIG IS HAPPENING! IS XRP READY?!" in newsletter_page,
+      "newsletter: SOMETHING BIG IS HAPPENING! IS XRP READY?!")
+check("Austin Hilton" in newsletter_page,
+      "newsletter: Austin Hilton")
+check("https://youtu.be/g-eBE_sNJ30" in newsletter_page,
+      "newsletter: https://youtu.be/g-eBE_sNJ30")
+check("HOLY!!! IT'S OVER XRP ARMY!! WATCH ASAP" in newsletter_page,
+      "newsletter: HOLY!!! IT'S OVER XRP ARMY!! WATCH ASAP")
+check("Crypto Sensei" in newsletter_page,
+      "newsletter: Crypto Sensei")
+check("https://youtu.be/7Hc1I1k0ZOk" in newsletter_page,
+      "newsletter: https://youtu.be/7Hc1I1k0ZOk")
+first_video = newsletter_page.find("https://youtu.be/g-eBE_sNJ30")
+second_video = newsletter_page.find("https://youtu.be/7Hc1I1k0ZOk")
+check(0 <= first_video < second_video,
+      "newsletter: første video står før andre video 29 December 2026")
+check(newsletter_page.count('target="_blank"') >= 2
+      and newsletter_page.count('rel="noopener noreferrer"') >= 2,
+      "newsletter: videokort åpner i ny fane med noopener noreferrer")
+check(newsletter_page.count('class="nl-bento-card"') >= 2
+      and newsletter_page.count('class="nl-arrow"') >= 2
+      and "↗" in newsletter_page,
+      "newsletter: to klikkbare bento-videokort med ↗")
+check('src="https://i.ytimg.com/vi/g-eBE_sNJ30/' in newsletter_page
+      and 'src="https://i.ytimg.com/vi/7Hc1I1k0ZOk/' in newsletter_page
+      and newsletter_page.count('<img class="nl-thumb"') >= 2,
+      "newsletter: hvert videokort har YouTube-miniatyr fra i.ytimg.com")
+check("Austin Hilton · @AustinHilton" in newsletter_page
+      and "Crypto Sensei · @CryptoSenseii" in newsletter_page,
+      "newsletter: kanalnavn Austin Hilton og Crypto Sensei")
+check("aspect-ratio: 16 / 9" in newsletter_css
+      and "object-fit: cover" in newsletter_css
+      and "display: flex" in newsletter_css
+      and "width: 108px" in newsletter_css
+      and "width: 88px" in newsletter_css
+      and "-webkit-line-clamp: 2" in newsletter_css,
+      "newsletter: kompakte horisontale videokort med 16:9-miniatyrer")
+check('rel="canonical" href="https://nextelite.no/xrp-playbook/"' in newsletter_page,
+      "xrp playbook: canonical https://nextelite.no/xrp-playbook/")
+check('property="og:image" content="https://nextelite.no/img/share-cards/xrp-playbook-og.jpg"' in newsletter_page
+      and 'property="og:image:width" content="1200"' in newsletter_page
+      and 'property="og:image:height" content="630"' in newsletter_page
+      and 'property="og:image:alt" content="xrp playbook"' in newsletter_page
+      and 'name="twitter:card" content="summary_large_image"' in newsletter_page
+      and 'name="twitter:image" content="https://nextelite.no/img/share-cards/xrp-playbook-og.jpg"' in newsletter_page
+      and os.path.exists(os.path.join(ROOT, "img/xrp-playbook-tile.jpg"))
+      and os.path.exists(os.path.join(ROOT, "img/share-cards/xrp-playbook-og.jpg")),
+      "xrp playbook: og:image og twitter:image peker på share-kortet")
+check('class="nav-logo"' in newsletter_page
+      and ">nextelite</a>" in newsletter_page
+      and 'data-lang-btn="no"' in newsletter_page
+      and 'data-lang-btn="en"' in newsletter_page
+      and 'class="marquee"' in newsletter_page
+      and "&lt;3" in newsletter_page,
+      "newsletter: nextelite-header med NO / EN og announcement bar")
+check('class="footer-magazine"' in newsletter_page
+      and 'class="footer-wordmark"' in newsletter_page
+      and '© 2026 NEMINEE STEFFENSEN ENK' in newsletter_page
+      and "ORG.NR. 926 490 486 · VESTERÅLEN" in newsletter_page
+      and 'href="https://x.com/N3XT3LIT3"' in newsletter_page
+      and 'href="https://www.youtube.com/@n3xt3lit3"' in newsletter_page
+      and 'href="https://www.instagram.com/neminesteffensen/"' in newsletter_page
+      and 'href="https://www.tiktok.com/@n3xt3lit3"' in newsletter_page
+      and 'href="https://www.facebook.com/nemines/"' in newsletter_page
+      and 'aria-label="Alle lenker"' in newsletter_page
+      and "®" not in newsletter_page
+      and "Patent Pending" not in newsletter_page,
+      "newsletter: full nextelite-footer med sosiale ikoner og org.nr.")
+check('class="affiliate-feature-name">Apex</span>' in newsletter_page
+      and "Crypto Community" in newsletter_page
+      and "https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" in newsletter_page
+      and 'src="../img/apex-video-gMKWIcmWru0.jpg"' in newsletter_page
+      and 'data-umami-event="playbook-apex"' in newsletter_page
+      and 'rel="noopener sponsored"' in newsletter_page,
+      "newsletter: apex CRYPTO COMMUNITY-kort")
+check('class="promo-word">Week 1</span>' in newsletter_page
+      and 'class="promo-pill">spotify</span>' in newsletter_page
+      and "https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL" in newsletter_page
+      and 'src="../img/baklengs-spotify-week1.jpg"' in newsletter_page,
+      "newsletter: week 1 spotify-kort")
+check("grid-template-columns: repeat(2, minmax(0, 220px))" in newsletter_css
+      and "grid-template-columns: repeat(2, minmax(0, 1fr))" in newsletter_css
+      and "flex-direction: column" in newsletter_css
+      and "aspect-ratio: 1 / 1" in newsletter_css
+      and "height: 84px" not in newsletter_css
+      and "affiliate-feature-name {\n  font-size: 36px;" not in newsletter_css
+      and "affiliate-feature-name {\n    font-size: 32px;" not in newsletter_css,
+      "xrp playbook: apex og week 1 matcher homepage-proporsjoner")
+check("border-left" not in newsletter_css,
+      "newsletter: ingen farget venstrekant på kort")
+with open(os.path.join(ROOT, "xrp-playbook", "xrp-playbook.css"), "rb") as _newsletter_css_fh:
+    newsletter_css_hash = hashlib.sha256(_newsletter_css_fh.read()).hexdigest()[:8]
+with open(os.path.join(ROOT, "assets", "blog.css"), "rb") as _newsletter_blog_css_fh:
+    newsletter_blog_css_hash = hashlib.sha256(_newsletter_blog_css_fh.read()).hexdigest()[:8]
+check(f'<link rel="stylesheet" href="xrp-playbook.css?v={newsletter_css_hash}">' in newsletter_page,
+      f"xrp playbook: stylesheet cache-bust xrp-playbook.css?v={newsletter_css_hash}")
+check(f'href="../assets/blog.css?v={newsletter_blog_css_hash}"' in newsletter_page
+      and 'href="../assets/ds/design-tokens.css"' in newsletter_page
+      and 'href="../assets/ds/nextelite-base.css"' in newsletter_page,
+      "newsletter: homepage design-tokens, nextelite-base og blog.css")
+check("var(--card-bg)" in newsletter_css
+      and "border-radius: 24px" in newsletter_css
+      and "#fafafa" not in newsletter_css.lower()
+      and "440px" not in newsletter_css,
+      "newsletter: soft-grey bento-kort fra homepage-tokens")
+check('class="nav-logo" href="/"' in newsletter_page
+      or 'href="/" class="nav-logo"' in newsletter_page,
+      "newsletter: header-logo peker på /")
+check('href="/"' in newsletter_page
+      and ('href="../links/"' in newsletter_page or 'href="/links/"' in newsletter_page)
+      and ">socials</a>" in newsletter_page
+      and ">lenker</a>" not in newsletter_page
+      and newsletter_page.count("<nav") == 1,
+      "xrp playbook: lenker til / og /links/ med socials-etikett")
+check('href="https://tangem.com/invite/BHDC5D"' in newsletter_page
+      and 'href="https://nexo.com/ref/fkoaivtmy2?src=ios-link"' in newsletter_page
+      and newsletter_page.count('rel="noopener sponsored"') >= 3
+      and ">tangem</span>" in newsletter_page
+      and ">nexo</span>" in newsletter_page
+      and 'data-umami-event="playbook-tangem"' in newsletter_page
+      and 'data-umami-event="playbook-nexo"' in newsletter_page
+      and "Affiliate links (APEX, Tangem, Nexo). Not financial advice." in newsletter_page
+      and "Contains affiliate links." not in newsletter_page
+      and "grid-template-columns: 1fr 1fr" in newsletter_css
+      and "border-left" not in newsletter_css,
+      "xrp playbook: kompakte Tangem- og Nexo-kort med affiliate-merking")
+playbook_videos_pos = newsletter_page.find('id="videos"')
+playbook_apex_pos = newsletter_page.find('class="apex-bottom-section"')
+playbook_tangem_pos = newsletter_page.find("https://tangem.com/invite/BHDC5D")
+playbook_week_pos = newsletter_page.find('class="promo-rail"')
+check(0 <= playbook_videos_pos < playbook_apex_pos < playbook_tangem_pos < playbook_week_pos,
+      "xrp playbook: videoer, apex, tangem/nexo og week 1 i den rekkefølgen")
+
+# ── (f3) gjensidige krysslenker ────────────────
+
+print("(f3) gjensidige krysslenker")
+home_page = read("index.html")
+check('href="xrp-playbook/"' in home_page
+      and ">xrp playbook</a>" in home_page
+      and "newsletter" not in home_page.lower()
+      and "the playbook" not in home_page,
+      "forside: lenke til /xrp-playbook/")
+check('data-umami-event="home-xrp-playbook"' in home_page
+      and 'class="home-playbook-card"' in home_page
+      and 'href="/xrp-playbook/"' in home_page
+      and 'class="promo-word">xrp playbook</span>' in home_page
+      and 'class="promo-pill">crypto</span>' in home_page
+      and 'src="img/xrp-playbook-tile.jpg"' in home_page
+      and 'class="promo-rail home-bento-rail"' in home_page
+      and "Daglige XRP-videotips · Ikke finansråd" not in home_page
+      and "Daily XRP video picks · Not financial advice" not in home_page
+      and 'class="affiliate-feature-name">Apex</span>' not in home_page
+      and 'href="links/"' in home_page
+      and ">socials</a>" in home_page
+      and home_page.find('class="promo-word">Week 1</span>') < home_page.find('class="promo-word">xrp playbook</span>'),
+      "forside: xrp playbook-bento erstatter apex-kortet")
+check('href="https://nextelite.no/"' in links_page
+      and 'href="https://nextelite.no/xrp-playbook/"' in links_page
+      and "Newsletter" not in links_page
+      and "the playbook" not in links_page
+      and "/newsletter/" not in links_page
+      and "nextelite.no/playbook/" not in links_page
+      and "Daily video picks" not in links_page,
+      "links: lenker til / og /xrp-playbook/")
+check(('href="/"' in newsletter_page)
+      and ('href="../links/"' in newsletter_page)
+      and ">socials</a>" in newsletter_page,
+      "xrp playbook: lenker til / og /links/")
+check('data-umami-event="home-xrp-playbook"' in home_page
+      and 'data-umami-event="links-xrp-playbook"' in links_page
+      and 'data-umami-event="links-apex"' in links_page
+      and 'data-umami-event="playbook-apex"' in newsletter_page
+      and 'data-umami-event="playbook-tangem"' in newsletter_page
+      and 'data-umami-event="playbook-nexo"' in newsletter_page,
+      "umami: home-xrp-playbook, links-xrp-playbook, links-apex, playbook-apex, playbook-tangem, playbook-nexo")
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 

@@ -9,6 +9,7 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
   - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post
+  - xrp-playbook/index.html  daglige videovalgt fra data/xrp-playbook.json
   - sitemap.xml        alle poster + arkiv + boxing/medlemskap
   - feed.xml           RSS 2.0
 
@@ -32,6 +33,7 @@ import os
 import re
 import sys
 from email.utils import format_datetime
+from urllib.parse import parse_qs, urlparse
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -844,9 +846,13 @@ def build_index_page(posts, tpl):
         "{{OG_IMAGE_EXTRA}}": og_image_extra(latest),
         "{{LATEST_SLUG}}": latest["slug"],
         "{{MARQUEE}}": marquee_html(latest),
-        "{{NAV}}": nav_html("index", "home"),
+        "{{NAV}}": nav_html("index", "home").replace(
+            '<a href="arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
+            '<a href="arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>\n'
+            '    <a href="xrp-playbook/" class="nav-link" data-no="xrp playbook" data-en="xrp playbook">xrp playbook</a>\n'
+            '    <a href="links/" class="nav-link" data-no="socials" data-en="socials">socials</a>',
+        ),
         "{{CONTENT}}": content,
-        "{{APEX_CARD}}": read_template("apex-card.html"),
         "{{FOOTER_LABEL}}": SITE_FOOTER_LABEL,
         "{{SIDEBAR_PLAYLIST}}": sidebar_playlist_html(latest),
     }
@@ -895,6 +901,254 @@ def build_links_page(posts):
     out = tpl.replace("{{NEWEST_HREF}}", attr(newest_href))
     out = out.replace("{{LINKS_CSS_HREF}}", attr(css_href))
     write_out(os.path.join("links", "index.html"), out)
+
+
+XRP_PLAYBOOK_JSON = os.path.join(ROOT, "data", "xrp-playbook.json")
+NEWSLETTER_MONTHS = (
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
+NEWSLETTER_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
+NEWSLETTER_YOUTUBE_HOSTS = {
+    "youtu.be",
+    "www.youtu.be",
+    "youtube.com",
+    "www.youtube.com",
+    "m.youtube.com",
+    "youtube-nocookie.com",
+    "www.youtube-nocookie.com",
+}
+
+
+def xrp_playbook_css_content_hash():
+    """Short deterministic SHA-256 of xrp-playbook/xrp-playbook.css for cache-busting."""
+    css_path = os.path.join(ROOT, "xrp-playbook", "xrp-playbook.css")
+    with open(css_path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:8]
+
+
+def format_newsletter_date(iso_date):
+    day = datetime.date.fromisoformat(iso_date)
+    return f"{day.day} {NEWSLETTER_MONTHS[day.month - 1]} {day.year}"
+
+
+def youtube_video_id(url, explicit_id=None):
+    """Return an 11-character YouTube ID from video_id or a watch/share URL."""
+    if isinstance(explicit_id, str) and explicit_id.strip():
+        video_id = explicit_id.strip()
+        if NEWSLETTER_VIDEO_ID_RE.match(video_id):
+            return video_id
+        return None
+
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if host not in NEWSLETTER_YOUTUBE_HOSTS:
+        return None
+    path = parsed.path or ""
+    candidate = ""
+    if host in ("youtu.be", "www.youtu.be"):
+        candidate = path.lstrip("/").split("/", 1)[0]
+    elif path.startswith("/watch"):
+        candidate = (parse_qs(parsed.query).get("v") or [""])[0]
+    else:
+        parts = [part for part in path.split("/") if part]
+        if len(parts) >= 2 and parts[0] in ("embed", "shorts", "live", "v"):
+            candidate = parts[1]
+    if NEWSLETTER_VIDEO_ID_RE.match(candidate):
+        return candidate
+    return None
+
+
+def newsletter_thumbnail_urls(video_id):
+    base = f"https://i.ytimg.com/vi/{video_id}"
+    return f"{base}/maxresdefault.jpg", f"{base}/hqdefault.jpg"
+
+
+def load_newsletter_days():
+    """Read dated video picks. Newest date first. Fail the build on bad data."""
+    if not os.path.isfile(XRP_PLAYBOOK_JSON):
+        sys.exit("data/xrp-playbook.json mangler")
+    with open(XRP_PLAYBOOK_JSON, encoding="utf-8") as fh:
+        try:
+            payload = json.load(fh)
+        except json.JSONDecodeError as exc:
+            sys.exit(f"data/xrp-playbook.json: ugyldig JSON ({exc})")
+    if not isinstance(payload, list) or not payload:
+        sys.exit("data/xrp-playbook.json: forventet en ikke-tom liste med dager")
+
+    days = []
+    seen_dates = set()
+    for index, entry in enumerate(payload):
+        if not isinstance(entry, dict):
+            sys.exit(f"data/xrp-playbook.json[{index}]: forventet objekt")
+        iso_date = entry.get("date")
+        videos = entry.get("videos")
+        if not isinstance(iso_date, str):
+            sys.exit(f"data/xrp-playbook.json[{index}]: mangler date")
+        try:
+            parsed = datetime.date.fromisoformat(iso_date)
+        except ValueError:
+            sys.exit(f"data/xrp-playbook.json[{index}]: ugyldig date {iso_date!r}")
+        if iso_date in seen_dates:
+            sys.exit(f"data/xrp-playbook.json: duplikat date {iso_date}")
+        seen_dates.add(iso_date)
+        if not isinstance(videos, list) or not videos:
+            sys.exit(f"data/xrp-playbook.json[{index}]: videos må være en ikke-tom liste")
+        cleaned = []
+        for video_index, video in enumerate(videos):
+            if not isinstance(video, dict):
+                sys.exit(
+                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: forventet objekt"
+                )
+            title = video.get("title")
+            channel = video.get("channel")
+            url = video.get("url")
+            if not all(isinstance(value, str) and value.strip() for value in (title, channel, url)):
+                sys.exit(
+                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
+                    "title, channel og url må være ikke-tom tekst"
+                )
+            if not url.startswith("https://"):
+                sys.exit(
+                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
+                    "url må starte med https://"
+                )
+            video_id = youtube_video_id(url.strip(), video.get("video_id"))
+            if not video_id:
+                sys.exit(
+                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
+                    "kunne ikke lese YouTube video-id fra url"
+                )
+            thumbnail = video.get("thumbnail")
+            if thumbnail is None:
+                thumbnail, fallback = newsletter_thumbnail_urls(video_id)
+            else:
+                if not isinstance(thumbnail, str) or not thumbnail.startswith("https://"):
+                    sys.exit(
+                        f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
+                        "thumbnail må være en https-URL"
+                    )
+                thumbnail = thumbnail.strip()
+                fallback = newsletter_thumbnail_urls(video_id)[1]
+            cleaned.append({
+                "title": title.strip(),
+                "channel": channel.strip(),
+                "url": url.strip(),
+                "video_id": video_id,
+                "thumbnail": thumbnail,
+                "thumbnail_fallback": fallback,
+            })
+        days.append({"date": parsed, "iso": iso_date, "videos": cleaned})
+
+    days.sort(key=lambda item: item["date"], reverse=True)
+    return days
+
+
+def newsletter_video_card(video):
+    return (
+        f'        <a class="nl-bento-card" href="{attr(video["url"])}" '
+        f'target="_blank" rel="noopener noreferrer">\n'
+        f'          <img class="nl-thumb" src="{attr(video["thumbnail"])}" '
+        f'data-fallback="{attr(video["thumbnail_fallback"])}" '
+        f'width="1280" height="720" alt="{attr(video["title"])}" '
+        f'loading="eager" decoding="async">\n'
+        f'          <span class="nl-bento-meta">\n'
+        f'            <span class="nl-bento-copy">\n'
+        f'              <strong>{esc_text(video["title"])}</strong>\n'
+        f'              <span class="nl-channel">{esc_text(video["channel"])}</span>\n'
+        f'            </span>\n'
+        f'            <span class="nl-arrow" aria-hidden="true">↗</span>\n'
+        f'          </span>\n'
+        f'        </a>'
+    )
+
+
+def newsletter_days_html(days):
+    sections = []
+    for day in days:
+        heading = format_newsletter_date(day["iso"])
+        cards = "\n".join(newsletter_video_card(video) for video in day["videos"])
+        sections.append(
+            f'      <section class="nl-day">\n'
+            f'        <h2 class="nl-day-heading">{esc_text(heading)}</h2>\n'
+            f'        <div class="nl-stack">\n'
+            f'{cards}\n'
+            f'        </div>\n'
+            f'      </section>'
+        )
+    return "\n".join(sections)
+
+
+def newsletter_footer_html():
+    """Reuse the homepage magazine footer, with /xrp-playbook/ relative links."""
+    index_tpl = read_template("index.html")
+    start = index_tpl.find('<footer class="footer-magazine">')
+    end = index_tpl.find("</footer>", start)
+    if start < 0 or end < 0:
+        sys.exit("templates/index.html: mangler footer-magazine")
+    footer = index_tpl[start:end + len("</footer>")]
+    footer = footer.replace('href="links/"', 'href="../links/"')
+    return footer.replace(
+        '<a href="xrp-playbook/">xrp playbook</a>\n      <a href="../links/">socials</a>',
+        '<a href="/">nextelite.no</a>\n      <a href="../links/">socials</a>',
+    )
+
+
+def newsletter_apex_card_html():
+    card = read_template("apex-card.html")
+    card = card.replace('src="img/', 'src="../img/')
+    card = card.replace(
+        '<button class="apex-expand"',
+        '<button class="apex-expand" data-umami-event="playbook-apex"',
+    )
+    return card.replace(
+        'rel="sponsored noopener"',
+        'rel="noopener sponsored" data-umami-event="playbook-apex"',
+    )
+
+
+def newsletter_playlist_html():
+    playlist = sidebar_playlist_html({"_blocks": []})
+    return playlist.replace('src="img/', 'src="../img/')
+
+
+def build_xrp_playbook_page(posts):
+    """Daily video picks. Cards and dates come from data/xrp-playbook.json."""
+    tpl = read_template("xrp-playbook.html")
+    required = (
+        "{{XRP_PLAYBOOK_CSS_HREF}}",
+        "{{BLOG_CSS_HREF}}",
+        "{{PLAYBOOK_DAYS}}",
+        "{{MARQUEE}}",
+        "{{NAV}}",
+        "{{APEX_CARD}}",
+        "{{SIDEBAR_PLAYLIST}}",
+        "{{FOOTER}}",
+    )
+    for placeholder in required:
+        if placeholder not in tpl:
+            sys.exit(f"templates/xrp-playbook.html: mangler {placeholder}")
+    latest = posts[0]
+    replacements = {
+        "{{XRP_PLAYBOOK_CSS_HREF}}": attr(f"xrp-playbook.css?v={xrp_playbook_css_content_hash()}"),
+        "{{BLOG_CSS_HREF}}": attr(f"../assets/blog.css?v={blog_css_content_hash()}"),
+        "{{PLAYBOOK_DAYS}}": newsletter_days_html(load_newsletter_days()),
+        "{{MARQUEE}}": marquee_html(latest, root="../"),
+        "{{NAV}}": nav_html("index", "home").replace(
+            'href="arkiv/"', 'href="../arkiv/"'
+        ).replace(
+            '<a href="../arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
+            '<a href="/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>\n'
+            '    <a href="../links/" class="nav-link" data-no="socials" data-en="socials">socials</a>',
+        ),
+        "{{APEX_CARD}}": newsletter_apex_card_html(),
+        "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html(),
+        "{{FOOTER}}": newsletter_footer_html(),
+    }
+    out = tpl
+    for placeholder, value in replacements.items():
+        out = out.replace(placeholder, value)
+    write_out(os.path.join("xrp-playbook", "index.html"), out)
 
 
 def arkiv_list_item(post, root="../"):
@@ -1106,6 +1360,7 @@ def main():
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
     build_links_page(posts)
+    build_xrp_playbook_page(posts)
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")

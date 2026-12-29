@@ -676,7 +676,9 @@ footer .tagline {
 .footer-legal-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px 20px;
+  margin: 0;
 }
 .footer-legal-links a {
   color: inherit;
@@ -1841,3 +1843,121 @@ body.editorial-layout .apex-bottom-section .apex-video > iframe {
 }
 .affiliate-feature .apex-video-feedback[hidden],
 .affiliate-feature .apex-video-feedback [hidden] { display: none; }
+
+/* Compact twin bentos: week 1 and xrp playbook share one 2-column row. */
+:root {
+  --promo-cover-outline: rgba(0, 0, 0, 0.06);
+}
+body.editorial-layout .home-bento-rail,
+body.editorial-layout .home-bento-rail.promo-rail {
+  position: static;
+  inset: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: stretch;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 316px;
+  margin: 0 auto 48px;
+  padding: 0;
+  transform: none;
+  z-index: auto;
+}
+body.editorial-layout .home-bento-rail .sidebar-promo {
+  width: auto;
+  min-width: 0;
+  height: 100%;
+}
+body.editorial-layout .home-bento-rail .sidebar-promo a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 18px;
+}
+body.editorial-layout .home-bento-rail .promo-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  margin-bottom: 0;
+}
+body.editorial-layout .home-bento-rail .promo-word,
+body.editorial-layout .home-bento-rail .sidebar-promo--playbook .promo-word {
+  max-width: 100%;
+  min-height: 0;
+  font-size: 0.9375rem;
+  line-height: 1.15;
+  margin: 0 0 5px;
+  white-space: nowrap;
+}
+body.editorial-layout .home-bento-rail .promo-pill {
+  font-size: 10px;
+  padding: 2.5px 9px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+body.editorial-layout .home-bento-rail .promo-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  outline: 1px solid var(--promo-cover-outline);
+  outline-offset: -1px;
+  margin-top: auto;
+}
+@media (min-width: 640px) {
+  body.editorial-layout .home-bento-rail,
+  body.editorial-layout .home-bento-rail.promo-rail {
+    gap: 12px;
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto 48px;
+    padding: 0;
+  }
+  body.editorial-layout .home-bento-rail .sidebar-promo a {
+    padding: 12px;
+    border-radius: 20px;
+  }
+  body.editorial-layout .home-bento-rail .promo-word,
+  body.editorial-layout .home-bento-rail .sidebar-promo--playbook .promo-word {
+    font-size: 1.0625rem;
+    line-height: 1.15;
+    margin: 0 0 6px;
+  }
+  body.editorial-layout .home-bento-rail .promo-pill {
+    font-size: 11px;
+    padding: 3px 10px;
+    margin: 0 0 10px;
+  }
+}
+@media (min-width: 1280px) and (min-height: 720px) {
+  body.editorial-layout .home-bento-rail,
+  body.editorial-layout .home-bento-rail.promo-rail {
+    position: static;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 48px;
+    padding: 0;
+  }
+  body.editorial-layout .home-bento-rail .sidebar-promo {
+    width: auto;
+  }
+}
+@media (max-width: 639px) {
+  body.editorial-layout .home-bento-rail,
+  body.editorial-layout .home-bento-rail.promo-rail {
+    width: 100%;
+    max-width: 316px;
+    margin: 0 auto 56px;
+    padding: 0;
+    gap: 10px;
+  }
+}
