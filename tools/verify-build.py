@@ -134,6 +134,7 @@ for relpath in [
     "arkiv/index.html", "arkiv/2026.html",
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
+    "newsletter/index.html", "newsletter/newsletter.css", "data/newsletter.json",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
 for d in ["img", "fonts", "share-cards"]:
@@ -529,6 +530,64 @@ check('aria-label="Del lenkeside"' in links_page
       and 'role="status"' in links_page
       and 'aria-live="polite"' in links_page,
       "links: del-knapp, navigator.share og Kopiert-bekreftelse")
+
+# ── (f2) /newsletter/ daglige videovalgt ───────
+
+print("(f2) /newsletter/ videobrev")
+newsletter_page = read("newsletter/index.html")
+newsletter_css = read("newsletter/newsletter.css")
+with open(os.path.join(ROOT, "data", "newsletter.json"), encoding="utf-8") as _newsletter_fh:
+    newsletter_days = json.load(_newsletter_fh)
+check(isinstance(newsletter_days, list) and newsletter_days,
+      "newsletter: data/newsletter.json er en ikke-tom liste")
+newsletter_dates = [day.get("date") for day in newsletter_days]
+check(newsletter_dates == sorted(newsletter_dates, reverse=True),
+      "newsletter: datoer står nyeste først")
+check("<title>Newsletter</title>" in newsletter_page
+      and ">Newsletter</h1>" in newsletter_page
+      and "Here are a few videos for today." in newsletter_page,
+      "newsletter: tittel og undertittel")
+check("29 December 2026" in newsletter_page,
+      "newsletter: 29 December 2026")
+check("SOMETHING BIG IS HAPPENING! IS XRP READY?!" in newsletter_page,
+      "newsletter: SOMETHING BIG IS HAPPENING! IS XRP READY?!")
+check("Austin Hilton" in newsletter_page,
+      "newsletter: Austin Hilton")
+check("https://youtu.be/g-eBE_sNJ30" in newsletter_page,
+      "newsletter: https://youtu.be/g-eBE_sNJ30")
+check("HOLY!!! IT'S OVER XRP ARMY!! WATCH ASAP" in newsletter_page,
+      "newsletter: HOLY!!! IT'S OVER XRP ARMY!! WATCH ASAP")
+check("Crypto Sensei" in newsletter_page,
+      "newsletter: Crypto Sensei")
+check("https://youtu.be/7Hc1I1k0ZOk" in newsletter_page,
+      "newsletter: https://youtu.be/7Hc1I1k0ZOk")
+first_video = newsletter_page.find("https://youtu.be/g-eBE_sNJ30")
+second_video = newsletter_page.find("https://youtu.be/7Hc1I1k0ZOk")
+check(0 <= first_video < second_video,
+      "newsletter: første video står før andre video 29 December 2026")
+check(newsletter_page.count('target="_blank"') >= 2
+      and newsletter_page.count('rel="noopener noreferrer"') >= 2,
+      "newsletter: videokort åpner i ny fane med noopener noreferrer")
+check(newsletter_page.count('class="ps-link-card"') >= 2
+      and newsletter_page.count("ps-tile--youtube") >= 2
+      and newsletter_page.count("ps-card-chevron") >= 2,
+      "newsletter: to klikkbare YouTube-kort med chevron")
+check('rel="canonical" href="https://nextelite.no/newsletter/"' in newsletter_page,
+      "newsletter: canonical https://nextelite.no/newsletter/")
+check("© 2026 Neminee Steffensen ENK / NextElite" in newsletter_page
+      and "®" not in newsletter_page
+      and "Patent Pending" not in newsletter_page,
+      "newsletter: copyright-footer uten ekstra merker")
+check("border-left" not in newsletter_css,
+      "newsletter: ingen farget venstrekant på kort")
+with open(os.path.join(ROOT, "newsletter", "newsletter.css"), "rb") as _newsletter_css_fh:
+    newsletter_css_hash = hashlib.sha256(_newsletter_css_fh.read()).hexdigest()[:8]
+check(f'<link rel="stylesheet" href="newsletter.css?v={newsletter_css_hash}">' in newsletter_page,
+      f"newsletter: stylesheet cache-bust newsletter.css?v={newsletter_css_hash}")
+check("#fafafa" in newsletter_css.lower() and "#ffffff" in newsletter_css.lower()
+      and "#f3f4f6" in newsletter_css.lower() and "18px" in newsletter_css
+      and "440px" in newsletter_css,
+      "newsletter: samme bakgrunn, kort, tiles, radius og kolonne som /links/")
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 

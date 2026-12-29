@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Here are a few videos for today.">
+  <meta name="author" content="Nemine Steffensen">
+  <link rel="canonical" href="https://nextelite.no/newsletter/">
+  <meta property="og:title" content="Newsletter">
+  <meta property="og:description" content="Here are a few videos for today.">
+  <meta property="og:url" content="https://nextelite.no/newsletter/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="nextelite">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Newsletter">
+  <meta name="twitter:description" content="Here are a few videos for today.">
+  <title>Newsletter</title>
+  <link rel="stylesheet" href="/fonts/site-fonts.css">
+  <!-- generert av build.py — rediger templates/newsletter.html, ikke denne fila -->
+  <link rel="stylesheet" href="{{NEWSLETTER_CSS_HREF}}">
+  <script defer src="https://umami-alpha-gilt.vercel.app/script.js" data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"></script>
+</head>
+<body>
+  <a class="ps-skip" href="#videos">Skip to videos</a>
+  <main class="ps-page ps-page--narrow">
+    <header class="ps-newsletter-header">
+      <h1 class="ps-display">Newsletter</h1>
+      <p class="ps-newsletter-lead">Here are a few videos for today.</p>
+    </header>
+    <div id="videos">
+{{NEWSLETTER_DAYS}}
+    </div>
+    <footer class="ps-footer">
+      <p class="ps-footer-legal">© 2026 Neminee Steffensen ENK / NextElite</p>
+    </footer>
+  </main>
+</body>
+</html>

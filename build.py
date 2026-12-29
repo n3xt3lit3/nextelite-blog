@@ -9,6 +9,7 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
   - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post
+  - newsletter/index.html  daglige videovalgt fra data/newsletter.json
   - sitemap.xml        alle poster + arkiv + boxing/medlemskap
   - feed.xml           RSS 2.0
 
@@ -897,6 +898,135 @@ def build_links_page(posts):
     write_out(os.path.join("links", "index.html"), out)
 
 
+NEWSLETTER_JSON = os.path.join(ROOT, "data", "newsletter.json")
+NEWSLETTER_MONTHS = (
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
+NEWSLETTER_YOUTUBE_SVG = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true">'
+    '<rect x="3" y="6" width="18" height="12" rx="3" fill="currentColor"/>'
+    '<path d="M11 9.5v5l4.2-2.5z" fill="var(--ps-white)"/></svg>'
+)
+
+
+def newsletter_css_content_hash():
+    """Short deterministic SHA-256 of newsletter/newsletter.css for cache-busting."""
+    css_path = os.path.join(ROOT, "newsletter", "newsletter.css")
+    with open(css_path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:8]
+
+
+def format_newsletter_date(iso_date):
+    day = datetime.date.fromisoformat(iso_date)
+    return f"{day.day} {NEWSLETTER_MONTHS[day.month - 1]} {day.year}"
+
+
+def load_newsletter_days():
+    """Read dated video picks. Newest date first. Fail the build on bad data."""
+    if not os.path.isfile(NEWSLETTER_JSON):
+        sys.exit("data/newsletter.json mangler")
+    with open(NEWSLETTER_JSON, encoding="utf-8") as fh:
+        try:
+            payload = json.load(fh)
+        except json.JSONDecodeError as exc:
+            sys.exit(f"data/newsletter.json: ugyldig JSON ({exc})")
+    if not isinstance(payload, list) or not payload:
+        sys.exit("data/newsletter.json: forventet en ikke-tom liste med dager")
+
+    days = []
+    seen_dates = set()
+    for index, entry in enumerate(payload):
+        if not isinstance(entry, dict):
+            sys.exit(f"data/newsletter.json[{index}]: forventet objekt")
+        iso_date = entry.get("date")
+        videos = entry.get("videos")
+        if not isinstance(iso_date, str):
+            sys.exit(f"data/newsletter.json[{index}]: mangler date")
+        try:
+            parsed = datetime.date.fromisoformat(iso_date)
+        except ValueError:
+            sys.exit(f"data/newsletter.json[{index}]: ugyldig date {iso_date!r}")
+        if iso_date in seen_dates:
+            sys.exit(f"data/newsletter.json: duplikat date {iso_date}")
+        seen_dates.add(iso_date)
+        if not isinstance(videos, list) or not videos:
+            sys.exit(f"data/newsletter.json[{index}]: videos må være en ikke-tom liste")
+        cleaned = []
+        for video_index, video in enumerate(videos):
+            if not isinstance(video, dict):
+                sys.exit(
+                    f"data/newsletter.json[{index}].videos[{video_index}]: forventet objekt"
+                )
+            title = video.get("title")
+            channel = video.get("channel")
+            url = video.get("url")
+            if not all(isinstance(value, str) and value.strip() for value in (title, channel, url)):
+                sys.exit(
+                    f"data/newsletter.json[{index}].videos[{video_index}]: "
+                    "title, channel og url må være ikke-tom tekst"
+                )
+            if not url.startswith("https://"):
+                sys.exit(
+                    f"data/newsletter.json[{index}].videos[{video_index}]: "
+                    "url må starte med https://"
+                )
+            cleaned.append({
+                "title": title.strip(),
+                "channel": channel.strip(),
+                "url": url.strip(),
+            })
+        days.append({"date": parsed, "iso": iso_date, "videos": cleaned})
+
+    days.sort(key=lambda item: item["date"], reverse=True)
+    return days
+
+
+def newsletter_video_card(video):
+    return (
+        f'        <a class="ps-link-card" href="{attr(video["url"])}" '
+        f'target="_blank" rel="noopener noreferrer">\n'
+        f'          <span class="ps-tile ps-tile--youtube" aria-hidden="true">\n'
+        f'            {NEWSLETTER_YOUTUBE_SVG}\n'
+        f'          </span>\n'
+        f'          <span class="ps-card-copy">\n'
+        f'            <strong>{esc_text(video["title"])}</strong>\n'
+        f'            <span class="ps-micro">{esc_text(video["channel"])}</span>\n'
+        f'          </span>\n'
+        f'          <span class="ps-card-chevron" aria-hidden="true">›</span>\n'
+        f'        </a>'
+    )
+
+
+def newsletter_days_html(days):
+    sections = []
+    for day in days:
+        heading = format_newsletter_date(day["iso"])
+        cards = "\n".join(newsletter_video_card(video) for video in day["videos"])
+        sections.append(
+            f'      <section class="ps-day">\n'
+            f'        <h2 class="ps-day-heading">{esc_text(heading)}</h2>\n'
+            f'        <div class="ps-stack">\n'
+            f'{cards}\n'
+            f'        </div>\n'
+            f'      </section>'
+        )
+    return "\n".join(sections)
+
+
+def build_newsletter_page():
+    """Daily video newsletter. Cards and dates come from data/newsletter.json."""
+    tpl = read_template("newsletter.html")
+    if "{{NEWSLETTER_CSS_HREF}}" not in tpl:
+        sys.exit("templates/newsletter.html: mangler {{NEWSLETTER_CSS_HREF}}")
+    if "{{NEWSLETTER_DAYS}}" not in tpl:
+        sys.exit("templates/newsletter.html: mangler {{NEWSLETTER_DAYS}}")
+    css_href = f"newsletter.css?v={newsletter_css_content_hash()}"
+    out = tpl.replace("{{NEWSLETTER_CSS_HREF}}", attr(css_href))
+    out = out.replace("{{NEWSLETTER_DAYS}}", newsletter_days_html(load_newsletter_days()))
+    write_out(os.path.join("newsletter", "index.html"), out)
+
+
 def arkiv_list_item(post, root="../"):
     title = bi_text(post.get("nav_title_no", post["title_no"]),
                     post.get("nav_title_en", post["title_en"]))
@@ -1106,6 +1236,7 @@ def main():
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
     build_links_page(posts)
+    build_newsletter_page()
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")
