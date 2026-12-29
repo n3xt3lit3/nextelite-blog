@@ -124,17 +124,17 @@
   }, { passive: true });
 })();
 
-// Expand the community card to a tap-to-play poster. Playback starts only
-// from the poster click, so iOS Safari can honour the user gesture.
+// Expand the community card and lazy-load YouTube's own embed.
+// No autoplay: the native thumbnail and play button stay in the iframe.
 (function () {
   'use strict';
 
-  var opener = document.querySelector('[data-apex-video-open]');
   var toggle = document.querySelector('.apex-expand');
-  if (!opener || !toggle) return;
-  var card = opener.closest('.affiliate-feature');
+  if (!toggle) return;
+  var card = toggle.closest('.affiliate-feature');
   var details = document.getElementById('apex-details');
-  var container = opener.parentElement;
+  var container = details && details.querySelector('.apex-video');
+  if (!card || !details || !container) return;
   var frame = null;
   var close = document.createElement('button');
   close.type = 'button';
@@ -149,7 +149,6 @@
   function destroyPlayer() {
     if (frame) frame.remove();
     frame = null;
-    opener.hidden = false;
     setPlayback('idle');
   }
 
@@ -162,18 +161,16 @@
     toggle.focus();
   }
 
-  function playVideo() {
-    if (details.hidden || frame) return;
+  function mountPlayer() {
+    if (frame) return;
     frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/gMKWIcmWru0?playsinline=1&autoplay=1&rel=0';
+    frame.src = 'https://www.youtube-nocookie.com/embed/gMKWIcmWru0?playsinline=1&rel=0';
     frame.title = 'Apex Crypto livestream';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.setAttribute('playsinline', '1');
     container.appendChild(frame);
-    opener.hidden = true;
-    setPlayback('playing');
-    frame.focus({ preventScroll: true });
+    setPlayback('ready');
   }
 
   toggle.addEventListener('click', function () {
@@ -182,7 +179,7 @@
     details.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
     card.classList.add('is-playing');
-    destroyPlayer();
+    mountPlayer();
     card.appendChild(close);
     close.focus({ preventScroll: true });
   });
@@ -190,5 +187,4 @@
   card.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && !details.hidden) collapse();
   });
-  opener.addEventListener('click', playVideo);
 })();

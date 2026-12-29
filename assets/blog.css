@@ -1395,16 +1395,8 @@ body.has-marquee main { padding-top: 184px; }
   .affiliate-feature-link { transition: background-color 180ms ease, color 180ms ease; }
 }
 
-/* Apex video: local cover until the visitor opens the YouTube player. */
+/* Apex video: YouTube's own embed, loaded only when the card expands. */
 .apex-video { margin: 0 0 16px; }
-.apex-video-cover { display: block; position: relative; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--text-dark); color: var(--bg); cursor: pointer; font: inherit; }
-.apex-video-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
-.apex-video-control { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; min-width: 56px; min-height: 56px; padding: 0; border-radius: 999px; background: transparent; color: var(--heading-color); }
-.apex-video-play { display: flex; flex: 0 0 56px; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 92%, transparent); color: var(--heading-color); box-shadow: 0 8px 24px color-mix(in srgb, var(--heading-color) 18%, transparent); }
-.apex-video-play svg { margin-left: 2px; }
-.apex-video-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.apex-video-cover:hover .apex-video-play { background: var(--bg); }
-.apex-video-cover:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .apex-video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
 
 /* Give native player controls room only while watching. */
@@ -1826,24 +1818,10 @@ html:has(.protocol-chapter) { scroll-behavior: auto; }
 /* Required for the APEX playback-state repair. Append after the existing Apex
    rules in assets/blog.css. Geometry outside the video stage stays unchanged. */
 .affiliate-feature .apex-video { position: relative; aspect-ratio: 16 / 9; }
-.affiliate-feature .apex-video > .apex-video-cover { height: 100%; }
-.affiliate-feature .apex-video > .apex-video-cover[hidden] { display: none; }
-.affiliate-feature .apex-video > .apex-video-cover img { height: 100%; }
 .affiliate-feature .apex-video > iframe,
 body.editorial-layout .apex-bottom-section .apex-video > iframe {
   position: absolute; inset: 0; width: 100%; height: 100%;
 }
-.affiliate-feature .apex-video > iframe[aria-hidden="true"] { visibility: hidden; }
-.affiliate-feature .apex-video-cover[aria-disabled="true"] { cursor: progress; }
-.affiliate-feature .apex-video-feedback {
-  margin: 12px 0; font: 300 12px/1.6 var(--font); color: var(--text-light);
-}
-.affiliate-feature .apex-video-feedback a {
-  display: inline-flex; align-items: center; min-height: 44px;
-  color: var(--text-dark); text-decoration: underline; text-underline-offset: 3px;
-}
-.affiliate-feature .apex-video-feedback[hidden],
-.affiliate-feature .apex-video-feedback [hidden] { display: none; }
 
 /* Compact twin bentos: week 1 and xrp playbook share one 2-column row. */
 :root {

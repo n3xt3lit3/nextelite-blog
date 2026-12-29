@@ -669,7 +669,8 @@ check('class="footer-magazine"' in newsletter_page
 check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and "Crypto Community" in newsletter_page
       and "https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" in newsletter_page
-      and 'src="../img/apex-video-gMKWIcmWru0.jpg"' in newsletter_page
+      and 'src="../img/apex-video-gMKWIcmWru0.jpg"' not in newsletter_page
+      and "apex-video-cover" not in newsletter_page
       and 'data-umami-event="playbook-apex"' in newsletter_page
       and 'rel="noopener sponsored"' in newsletter_page
       and 'target="_blank"' in newsletter_page
