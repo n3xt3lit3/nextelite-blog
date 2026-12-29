@@ -1,6 +1,11 @@
 /* /xrp-playbook/ — compact daily video picks in the nextelite.no bento system.
    Tokens, marquee, nav, apex, playlist, and footer come from assets/blog.css. */
 
+body.xrp-playbook-page {
+  --ps-icon-skool-s: #1b36a8;
+  --ps-icon-skool-k: #e13521;
+}
+
 .nl-skip {
   position: absolute;
   left: 12px;
@@ -236,16 +241,16 @@ body.xrp-playbook-page .apex-skool-mark {
   width: 44px;
   height: 44px;
   margin: -8px -10px 0 0;
-  color: var(--heading-color);
   text-decoration: none;
-  opacity: 0.72;
+  opacity: 1;
   flex: 0 0 auto;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 body.xrp-playbook-page .apex-skool-mark:hover,
 body.xrp-playbook-page .apex-skool-mark:focus-visible {
-  opacity: 1;
-  color: var(--heading-color);
+  opacity: 0.85;
+  transform: translateY(-1px);
 }
 
 body.xrp-playbook-page .apex-skool-mark:focus-visible {
