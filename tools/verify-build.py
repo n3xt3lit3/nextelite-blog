@@ -134,7 +134,7 @@ for relpath in [
     "arkiv/index.html", "arkiv/2026.html",
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
-    "newsletter/index.html", "newsletter/newsletter.css", "data/newsletter.json",
+    "playbook/index.html", "playbook/playbook.css", "data/playbook.json",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
 for d in ["img", "fonts", "share-cards"]:
@@ -494,7 +494,7 @@ check(f'href="../{newest_slug}.html"' in links_page
 
 required_links = [
     ("https://nextelite.no/", "links-blog", "nextelite.no"),
-    ("https://nextelite.no/newsletter/", "links-newsletter", "Newsletter"),
+    ("https://nextelite.no/playbook/", "links-playbook", "the playbook"),
     ("https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589",
      "links-apex", "APEX"),
     ("https://www.youtube.com/@n3xt3lit3", "links-youtube", "YouTube"),
@@ -509,12 +509,12 @@ for href, event, label in required_links:
           f"links: {event} → {href}")
 check(links_page.count("data-umami-event=") == 10, "links: 10 Umami-klikk-events")
 check(card_html.count("<svg") == 7,
-      "links: inline SVG-ikoner på Newsletter, APEX, YouTube, X, Instagram, TikTok, Facebook")
-check('href="https://nextelite.no/newsletter/"' in links_page
-      and ">Newsletter</strong>" in links_page
+      "links: inline SVG-ikoner på the playbook, APEX, YouTube, X, Instagram, TikTok, Facebook")
+check('href="https://nextelite.no/playbook/"' in links_page
+      and ">the playbook</strong>" in links_page
       and "Daily video picks" in links_page
       and "border-left" not in links_css,
-      "links: Newsletter-kort peker på /newsletter/")
+      "links: the playbook-kort peker på /playbook/")
 check("M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" in links_page,
       "links: offisiell X-logo path")
 check('fill="var(--ps-icon-skool-s, #1b36a8)"' in links_page
@@ -537,22 +537,27 @@ check('aria-label="Del lenkeside"' in links_page
       and 'aria-live="polite"' in links_page,
       "links: del-knapp, navigator.share og Kopiert-bekreftelse")
 
-# ── (f2) /newsletter/ daglige videovalgt ───────
+# ── (f2) /playbook/ daglige videovalgt ────────
 
-print("(f2) /newsletter/ videobrev")
-newsletter_page = read("newsletter/index.html")
-newsletter_css = read("newsletter/newsletter.css")
-with open(os.path.join(ROOT, "data", "newsletter.json"), encoding="utf-8") as _newsletter_fh:
+print("(f2) /playbook/ videovalgt")
+check(not os.path.exists(os.path.join(ROOT, "newsletter", "index.html"))
+      and not os.path.exists(os.path.join(ROOT, "newsletter")),
+      "playbook: gammel /newsletter/-rute er fjernet")
+newsletter_page = read("playbook/index.html")
+newsletter_css = read("playbook/playbook.css")
+with open(os.path.join(ROOT, "data", "playbook.json"), encoding="utf-8") as _newsletter_fh:
     newsletter_days = json.load(_newsletter_fh)
 check(isinstance(newsletter_days, list) and newsletter_days,
-      "newsletter: data/newsletter.json er en ikke-tom liste")
+      "playbook: data/playbook.json er en ikke-tom liste")
 newsletter_dates = [day.get("date") for day in newsletter_days]
 check(newsletter_dates == sorted(newsletter_dates, reverse=True),
-      "newsletter: datoer står nyeste først")
-check("<title>Newsletter</title>" in newsletter_page
-      and ">Newsletter</h1>" in newsletter_page
-      and "Here are a few videos for today." in newsletter_page,
-      "newsletter: tittel og undertittel")
+      "playbook: datoer står nyeste først")
+check("<title>the playbook — nextelite</title>" in newsletter_page
+      and ">the playbook</h1>" in newsletter_page
+      and "Here are a few videos for today." in newsletter_page
+      and "Newsletter" not in newsletter_page
+      and "/newsletter/" not in newsletter_page,
+      "playbook: tittel og undertittel")
 check("29 December 2026" in newsletter_page,
       "newsletter: 29 December 2026")
 check("SOMETHING BIG IS HAPPENING! IS XRP READY?!" in newsletter_page,
@@ -586,10 +591,14 @@ check("Austin Hilton · @AustinHilton" in newsletter_page
       and "Crypto Sensei · @CryptoSenseii" in newsletter_page,
       "newsletter: kanalnavn Austin Hilton og Crypto Sensei")
 check("aspect-ratio: 16 / 9" in newsletter_css
-      and "object-fit: cover" in newsletter_css,
-      "newsletter: miniatyrer er 16:9 med object-fit cover")
-check('rel="canonical" href="https://nextelite.no/newsletter/"' in newsletter_page,
-      "newsletter: canonical https://nextelite.no/newsletter/")
+      and "object-fit: cover" in newsletter_css
+      and "display: flex" in newsletter_css
+      and "width: 108px" in newsletter_css
+      and "width: 88px" in newsletter_css
+      and "-webkit-line-clamp: 2" in newsletter_css,
+      "newsletter: kompakte horisontale videokort med 16:9-miniatyrer")
+check('rel="canonical" href="https://nextelite.no/playbook/"' in newsletter_page,
+      "playbook: canonical https://nextelite.no/playbook/")
 check('class="nav-logo"' in newsletter_page
       and ">nextelite</a>" in newsletter_page
       and 'data-lang-btn="no"' in newsletter_page
@@ -622,12 +631,12 @@ check('class="promo-word">Week 1</span>' in newsletter_page
       "newsletter: week 1 spotify-kort")
 check("border-left" not in newsletter_css,
       "newsletter: ingen farget venstrekant på kort")
-with open(os.path.join(ROOT, "newsletter", "newsletter.css"), "rb") as _newsletter_css_fh:
+with open(os.path.join(ROOT, "playbook", "playbook.css"), "rb") as _newsletter_css_fh:
     newsletter_css_hash = hashlib.sha256(_newsletter_css_fh.read()).hexdigest()[:8]
 with open(os.path.join(ROOT, "assets", "blog.css"), "rb") as _newsletter_blog_css_fh:
     newsletter_blog_css_hash = hashlib.sha256(_newsletter_blog_css_fh.read()).hexdigest()[:8]
-check(f'<link rel="stylesheet" href="newsletter.css?v={newsletter_css_hash}">' in newsletter_page,
-      f"newsletter: stylesheet cache-bust newsletter.css?v={newsletter_css_hash}")
+check(f'<link rel="stylesheet" href="playbook.css?v={newsletter_css_hash}">' in newsletter_page,
+      f"playbook: stylesheet cache-bust playbook.css?v={newsletter_css_hash}")
 check(f'href="../assets/blog.css?v={newsletter_blog_css_hash}"' in newsletter_page
       and 'href="../assets/ds/design-tokens.css"' in newsletter_page
       and 'href="../assets/ds/nextelite-base.css"' in newsletter_page,
@@ -650,15 +659,18 @@ check('href="/"' in newsletter_page
 
 print("(f3) gjensidige krysslenker")
 home_page = read("index.html")
-check('href="newsletter/"' in home_page
-      and ">newsletter</a>" in home_page,
-      "forside: lenke til /newsletter/")
+check('href="playbook/"' in home_page
+      and ">the playbook</a>" in home_page
+      and "newsletter" not in home_page.lower(),
+      "forside: lenke til /playbook/")
 check('href="https://nextelite.no/"' in links_page
-      and 'href="https://nextelite.no/newsletter/"' in links_page,
-      "links: lenker til / og /newsletter/")
+      and 'href="https://nextelite.no/playbook/"' in links_page
+      and "Newsletter" not in links_page
+      and "/newsletter/" not in links_page,
+      "links: lenker til / og /playbook/")
 check(('href="/"' in newsletter_page)
       and ('href="../links/"' in newsletter_page),
-      "newsletter: lenker til / og /links/")
+      "playbook: lenker til / og /links/")
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 
