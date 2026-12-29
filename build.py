@@ -9,7 +9,7 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - arkiv/index.html   alle poster gruppert per år
   - arkiv/<år>.html    arkivside per år
   - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post
-  - playbook/index.html    daglige videovalgt fra data/playbook.json
+  - xrp-playbook/index.html  daglige videovalgt fra data/xrp-playbook.json
   - sitemap.xml        alle poster + arkiv + boxing/medlemskap
   - feed.xml           RSS 2.0
 
@@ -849,7 +849,7 @@ def build_index_page(posts, tpl):
         "{{NAV}}": nav_html("index", "home").replace(
             '<a href="arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
             '<a href="arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>\n'
-            '    <a href="playbook/" class="nav-link" data-no="the playbook" data-en="the playbook">the playbook</a>',
+            '    <a href="xrp-playbook/" class="nav-link" data-no="xrp playbook" data-en="xrp playbook">xrp playbook</a>',
         ),
         "{{CONTENT}}": content,
         "{{APEX_CARD}}": read_template("apex-card.html"),
@@ -903,7 +903,7 @@ def build_links_page(posts):
     write_out(os.path.join("links", "index.html"), out)
 
 
-PLAYBOOK_JSON = os.path.join(ROOT, "data", "playbook.json")
+XRP_PLAYBOOK_JSON = os.path.join(ROOT, "data", "xrp-playbook.json")
 NEWSLETTER_MONTHS = (
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December",
@@ -920,9 +920,9 @@ NEWSLETTER_YOUTUBE_HOSTS = {
 }
 
 
-def playbook_css_content_hash():
-    """Short deterministic SHA-256 of playbook/playbook.css for cache-busting."""
-    css_path = os.path.join(ROOT, "playbook", "playbook.css")
+def xrp_playbook_css_content_hash():
+    """Short deterministic SHA-256 of xrp-playbook/xrp-playbook.css for cache-busting."""
+    css_path = os.path.join(ROOT, "xrp-playbook", "xrp-playbook.css")
     with open(css_path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()[:8]
 
@@ -966,57 +966,57 @@ def newsletter_thumbnail_urls(video_id):
 
 def load_newsletter_days():
     """Read dated video picks. Newest date first. Fail the build on bad data."""
-    if not os.path.isfile(PLAYBOOK_JSON):
-        sys.exit("data/playbook.json mangler")
-    with open(PLAYBOOK_JSON, encoding="utf-8") as fh:
+    if not os.path.isfile(XRP_PLAYBOOK_JSON):
+        sys.exit("data/xrp-playbook.json mangler")
+    with open(XRP_PLAYBOOK_JSON, encoding="utf-8") as fh:
         try:
             payload = json.load(fh)
         except json.JSONDecodeError as exc:
-            sys.exit(f"data/playbook.json: ugyldig JSON ({exc})")
+            sys.exit(f"data/xrp-playbook.json: ugyldig JSON ({exc})")
     if not isinstance(payload, list) or not payload:
-        sys.exit("data/playbook.json: forventet en ikke-tom liste med dager")
+        sys.exit("data/xrp-playbook.json: forventet en ikke-tom liste med dager")
 
     days = []
     seen_dates = set()
     for index, entry in enumerate(payload):
         if not isinstance(entry, dict):
-            sys.exit(f"data/playbook.json[{index}]: forventet objekt")
+            sys.exit(f"data/xrp-playbook.json[{index}]: forventet objekt")
         iso_date = entry.get("date")
         videos = entry.get("videos")
         if not isinstance(iso_date, str):
-            sys.exit(f"data/playbook.json[{index}]: mangler date")
+            sys.exit(f"data/xrp-playbook.json[{index}]: mangler date")
         try:
             parsed = datetime.date.fromisoformat(iso_date)
         except ValueError:
-            sys.exit(f"data/playbook.json[{index}]: ugyldig date {iso_date!r}")
+            sys.exit(f"data/xrp-playbook.json[{index}]: ugyldig date {iso_date!r}")
         if iso_date in seen_dates:
-            sys.exit(f"data/playbook.json: duplikat date {iso_date}")
+            sys.exit(f"data/xrp-playbook.json: duplikat date {iso_date}")
         seen_dates.add(iso_date)
         if not isinstance(videos, list) or not videos:
-            sys.exit(f"data/playbook.json[{index}]: videos må være en ikke-tom liste")
+            sys.exit(f"data/xrp-playbook.json[{index}]: videos må være en ikke-tom liste")
         cleaned = []
         for video_index, video in enumerate(videos):
             if not isinstance(video, dict):
                 sys.exit(
-                    f"data/playbook.json[{index}].videos[{video_index}]: forventet objekt"
+                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: forventet objekt"
                 )
             title = video.get("title")
             channel = video.get("channel")
             url = video.get("url")
             if not all(isinstance(value, str) and value.strip() for value in (title, channel, url)):
                 sys.exit(
-                    f"data/playbook.json[{index}].videos[{video_index}]: "
+                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
                     "title, channel og url må være ikke-tom tekst"
                 )
             if not url.startswith("https://"):
                 sys.exit(
-                    f"data/playbook.json[{index}].videos[{video_index}]: "
+                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
                     "url må starte med https://"
                 )
             video_id = youtube_video_id(url.strip(), video.get("video_id"))
             if not video_id:
                 sys.exit(
-                    f"data/playbook.json[{index}].videos[{video_index}]: "
+                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
                     "kunne ikke lese YouTube video-id fra url"
                 )
             thumbnail = video.get("thumbnail")
@@ -1025,7 +1025,7 @@ def load_newsletter_days():
             else:
                 if not isinstance(thumbnail, str) or not thumbnail.startswith("https://"):
                     sys.exit(
-                        f"data/playbook.json[{index}].videos[{video_index}]: "
+                        f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
                         "thumbnail må være en https-URL"
                     )
                 thumbnail = thumbnail.strip()
@@ -1080,7 +1080,7 @@ def newsletter_days_html(days):
 
 
 def newsletter_footer_html():
-    """Reuse the homepage magazine footer, with /playbook/ relative links."""
+    """Reuse the homepage magazine footer, with /xrp-playbook/ relative links."""
     index_tpl = read_template("index.html")
     start = index_tpl.find('<footer class="footer-magazine">')
     end = index_tpl.find("</footer>", start)
@@ -1089,8 +1089,8 @@ def newsletter_footer_html():
     footer = index_tpl[start:end + len("</footer>")]
     footer = footer.replace('href="links/"', 'href="../links/"')
     return footer.replace(
-        '<a href="playbook/">the playbook</a>',
-        '<a href="/">nextelite.no</a>\n      <a href="../links/">lenker</a>',
+        '<a href="xrp-playbook/">xrp playbook</a>',
+        '<a href="/">nextelite.no</a>\n      <a href="../links/">socials</a>',
     )
 
 
@@ -1104,11 +1104,11 @@ def newsletter_playlist_html():
     return playlist.replace('src="img/', 'src="../img/')
 
 
-def build_playbook_page(posts):
-    """Daily video picks. Cards and dates come from data/playbook.json."""
-    tpl = read_template("playbook.html")
+def build_xrp_playbook_page(posts):
+    """Daily video picks. Cards and dates come from data/xrp-playbook.json."""
+    tpl = read_template("xrp-playbook.html")
     required = (
-        "{{PLAYBOOK_CSS_HREF}}",
+        "{{XRP_PLAYBOOK_CSS_HREF}}",
         "{{BLOG_CSS_HREF}}",
         "{{PLAYBOOK_DAYS}}",
         "{{MARQUEE}}",
@@ -1119,10 +1119,10 @@ def build_playbook_page(posts):
     )
     for placeholder in required:
         if placeholder not in tpl:
-            sys.exit(f"templates/playbook.html: mangler {placeholder}")
+            sys.exit(f"templates/xrp-playbook.html: mangler {placeholder}")
     latest = posts[0]
     replacements = {
-        "{{PLAYBOOK_CSS_HREF}}": attr(f"playbook.css?v={playbook_css_content_hash()}"),
+        "{{XRP_PLAYBOOK_CSS_HREF}}": attr(f"xrp-playbook.css?v={xrp_playbook_css_content_hash()}"),
         "{{BLOG_CSS_HREF}}": attr(f"../assets/blog.css?v={blog_css_content_hash()}"),
         "{{PLAYBOOK_DAYS}}": newsletter_days_html(load_newsletter_days()),
         "{{MARQUEE}}": marquee_html(latest, root="../"),
@@ -1131,7 +1131,7 @@ def build_playbook_page(posts):
         ).replace(
             '<a href="../arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
             '<a href="/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>\n'
-            '    <a href="../links/" class="nav-link" data-no="lenker" data-en="links">lenker</a>',
+            '    <a href="../links/" class="nav-link" data-no="socials" data-en="socials">socials</a>',
         ),
         "{{APEX_CARD}}": newsletter_apex_card_html(),
         "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html(),
@@ -1140,7 +1140,7 @@ def build_playbook_page(posts):
     out = tpl
     for placeholder, value in replacements.items():
         out = out.replace(placeholder, value)
-    write_out(os.path.join("playbook", "index.html"), out)
+    write_out(os.path.join("xrp-playbook", "index.html"), out)
 
 
 def arkiv_list_item(post, root="../"):
@@ -1352,7 +1352,7 @@ def main():
     build_index_page(posts, index_tpl)
     build_arkiv_pages(posts, arkiv_tpl)
     build_links_page(posts)
-    build_playbook_page(posts)
+    build_xrp_playbook_page(posts)
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")

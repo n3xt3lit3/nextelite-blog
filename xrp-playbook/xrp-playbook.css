@@ -1,4 +1,4 @@
-/* /playbook/ — compact daily video picks in the nextelite.no bento system.
+/* /xrp-playbook/ — compact daily video picks in the nextelite.no bento system.
    Tokens, marquee, nav, apex, playlist, and footer come from assets/blog.css. */
 
 .nl-skip {
@@ -16,7 +16,7 @@
   top: 12px;
 }
 
-.playbook-main {
+.xrp-playbook-main {
   position: relative;
   width: calc(100% - 48px);
   max-width: 520px;
@@ -161,38 +161,75 @@
   flex-shrink: 0;
 }
 
-body.playbook-page .apex-bottom-section {
+.nl-refs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+.nl-ref-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--card-bg);
+  border-radius: 24px;
+}
+
+.nl-ref-card span:first-child {
+  font-family: var(--display-heavy);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  text-transform: lowercase;
+  color: var(--heading-color);
+}
+
+.nl-disclosure {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+body.xrp-playbook-page .apex-bottom-section {
   width: calc(100% - 48px);
   max-width: 520px;
   margin: 0 auto 12px;
 }
 
-body.playbook-page .apex-bottom-section > .affiliate-feature,
-body.playbook-page .apex-bottom-section > .affiliate-feature:not(.is-playing) {
+body.xrp-playbook-page .apex-bottom-section > .affiliate-feature,
+body.xrp-playbook-page .apex-bottom-section > .affiliate-feature:not(.is-playing) {
   width: 100%;
   padding: 12px 14px;
 }
 
-body.playbook-page .apex-bottom-section .affiliate-feature-name {
+body.xrp-playbook-page .apex-bottom-section .affiliate-feature-name {
   font-size: 36px;
   line-height: 0.95;
 }
 
-body.playbook-page .apex-bottom-section .affiliate-feature-category {
+body.xrp-playbook-page .apex-bottom-section .affiliate-feature-category {
   margin-top: 6px;
 }
 
-body.playbook-page .apex-bottom-section .apex-expand {
+body.xrp-playbook-page .apex-bottom-section .apex-expand {
   min-height: 56px;
   padding-right: 28px;
 }
 
-body.playbook-page .apex-bottom-section .apex-expand-arrow {
+body.xrp-playbook-page .apex-bottom-section .apex-expand-arrow {
   font-size: 18px;
   top: 2px;
 }
 
-body.playbook-page .promo-rail {
+body.xrp-playbook-page .promo-rail {
   position: static;
   inset: auto;
   display: grid;
@@ -204,17 +241,17 @@ body.playbook-page .promo-rail {
   gap: 10px;
 }
 
-body.playbook-page .promo-rail .sidebar-promo,
-body.playbook-page .promo-rail .sidebar-promo a {
+body.xrp-playbook-page .promo-rail .sidebar-promo,
+body.xrp-playbook-page .promo-rail .sidebar-promo a {
   width: 100%;
 }
 
-body.playbook-page .promo-rail .sidebar-promo a {
+body.xrp-playbook-page .promo-rail .sidebar-promo a {
   padding: 12px;
   border-radius: 24px;
 }
 
-body.playbook-page .promo-rail .promo-top {
+body.xrp-playbook-page .promo-rail .promo-top {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
@@ -222,34 +259,42 @@ body.playbook-page .promo-rail .promo-top {
   margin-bottom: 8px;
 }
 
-body.playbook-page .promo-rail .promo-word {
+body.xrp-playbook-page .promo-rail .promo-word {
   font-size: 20px;
 }
 
-body.playbook-page .promo-rail .promo-pill {
+body.xrp-playbook-page .promo-rail .promo-pill {
   font-size: 12px;
   padding: 6px 10px;
   margin-top: 0;
 }
 
-body.playbook-page .promo-rail .promo-img {
+body.xrp-playbook-page .promo-rail .promo-img {
   height: 84px;
   border-radius: 8px;
 }
 
 @media (max-width: 600px) {
-  .playbook-main,
-  body.playbook-page .apex-bottom-section,
-  body.playbook-page .promo-rail {
+  .xrp-playbook-main,
+  body.xrp-playbook-page .apex-bottom-section,
+  body.xrp-playbook-page .promo-rail {
     width: calc(100% - 40px);
   }
 }
 
 @media (max-width: 519px) {
-  .playbook-main,
-  body.playbook-page .apex-bottom-section,
-  body.playbook-page .promo-rail {
+  .xrp-playbook-main,
+  body.xrp-playbook-page .apex-bottom-section,
+  body.xrp-playbook-page .promo-rail {
     width: calc(100% - 2 * var(--side));
+  }
+
+  .nl-ref-card {
+    padding: 10px 12px;
+  }
+
+  .nl-ref-card span:first-child {
+    font-size: 18px;
   }
 
   .nl-bento-card {
@@ -265,15 +310,15 @@ body.playbook-page .promo-rail .promo-img {
     font-size: 13.5px;
   }
 
-  body.playbook-page .apex-bottom-section {
+  body.xrp-playbook-page .apex-bottom-section {
     margin-bottom: 12px;
   }
 
-  body.playbook-page .apex-bottom-section .affiliate-feature-name {
+  body.xrp-playbook-page .apex-bottom-section .affiliate-feature-name {
     font-size: 32px;
   }
 
-  body.playbook-page .promo-rail {
+  body.xrp-playbook-page .promo-rail {
     margin: 0 auto 20px;
     padding: 0;
   }
