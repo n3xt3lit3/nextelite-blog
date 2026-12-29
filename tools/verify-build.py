@@ -678,8 +678,10 @@ check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and '<span class="l-en" lang="en">Skool ↗</span>' in newsletter_page
       and "Join APEX on Skool ↗" not in newsletter_page
       and "Bli med i APEX på Skool ↗" not in newsletter_page
-      and "I follow APEX for documentation." in newsletter_page
-      and "Jeg følger APEX for dokumentasjon." in newsletter_page
+      and "documentation. do your homework." in newsletter_page
+      and "dokumentasjon. gjør leksa di." in newsletter_page
+      and "I follow APEX for documentation." not in newsletter_page
+      and "Jeg følger APEX for dokumentasjon." not in newsletter_page
       and "Avspillingen startet ikke" not in newsletter_page
       and "Åpne på YouTube" not in newsletter_page
       and "data-apex-video-feedback" not in newsletter_page,
@@ -747,16 +749,21 @@ check('href="https://tangem.com/invite/BHDC5D"' in newsletter_page
       and ">nexo</span>" in newsletter_page
       and 'data-umami-event="playbook-tangem"' in newsletter_page
       and 'data-umami-event="playbook-nexo"' in newsletter_page
-      and "Affiliate links (APEX, Tangem, Nexo). Not financial advice." in newsletter_page
+      and "copy my homework" in newsletter_page
+      and "kopier leksa mi" in newsletter_page
+      and "I did the research so you don't have to, including APEX for the documentation everyone should have before investing. Not sponsored, only what I use, and yes, affiliate links should pay the bills. Not financial advice." in newsletter_page
+      and "Jeg gjorde researchen så du slipper, inkludert APEX for dokumentasjonen alle bør ha før de investerer. Ikke sponset, kun ting jeg bruker selv, og ja, annonselenker burde betale regningene. Ikke økonomisk rådgivning." in newsletter_page
+      and "Affiliate links (APEX, Tangem, Nexo). Not financial advice." not in newsletter_page
       and "Contains affiliate links." not in newsletter_page
       and "grid-template-columns: 1fr 1fr" in newsletter_css
       and "border-left" not in newsletter_css,
       "xrp playbook: kompakte Tangem- og Nexo-kort med affiliate-merking")
 playbook_videos_pos = newsletter_page.find('id="videos"')
-playbook_apex_pos = newsletter_page.find('class="apex-bottom-section"')
+playbook_heading_pos = newsletter_page.find('id="nl-affiliate-heading"')
+playbook_apex_pos = newsletter_page.find('class="affiliate-feature"')
 playbook_tangem_pos = newsletter_page.find("https://tangem.com/invite/BHDC5D")
 playbook_week_pos = newsletter_page.find('class="promo-rail"')
-check(0 <= playbook_videos_pos < playbook_apex_pos < playbook_tangem_pos < playbook_week_pos,
+check(0 <= playbook_videos_pos < playbook_heading_pos < playbook_apex_pos < playbook_tangem_pos < playbook_week_pos,
       "xrp playbook: videoer, apex, tangem/nexo og week 1 i den rekkefølgen")
 
 # ── (f3) gjensidige krysslenker ────────────────
