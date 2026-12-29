@@ -44,8 +44,8 @@
   --text-on-dark-tertiary: rgba(250, 250, 250, 0.45);
 
   /* ===== TYPOGRAPHY ===== */
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'NN Rektorat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Clash Display', 'Inter', sans-serif;
 
   /* Type scale: 1.414 augmented fourth */
   --text-xs: 0.707rem;    /* ~11px */
