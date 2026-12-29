@@ -264,6 +264,17 @@ body.xrp-playbook-page .apex-skool-mark svg {
   height: 24px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  body.xrp-playbook-page .apex-skool-mark {
+    transition: none;
+  }
+
+  body.xrp-playbook-page .apex-skool-mark:hover,
+  body.xrp-playbook-page .apex-skool-mark:focus-visible {
+    transform: none;
+  }
+}
+
 body.xrp-playbook-page.editorial-layout .apex-bottom-section .affiliate-feature-name {
   font-size: 28px;
   line-height: 0.95;
