@@ -7,14 +7,49 @@
   'use strict';
 
   var langBtns = document.querySelectorAll('[data-lang-btn]');
+  var LANG_KEY = 'nextelite_lang';
+
+  function readStoredLang() {
+    try {
+      var stored = localStorage.getItem(LANG_KEY);
+      if (stored === 'no' || stored === 'en') return stored;
+    } catch (err) {}
+    return null;
+  }
+
+  function writeStoredLang(lang) {
+    try { localStorage.setItem(LANG_KEY, lang); } catch (err) {}
+  }
+
+  function queryLang() {
+    try {
+      var value = new URLSearchParams(window.location.search).get('lang');
+      if (value === 'no' || value === 'en') return value;
+    } catch (err) {}
+    return null;
+  }
+
+  function pageDefaultLang() {
+    return document.body.getAttribute('data-lang') === 'en' ? 'en' : 'no';
+  }
+
+  function resolveLang() {
+    var fromQuery = queryLang();
+    if (fromQuery) {
+      writeStoredLang(fromQuery);
+      return fromQuery;
+    }
+    return readStoredLang() || pageDefaultLang();
+  }
 
   function setLang(lang) {
     document.documentElement.lang = lang;
     document.body.setAttribute('data-lang', lang);
 
     langBtns.forEach(function (b) {
-      b.classList.remove('active');
-      if (b.getAttribute('data-lang-btn') === lang) b.classList.add('active');
+      var active = b.getAttribute('data-lang-btn') === lang;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
     // swap nav labels with data-no / data-en
@@ -47,12 +82,13 @@
 
   langBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      setLang(btn.getAttribute('data-lang-btn'));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var lang = btn.getAttribute('data-lang-btn');
+      writeStoredLang(lang);
+      setLang(lang);
     });
   });
 
-  setLang(document.body.getAttribute('data-lang') === 'en' ? 'en' : 'no');
+  setLang(resolveLang());
 
   // ═══════════════════════════════════════
   // INTERSECTION OBSERVER — fade-in on scroll

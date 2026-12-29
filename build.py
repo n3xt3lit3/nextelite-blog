@@ -42,7 +42,7 @@ TEMPLATES_DIR = os.path.join(ROOT, "templates")
 
 SITE = "https://nextelite.no"
 SITE_NAME = "nextelite"
-SITE_DESCRIPTION = "nextelite. boxing, protocol, art. en blogg fra vesteralen."
+SITE_DESCRIPTION = "nextelite. boxing, protocol, art. en blogg fra Vesterålen."
 SITE_FOOTER_LABEL = "uke 1 / 2026"  # forsidens live footer-tekst i dag
 PUBLISHER_LOGO = SITE + "/img/boxing-topten-mirror.jpg"
 
@@ -220,37 +220,38 @@ def nav_html(variant, page, root=""):
   <a href="{root}index.html" class="nav-logo">nextelite</a>
   <div class="nav-right">
     <div class="lang-toggle desktop-lang">
-      <button class="lang-btn active" data-lang-btn="no">NO</button>
+      <button class="lang-btn active" data-lang-btn="no" aria-pressed="true">NO</button>
       <span class="lang-sep">/</span>
-      <button class="lang-btn" data-lang-btn="en">EN</button>
+      <button class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
     </div>
   </div>
   <div class="lang-toggle mobile-lang">
-    <button class="lang-btn active" data-lang-btn="no">NO</button>
+    <button class="lang-btn active" data-lang-btn="no" aria-pressed="true">NO</button>
     <span class="lang-sep">/</span>
-    <button class="lang-btn" data-lang-btn="en">EN</button>
+    <button class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
   </div>
 </nav>'''
     # index-varianten. Forsiden: blogg → arkiv/.
     # Logo peker til forsiden. protokoll og om er fjernet: ingen sider finnes.
     blogg_href = "arkiv/" if page == "home" else f"{root}index.html"
     logo_href = "/" if page == "home" else f"{root}index.html"
+    logo_current = ' aria-current="page"' if page == "home" else ""
     return f'''<nav>
   <div class="nav-left">
     <a href="{blogg_href}" class="nav-link" data-no="blogg" data-en="blog">blogg</a>
   </div>
-  <a href="{logo_href}" class="nav-logo">nextelite</a>
+  <a href="{logo_href}" class="nav-logo"{logo_current}>nextelite</a>
   <div class="nav-right">
     <div class="lang-toggle desktop-lang">
-      <button class="lang-btn active" data-lang-btn="no">NO</button>
+      <button class="lang-btn active" data-lang-btn="no" aria-pressed="true">NO</button>
       <span class="lang-sep">/</span>
-      <button class="lang-btn" data-lang-btn="en">EN</button>
+      <button class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
     </div>
   </div>
   <div class="lang-toggle mobile-lang">
-    <button class="lang-btn active" data-lang-btn="no">NO</button>
+    <button class="lang-btn active" data-lang-btn="no" aria-pressed="true">NO</button>
     <span class="lang-sep">/</span>
-    <button class="lang-btn" data-lang-btn="en">EN</button>
+    <button class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
   </div>
 </nav>'''
 
@@ -314,14 +315,15 @@ def marquee_html(latest, root=""):
 # Markup-varianter: artikkelkropp
 # ─────────────────────────────────────────────
 
-def post_nav_html(other, root=""):
+def post_nav_html(other, root="", umami_event=None):
     """Kryss-lenke til neste eldre post (med wrap). Markup fra renderBlog."""
     title_no = other.get("nav_title_no", other["title_no"])
     title_en = other.get("nav_title_en", other["title_en"])
     date_no = other.get("nav_date_label_no", other.get("date_label_no", other["date"]))
     date_en = other.get("nav_date_label_en", other.get("date_label_en", other["date"]))
+    umami_attr = f' data-umami-event="{attr(umami_event)}"' if umami_event else ""
     return f'''<div class="post-nav fade-in" role="navigation" aria-label="Andre innlegg" data-aria-no="Andre innlegg" data-aria-en="Other posts">
-    <a href="{root}{other["slug"]}.html" class="post-nav-link">
+    <a href="{root}{other["slug"]}.html" class="post-nav-link"{umami_attr}>
       <span class="post-nav-label">{bi("les også", "also read")}</span>
       <span class="post-nav-title">{bi_text(title_no, title_en)}</span>
       <span class="post-nav-date">{bi_text(date_no, date_en)}</span>
@@ -381,7 +383,7 @@ def render_editorial_block(b, escape_all=False, chapter_index=False):
     raise ValueError(f"unsupported editorial block: {b['type']}")
 
 
-def render_index_body(post, other):
+def render_index_body(post, other, next_event=None):
     """Artikkelkropp, index-varianten (renderBlog 1:1, statisk tospråklig)."""
     m = post
     html = []
@@ -639,7 +641,7 @@ def render_index_body(post, other):
         else:
             sys.exit(f"{m['_path']}: ukjent blokktype i index-variant: {t!r}")
 
-    html.append(post_nav_html(other))
+    html.append(post_nav_html(other, umami_event=next_event))
     return "".join(html)
 
 
@@ -774,7 +776,7 @@ def iso_time(date_str):
 # Sidebygging
 # ─────────────────────────────────────────────
 
-def sidebar_playlist_html(post):
+def sidebar_playlist_html(post, umami_event=None):
     """Rail-kort for spilleliste: samme feature som gloves-on-promoen. Vises paa
     ALLE poster + forside (CEO 260722). Poster med egen ::spotify-card-blokk
     bruker sin egen data; resten faller til SITE_PLAYLIST (kanonisk kilde)."""
@@ -783,14 +785,15 @@ def sidebar_playlist_html(post):
         href, image, title = b["href"], b["image"], b.get("title_no", "")
     else:
         href, image, title = SITE_PLAYLIST["href"], SITE_PLAYLIST["image"], SITE_PLAYLIST["title"]
+    umami_attr = f' data-umami-event="{attr(umami_event)}"' if umami_event else ""
     return f"""<!-- sidebar promo -- spilleliste -->
 <aside class="sidebar-promo sidebar-promo--playlist" aria-label="Spilleliste">
-  <a href="{attr(href)}" target="_blank" rel="noopener noreferrer">
+  <a href="{attr(href)}" target="_blank" rel="noopener noreferrer"{umami_attr}>
     <div class="promo-top">
       <span class="promo-word">{esc_text(title)}</span>
       <span class="promo-pill">spotify</span>
     </div>
-    <img class="promo-img" src="{attr(image)}" alt="" loading="lazy">
+    <img class="promo-img" src="{attr(image)}" alt="" width="300" height="300" loading="lazy">
   </a>
 </aside>"""
 
@@ -836,25 +839,25 @@ def build_post_page(post, other, tpl, latest):
 def build_index_page(posts, tpl):
     latest = posts[0]
     other = posts[1] if len(posts) > 1 else posts[0]
-    content = render_index_body(latest, other)
+    content = render_index_body(latest, other, next_event="home-next-post")
     slug_map = {p["slug"]: 1 for p in posts}
     repl = {
         "{{REDIRECT_SLUGS}}": json.dumps(slug_map),
-        "{{OG_TITLE}}": attr(latest["title_no"]),
-        "{{OG_DESCRIPTION}}": attr(latest["description"]),
+        "{{OG_TITLE}}": attr("nextelite | blog by nemine steffensen"),
+        "{{OG_DESCRIPTION}}": attr(SITE_DESCRIPTION),
         "{{OG_IMAGE}}": attr(og_image_abs(latest)),
         "{{OG_IMAGE_EXTRA}}": og_image_extra(latest),
         "{{LATEST_SLUG}}": latest["slug"],
         "{{MARQUEE}}": marquee_html(latest),
         "{{NAV}}": nav_html("index", "home").replace(
             '<a href="arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
-            '<a href="arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>\n'
+            '<a href="arkiv/" class="nav-link nav-link--archive" data-no="blogg" data-en="blog">blogg</a>\n'
             '    <a href="xrp-playbook/" class="nav-link" data-no="xrp playbook" data-en="xrp playbook">xrp playbook</a>\n'
             '    <a href="links/" class="nav-link" data-no="socials" data-en="socials">socials</a>',
         ),
         "{{CONTENT}}": content,
         "{{FOOTER_LABEL}}": SITE_FOOTER_LABEL,
-        "{{SIDEBAR_PLAYLIST}}": sidebar_playlist_html(latest),
+        "{{SIDEBAR_PLAYLIST}}": sidebar_playlist_html(latest, umami_event="home-spotify"),
     }
     out = tpl
     for k, v in repl.items():
@@ -961,7 +964,7 @@ def youtube_video_id(url, explicit_id=None):
 
 def newsletter_thumbnail_urls(video_id):
     base = f"https://i.ytimg.com/vi/{video_id}"
-    return f"{base}/maxresdefault.jpg", f"{base}/hqdefault.jpg"
+    return f"{base}/mqdefault.jpg", f"{base}/hqdefault.jpg"
 
 
 def load_newsletter_days():
@@ -1044,14 +1047,15 @@ def load_newsletter_days():
     return days
 
 
-def newsletter_video_card(video):
+def newsletter_video_card(video, index):
     return (
         f'        <a class="nl-bento-card" href="{attr(video["url"])}" '
-        f'target="_blank" rel="noopener noreferrer">\n'
+        f'target="_blank" rel="noopener noreferrer" '
+        f'data-umami-event="playbook-video-{index}">\n'
         f'          <img class="nl-thumb" src="{attr(video["thumbnail"])}" '
         f'data-fallback="{attr(video["thumbnail_fallback"])}" '
-        f'width="1280" height="720" alt="{attr(video["title"])}" '
-        f'loading="eager" decoding="async">\n'
+        f'width="320" height="180" alt="" '
+        f'loading="lazy" decoding="async">\n'
         f'          <span class="nl-bento-meta">\n'
         f'            <span class="nl-bento-copy">\n'
         f'              <strong>{esc_text(video["title"])}</strong>\n'
@@ -1067,7 +1071,10 @@ def newsletter_days_html(days):
     sections = []
     for day in days:
         heading = "UPDATED " + format_newsletter_date(day["iso"])
-        cards = "\n".join(newsletter_video_card(video) for video in day["videos"])
+        cards = "\n".join(
+            newsletter_video_card(video, index)
+            for index, video in enumerate(day["videos"], start=1)
+        )
         sections.append(
             f'      <section class="nl-day">\n'
             f'        <h2 class="nl-day-heading">{esc_text(heading)}</h2>\n'
@@ -1088,6 +1095,7 @@ def newsletter_footer_html():
         sys.exit("templates/index.html: mangler footer-magazine")
     footer = index_tpl[start:end + len("</footer>")]
     footer = footer.replace('href="links/"', 'href="../links/"')
+    footer = footer.replace('data-umami-event="home-footer-', 'data-umami-event="playbook-footer-')
     return footer.replace(
         '<a href="xrp-playbook/">xrp playbook</a>\n      <a href="../links/">socials</a>',
         '<a href="/">nextelite.no</a>\n      <a href="../links/">socials</a>',
@@ -1102,13 +1110,13 @@ def newsletter_nav_html():
         '<a href="../arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
         '<a href="/" class="nav-link" data-no="blogg" data-en="blog">blog</a>\n'
         '    <a href="../links/" class="nav-link" data-no="socials" data-en="socials">socials</a>',
-    )
+    ).replace(' aria-current="page"', '')
     return nav.replace(
-        '<button class="lang-btn active" data-lang-btn="no">NO</button>',
-        '<button class="lang-btn" data-lang-btn="no">NO</button>',
+        '<button class="lang-btn active" data-lang-btn="no" aria-pressed="true">NO</button>',
+        '<button class="lang-btn" data-lang-btn="no" aria-pressed="false">NO</button>',
     ).replace(
-        '<button class="lang-btn" data-lang-btn="en">EN</button>',
-        '<button class="lang-btn active" data-lang-btn="en">EN</button>',
+        '<button class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>',
+        '<button class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>',
     )
 
 
@@ -1135,7 +1143,7 @@ def newsletter_apex_card_html():
 
 
 def newsletter_playlist_html():
-    playlist = sidebar_playlist_html({"_blocks": []})
+    playlist = sidebar_playlist_html({"_blocks": []}, umami_event="playbook-spotify")
     return playlist.replace('src="img/', 'src="../img/')
 
 
@@ -1276,6 +1284,8 @@ def build_sitemap(posts):
     url(f"{SITE}/arkiv/", latest_mod, "monthly", "0.3", hreflang=True)
     for y in years:
         url(f"{SITE}/arkiv/{y}", latest_mod, "monthly", "0.3", hreflang=True)
+    url(f"{SITE}/links/", "2026-12-29", "weekly", "0.6", hreflang=True)
+    url(f"{SITE}/xrp-playbook/", "2026-12-29", "weekly", "0.8", hreflang=True)
     for path in STATIC_SECTIONS:
         url(f"{SITE}{path}", None, "monthly", "0.5")
 

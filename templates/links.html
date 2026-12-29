@@ -6,42 +6,56 @@
   <meta name="description" content="Lenker til Nemine Steffensen. Blogger fra Vesterålen og Lofoten.">
   <meta name="author" content="Nemine Steffensen">
   <link rel="canonical" href="https://nextelite.no/links/">
-  <meta property="og:title" content="Nemine Steffensen — NextElite">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta property="og:title" content="Nemine Steffensen | NextElite">
   <meta property="og:description" content="Lenker til Nemine Steffensen. Blogger fra Vesterålen og Lofoten.">
   <meta property="og:url" content="https://nextelite.no/links/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nb_NO">
   <meta property="og:site_name" content="nextelite">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Nemine Steffensen — NextElite">
+  <meta property="og:image" content="https://nextelite.no/img/share-cards/links-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nemine Steffensen">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nemine Steffensen | NextElite">
   <meta name="twitter:description" content="Lenker til Nemine Steffensen. Blogger fra Vesterålen og Lofoten.">
-  <title>Nemine Steffensen — NextElite</title>
+  <meta name="twitter:image" content="https://nextelite.no/img/share-cards/links-og.jpg">
+  <title>Nemine Steffensen | NextElite</title>
   <link rel="stylesheet" href="/fonts/site-fonts.css">
   <!-- generert av build.py — rediger templates/links.html, ikke denne fila -->
   <link rel="stylesheet" href="{{LINKS_CSS_HREF}}">
   <script defer src="https://umami-alpha-gilt.vercel.app/script.js" data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"></script>
 </head>
 <body data-lang="no">
-  <a class="ps-skip" href="#links">Hopp til lenker</a>
+  <a class="ps-skip" href="#links"><span class="l-no">Hopp til lenker</span><span class="l-en" lang="en">Skip to links</span></a>
+  <div class="ps-lang-toggle" role="group" aria-label="Language">
+    <button class="ps-lang-btn active" type="button" data-lang-btn="no" aria-pressed="true">NO</button>
+    <span class="ps-lang-sep" aria-hidden="true">/</span>
+    <button class="ps-lang-btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+  </div>
   <main class="ps-page ps-page--narrow">
-    <button class="ps-share" type="button" aria-label="Del lenkeside" data-umami-event="links-share">
+    <button class="ps-share" type="button" aria-label="Del lenkeside" data-aria-no="Del lenkeside" data-aria-en="Share links page" data-umami-event="links-share">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M8.2 10.8 15.8 6.4M8.2 13.2 15.8 17.6"/></svg>
     </button>
-    <p class="ps-share-toast" role="status" aria-live="polite" hidden>Kopiert</p>
+    <p class="ps-share-toast" role="status" aria-live="polite" hidden><span class="l-no">Kopiert</span><span class="l-en" lang="en">Copied</span></p>
     <header class="ps-links-header">
       <img class="ps-avatar" src="../img/links-avatar.jpg" width="96" height="96" alt="Nemine Steffensen">
       <h1 class="ps-display">Nemine Steffensen</h1>
-      <p class="ps-bio">fra Vesterålen &lt;33</p>
-      <a class="ps-btn ps-btn--primary ps-btn--pill" href="{{NEWEST_HREF}}" data-umami-event="links-newest">Nyeste innlegg</a>
+      <p class="ps-bio"><span class="l-no">fra Vesterålen &lt;33</span><span class="l-en" lang="en">from Vesterålen &lt;33</span></p>
+      <a class="ps-btn ps-btn--primary ps-btn--pill" href="{{NEWEST_HREF}}" data-umami-event="links-newest"><span class="l-no">Nyeste innlegg</span><span class="l-en" lang="en">Latest post</span></a>
     </header>
 
-    <nav id="links" class="ps-stack" aria-label="Plattformer">
+    <nav id="links" class="ps-stack" aria-label="Plattformer" data-aria-no="Plattformer" data-aria-en="Platforms">
       <a class="ps-link-card ps-link-card--blog" href="https://nextelite.no/" data-umami-event="links-blog">
         <img src="../img/baklengs-nyksund.jpg" alt="" width="358" height="196">
         <span class="ps-blog-copy">
           <span class="ps-card-copy">
             <strong>nextelite.no</strong>
-            <span class="ps-micro">Blogg &amp; artikler</span>
+            <span class="ps-micro"><span class="l-no">Blogg &amp; artikler</span><span class="l-en" lang="en">Blog &amp; articles</span></span>
           </span>
           <span class="ps-blog-arrow" aria-hidden="true">→</span>
         </span>
@@ -53,7 +67,7 @@
         </span>
         <span class="ps-card-copy">
           <strong>APEX</strong>
-          <span class="ps-micro">Crypto community · Annonselenke</span>
+          <span class="ps-micro"><span class="l-no">Crypto community · Annonselenke</span><span class="l-en" lang="en">Crypto community · Affiliate link</span></span>
         </span>
       </a>
 
@@ -110,12 +124,12 @@
 
     <div class="links-bento-rail" aria-label="week 1 og xrp playbook">
       <aside class="sidebar-promo sidebar-promo--playlist" aria-label="Spilleliste">
-        <a href="https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL" target="_blank" rel="noopener noreferrer">
+        <a href="https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL" target="_blank" rel="noopener noreferrer" data-umami-event="links-spotify">
           <div class="promo-top">
             <span class="promo-word">Week 1</span>
             <span class="promo-pill">spotify</span>
           </div>
-          <img class="promo-img" src="../img/baklengs-spotify-week1.jpg" alt="">
+          <img class="promo-img" src="../img/baklengs-spotify-week1.jpg" alt="" width="300" height="300">
         </a>
       </aside>
       <aside class="sidebar-promo sidebar-promo--playbook" aria-label="xrp playbook">
@@ -128,7 +142,79 @@
         </a>
       </aside>
     </div>
+
+    <footer class="ps-footer">
+      <div class="ps-footer-socials">
+        <a href="https://x.com/N3XT3LIT3" target="_blank" rel="noopener noreferrer" aria-label="X" data-umami-event="links-footer-x">X</a>
+        <a href="https://www.youtube.com/@n3xt3lit3" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-umami-event="links-footer-youtube">YouTube</a>
+        <a href="https://www.instagram.com/neminesteffensen/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-umami-event="links-footer-instagram">Instagram</a>
+        <a href="https://www.tiktok.com/@n3xt3lit3" target="_blank" rel="noopener noreferrer" aria-label="TikTok" data-umami-event="links-footer-tiktok">TikTok</a>
+        <a href="https://www.facebook.com/nemines/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-umami-event="links-footer-facebook">Facebook</a>
+        <a href="https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" target="_blank" rel="noopener sponsored" aria-label="APEX" data-umami-event="links-footer-apex">APEX</a>
+        <a href="https://nextelite.no/" aria-label="nextelite.no" data-umami-event="links-footer-links">nextelite.no</a>
+      </div>
+      <p>© 2026 Neminee Steffensen ENK / NextElite</p>
+      <p><span class="l-no">Alle rettigheter forbeholdt.</span><span class="l-en" lang="en">All rights reserved.</span></p>
+    </footer>
   </main>
+  <script>
+  (function () {
+    var LANG_KEY = "nextelite_lang";
+    var langBtns = document.querySelectorAll("[data-lang-btn]");
+
+    function readStoredLang() {
+      try {
+        var stored = localStorage.getItem(LANG_KEY);
+        if (stored === "no" || stored === "en") return stored;
+      } catch (err) {}
+      return null;
+    }
+
+    function writeStoredLang(lang) {
+      try { localStorage.setItem(LANG_KEY, lang); } catch (err) {}
+    }
+
+    function queryLang() {
+      try {
+        var value = new URLSearchParams(window.location.search).get("lang");
+        if (value === "no" || value === "en") return value;
+      } catch (err) {}
+      return null;
+    }
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.body.setAttribute("data-lang", lang);
+      langBtns.forEach(function (btn) {
+        var active = btn.getAttribute("data-lang-btn") === lang;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      document.querySelectorAll("[data-aria-no][data-aria-en]").forEach(function (el) {
+        el.setAttribute("aria-label", el.getAttribute("data-aria-" + lang));
+      });
+    }
+
+    function resolveLang() {
+      var fromQuery = queryLang();
+      if (fromQuery) {
+        writeStoredLang(fromQuery);
+        return fromQuery;
+      }
+      return readStoredLang() || "no";
+    }
+
+    langBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var lang = btn.getAttribute("data-lang-btn");
+        writeStoredLang(lang);
+        setLang(lang);
+      });
+    });
+
+    setLang(resolveLang());
+  })();
+  </script>
   <script>
   (function () {
     var btn = document.querySelector(".ps-share");
