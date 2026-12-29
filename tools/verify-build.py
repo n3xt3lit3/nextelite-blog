@@ -637,6 +637,14 @@ check('class="promo-word">Week 1</span>' in newsletter_page
       and "https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL" in newsletter_page
       and 'src="../img/baklengs-spotify-week1.jpg"' in newsletter_page,
       "newsletter: week 1 spotify-kort")
+check("grid-template-columns: repeat(2, minmax(0, 220px))" in newsletter_css
+      and "grid-template-columns: repeat(2, minmax(0, 1fr))" in newsletter_css
+      and "flex-direction: column" in newsletter_css
+      and "aspect-ratio: 1 / 1" in newsletter_css
+      and "height: 84px" not in newsletter_css
+      and "affiliate-feature-name {\n  font-size: 36px;" not in newsletter_css
+      and "affiliate-feature-name {\n    font-size: 32px;" not in newsletter_css,
+      "xrp playbook: apex og week 1 matcher homepage-proporsjoner")
 check("border-left" not in newsletter_css,
       "newsletter: ingen farget venstrekant på kort")
 with open(os.path.join(ROOT, "xrp-playbook", "xrp-playbook.css"), "rb") as _newsletter_css_fh:

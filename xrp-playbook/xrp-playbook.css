@@ -198,80 +198,77 @@
   line-height: 1.4;
 }
 
-body.xrp-playbook-page .apex-bottom-section {
+/* Apex and week 1 keep the nextelite.no homepage card proportions.
+   The playlist stays in page flow as a half-width / 220px tile. */
+body.xrp-playbook-page .apex-bottom-section,
+body.xrp-playbook-page .promo-rail {
   width: calc(100% - 48px);
   max-width: 520px;
-  margin: 0 auto 12px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-body.xrp-playbook-page .apex-bottom-section > .affiliate-feature,
-body.xrp-playbook-page .apex-bottom-section > .affiliate-feature:not(.is-playing) {
-  width: 100%;
-  padding: 12px 14px;
-}
-
-body.xrp-playbook-page .apex-bottom-section .affiliate-feature-name {
-  font-size: 36px;
-  line-height: 0.95;
-}
-
-body.xrp-playbook-page .apex-bottom-section .affiliate-feature-category {
-  margin-top: 6px;
-}
-
-body.xrp-playbook-page .apex-bottom-section .apex-expand {
-  min-height: 56px;
-  padding-right: 28px;
-}
-
-body.xrp-playbook-page .apex-bottom-section .apex-expand-arrow {
-  font-size: 18px;
-  top: 2px;
+body.xrp-playbook-page .apex-bottom-section {
+  margin-bottom: 16px;
 }
 
 body.xrp-playbook-page .promo-rail {
   position: static;
   inset: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  justify-content: start;
   width: calc(100% - 48px);
   max-width: 520px;
   margin: 0 auto 20px;
   padding: 0;
-  gap: 10px;
+  gap: 16px;
+  transform: none;
+  z-index: auto;
 }
 
-body.xrp-playbook-page .promo-rail .sidebar-promo,
-body.xrp-playbook-page .promo-rail .sidebar-promo a {
-  width: 100%;
-}
-
-body.xrp-playbook-page .promo-rail .sidebar-promo a {
-  padding: 12px;
-  border-radius: 24px;
+body.xrp-playbook-page .promo-rail .sidebar-promo {
+  width: auto;
+  min-width: 0;
 }
 
 body.xrp-playbook-page .promo-rail .promo-top {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-body.xrp-playbook-page .promo-rail .promo-word {
-  font-size: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 body.xrp-playbook-page .promo-rail .promo-pill {
-  font-size: 12px;
-  padding: 6px 10px;
   margin-top: 0;
 }
 
 body.xrp-playbook-page .promo-rail .promo-img {
-  height: 84px;
-  border-radius: 8px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+@media (min-width: 1200px) {
+  body.xrp-playbook-page.editorial-layout .promo-rail {
+    position: static;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    width: calc(100% - 48px);
+    max-width: 520px;
+    margin: 0 auto 20px;
+    padding: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  body.xrp-playbook-page.editorial-layout .promo-rail .sidebar-promo {
+    width: auto;
+  }
 }
 
 @media (max-width: 600px) {
@@ -279,6 +276,10 @@ body.xrp-playbook-page .promo-rail .promo-img {
   body.xrp-playbook-page .apex-bottom-section,
   body.xrp-playbook-page .promo-rail {
     width: calc(100% - 40px);
+  }
+
+  body.xrp-playbook-page .promo-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -311,15 +312,18 @@ body.xrp-playbook-page .promo-rail .promo-img {
   }
 
   body.xrp-playbook-page .apex-bottom-section {
-    margin-bottom: 12px;
-  }
-
-  body.xrp-playbook-page .apex-bottom-section .affiliate-feature-name {
-    font-size: 32px;
+    margin-bottom: 16px;
   }
 
   body.xrp-playbook-page .promo-rail {
     margin: 0 auto 20px;
     padding: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.xrp-playbook-page .promo-rail .promo-top {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
   }
 }
