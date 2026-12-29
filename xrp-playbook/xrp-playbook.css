@@ -161,6 +161,10 @@
   flex-shrink: 0;
 }
 
+.xrp-playbook-affiliates {
+  padding-bottom: 4px;
+}
+
 .nl-refs {
   display: grid;
   grid-template-columns: 1fr 1fr;

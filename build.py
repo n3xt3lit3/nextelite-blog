@@ -849,10 +849,10 @@ def build_index_page(posts, tpl):
         "{{NAV}}": nav_html("index", "home").replace(
             '<a href="arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
             '<a href="arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>\n'
-            '    <a href="xrp-playbook/" class="nav-link" data-no="xrp playbook" data-en="xrp playbook">xrp playbook</a>',
+            '    <a href="xrp-playbook/" class="nav-link" data-no="xrp playbook" data-en="xrp playbook">xrp playbook</a>\n'
+            '    <a href="links/" class="nav-link" data-no="socials" data-en="socials">socials</a>',
         ),
         "{{CONTENT}}": content,
-        "{{APEX_CARD}}": read_template("apex-card.html"),
         "{{FOOTER_LABEL}}": SITE_FOOTER_LABEL,
         "{{SIDEBAR_PLAYLIST}}": sidebar_playlist_html(latest),
     }
@@ -1089,14 +1089,22 @@ def newsletter_footer_html():
     footer = index_tpl[start:end + len("</footer>")]
     footer = footer.replace('href="links/"', 'href="../links/"')
     return footer.replace(
-        '<a href="xrp-playbook/">xrp playbook</a>',
+        '<a href="xrp-playbook/">xrp playbook</a>\n      <a href="../links/">socials</a>',
         '<a href="/">nextelite.no</a>\n      <a href="../links/">socials</a>',
     )
 
 
 def newsletter_apex_card_html():
     card = read_template("apex-card.html")
-    return card.replace('src="img/', 'src="../img/')
+    card = card.replace('src="img/', 'src="../img/')
+    card = card.replace(
+        '<button class="apex-expand"',
+        '<button class="apex-expand" data-umami-event="playbook-apex"',
+    )
+    return card.replace(
+        'rel="sponsored noopener"',
+        'rel="noopener sponsored" data-umami-event="playbook-apex"',
+    )
 
 
 def newsletter_playlist_html():

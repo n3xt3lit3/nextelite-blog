@@ -528,6 +528,14 @@ check('href="https://nextelite.no/xrp-playbook/"' in links_page
       and "object-fit: cover" in links_css
       and "border-left" not in links_css,
       "links: xrp playbook-kort peker på /xrp-playbook/")
+links_playbook_pos = links_page.find('data-umami-event="links-xrp-playbook"')
+links_apex_pos = links_page.find('data-umami-event="links-apex"')
+check(0 <= links_playbook_pos < links_apex_pos
+      and 'rel="noopener sponsored"' in links_page[links_apex_pos - 220:links_apex_pos + 80]
+      and "Crypto community · Annonselenke" in links_page
+      and "tangem.com" not in links_page
+      and "nexo.com" not in links_page,
+      "links: xrp playbook over APEX med annonselenke, uten Tangem/Nexo")
 check("M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" in links_page,
       "links: offisiell X-logo path")
 check('fill="var(--ps-icon-skool-s, #1b36a8)"' in links_page
@@ -648,7 +656,9 @@ check('class="footer-magazine"' in newsletter_page
 check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and "Crypto Community" in newsletter_page
       and "https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" in newsletter_page
-      and 'src="../img/apex-video-gMKWIcmWru0.jpg"' in newsletter_page,
+      and 'src="../img/apex-video-gMKWIcmWru0.jpg"' in newsletter_page
+      and 'data-umami-event="playbook-apex"' in newsletter_page
+      and 'rel="noopener sponsored"' in newsletter_page,
       "newsletter: apex CRYPTO COMMUNITY-kort")
 check('class="promo-word">Week 1</span>' in newsletter_page
       and 'class="promo-pill">spotify</span>' in newsletter_page
@@ -691,13 +701,22 @@ check('href="/"' in newsletter_page
       "xrp playbook: lenker til / og /links/ med socials-etikett")
 check('href="https://tangem.com/invite/BHDC5D"' in newsletter_page
       and 'href="https://nexo.com/ref/fkoaivtmy2?src=ios-link"' in newsletter_page
-      and newsletter_page.count('rel="noopener sponsored"') >= 2
+      and newsletter_page.count('rel="noopener sponsored"') >= 3
       and ">tangem</span>" in newsletter_page
       and ">nexo</span>" in newsletter_page
-      and "Contains affiliate links." in newsletter_page
+      and 'data-umami-event="playbook-tangem"' in newsletter_page
+      and 'data-umami-event="playbook-nexo"' in newsletter_page
+      and "Affiliate links (APEX, Tangem, Nexo). Not financial advice." in newsletter_page
+      and "Contains affiliate links." not in newsletter_page
       and "grid-template-columns: 1fr 1fr" in newsletter_css
       and "border-left" not in newsletter_css,
       "xrp playbook: kompakte Tangem- og Nexo-kort med affiliate-merking")
+playbook_videos_pos = newsletter_page.find('id="videos"')
+playbook_apex_pos = newsletter_page.find('class="apex-bottom-section"')
+playbook_tangem_pos = newsletter_page.find("https://tangem.com/invite/BHDC5D")
+playbook_week_pos = newsletter_page.find('class="promo-rail"')
+check(0 <= playbook_videos_pos < playbook_apex_pos < playbook_tangem_pos < playbook_week_pos,
+      "xrp playbook: videoer, apex, tangem/nexo og week 1 i den rekkefølgen")
 
 # ── (f3) gjensidige krysslenker ────────────────
 
@@ -708,6 +727,15 @@ check('href="xrp-playbook/"' in home_page
       and "newsletter" not in home_page.lower()
       and "the playbook" not in home_page,
       "forside: lenke til /xrp-playbook/")
+check('data-umami-event="home-xrp-playbook"' in home_page
+      and 'class="home-playbook-card"' in home_page
+      and ">xrp playbook</strong>" in home_page
+      and "Daglige XRP-videotips · Ikke finansråd" in home_page
+      and "Daily XRP video picks · Not financial advice" in home_page
+      and 'class="affiliate-feature-name">Apex</span>' not in home_page
+      and 'href="links/"' in home_page
+      and ">socials</a>" in home_page,
+      "forside: xrp playbook-bento erstatter apex-kortet")
 check('href="https://nextelite.no/"' in links_page
       and 'href="https://nextelite.no/xrp-playbook/"' in links_page
       and "Newsletter" not in links_page
@@ -719,6 +747,13 @@ check(('href="/"' in newsletter_page)
       and ('href="../links/"' in newsletter_page)
       and ">socials</a>" in newsletter_page,
       "xrp playbook: lenker til / og /links/")
+check('data-umami-event="home-xrp-playbook"' in home_page
+      and 'data-umami-event="links-xrp-playbook"' in links_page
+      and 'data-umami-event="links-apex"' in links_page
+      and 'data-umami-event="playbook-apex"' in newsletter_page
+      and 'data-umami-event="playbook-tangem"' in newsletter_page
+      and 'data-umami-event="playbook-nexo"' in newsletter_page,
+      "umami: home-xrp-playbook, links-xrp-playbook, links-apex, playbook-apex, playbook-tangem, playbook-nexo")
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 
