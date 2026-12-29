@@ -1,29 +1,30 @@
-/* /links/ — photo-free link-in-bio. Isolated from the live blog stylesheet. */
+/* /links/ — photo-free link-in-bio. Isolated from the live blog stylesheet.
+   Shared tokens load from ../assets/ds/design-tokens.css before this file. */
 
 :root {
-  --ps-bg: #fafafa;
-  --ps-card: #ffffff;
-  --ps-ink: #111111;
-  --ps-body: #1d1d1f;
-  --ps-muted: #595960;
-  --ps-line: #ececee;
-  --ps-tile: #f3f4f6;
-  --ps-white: #ffffff;
+  --ps-bg: var(--surface-links-page, #fafafa);
+  --ps-card: var(--surface-links-card, #ffffff);
+  --ps-ink: var(--text-links-ink, #111111);
+  --ps-body: var(--text-links-body, #1d1d1f);
+  --ps-muted: var(--text-links-muted, #595960);
+  --ps-line: var(--line-links, #ececee);
+  --ps-tile: var(--surface-links-tile, #f3f4f6);
+  --ps-white: var(--surface-links-card, #ffffff);
   --ps-icon-apex: #5b4b8a;
   --ps-icon-skool-s: #1b36a8;
   --ps-icon-skool-k: #e13521;
   --ps-icon-youtube: #ff0033;
   --ps-icon-instagram: #c13584;
   --ps-icon-facebook: #1877f2;
-  --ps-blog-micro: #ececee;
+  --ps-blog-micro: var(--line-links, #ececee);
   --ps-blog-overlay: linear-gradient(180deg, rgba(17, 17, 17, 0.08) 28%, rgba(17, 17, 17, 0.78) 100%);
   --ps-shadow-soft: 0 2px 10px rgba(17, 17, 17, 0.04);
   --ps-shadow-hover: 0 8px 22px rgba(17, 17, 17, 0.12);
-  --ps-radius-card: 18px;
+  --ps-radius-card: var(--radius-card-sm, 18px);
   --ps-radius-btn: 14px;
-  --ps-radius-tile: 12px;
+  --ps-radius-tile: var(--radius-lg, 12px);
   --ps-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ps-touch: 44px;
+  --ps-touch: var(--touch-min, 44px);
   --ps-col: 440px;
 }
 
@@ -82,7 +83,7 @@ a.ps-btn,
   position: relative;
   width: min(100%, 680px);
   margin: 0 auto;
-  padding: 16px 16px 48px;
+  padding: var(--space-4) var(--space-4) 48px;
 }
 
 .ps-share {
@@ -197,7 +198,7 @@ a.ps-btn,
 
 .ps-stack {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .ps-tile {
@@ -225,10 +226,10 @@ a.ps-btn,
 }
 
 .links-bento-rail {
-  --links-card-bg: #f5f5f5;
-  --links-heading: #000000;
-  --links-pill-bg: #67645d;
-  --links-pill-text: #ffffff;
+  --links-card-bg: var(--surface-card);
+  --links-heading: var(--text-heading);
+  --links-pill-bg: var(--text-muted);
+  --links-pill-text: var(--surface-page);
   --links-cover-outline: rgba(0, 0, 0, 0.06);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -250,7 +251,7 @@ a.ps-btn,
   height: 100%;
   min-height: 44px;
   padding: 10px;
-  border-radius: 18px;
+  border-radius: var(--radius-card-sm);
   background: var(--links-card-bg);
   color: inherit;
   text-decoration: none;
@@ -315,8 +316,8 @@ a.ps-btn,
   }
 
   .links-bento-rail .sidebar-promo a {
-    padding: 12px;
-    border-radius: 20px;
+    padding: var(--space-3);
+    border-radius: var(--radius-card);
   }
 
   .links-bento-rail .promo-word {
@@ -382,12 +383,12 @@ a.ps-btn,
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 16px;
+  padding: 14px var(--space-4);
   text-decoration: none;
   color: inherit;
   background: var(--ps-card);
   border: 1px solid var(--ps-line);
-  border-radius: var(--ps-radius-card);
+  border-radius: var(--radius-card-sm);
   box-shadow: var(--ps-shadow-soft);
 }
 
@@ -417,7 +418,7 @@ a.ps-btn,
   align-items: flex-end;
   gap: 12px;
   min-height: 196px;
-  padding: 16px;
+  padding: var(--space-4);
   background: var(--ps-blog-overlay);
 }
 
@@ -449,18 +450,18 @@ a.ps-btn,
   outline-color: var(--ps-white);
 }
 
-@media (min-width: 720px) {
+@media (min-width: 768px) {
   .ps-page {
-    padding: 28px 24px 64px;
+    padding: 28px var(--space-5) var(--space-10);
   }
 
   .ps-share {
     top: 28px;
-    right: 24px;
+    right: var(--space-5);
   }
 
   .ps-share-toast {
     top: 76px;
-    right: 24px;
+    right: var(--space-5);
   }
 }
