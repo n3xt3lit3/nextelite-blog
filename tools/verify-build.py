@@ -671,6 +671,14 @@ check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and "https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" in newsletter_page
       and 'src="../img/apex-video-gMKWIcmWru0.jpg"' not in newsletter_page
       and "apex-video-cover" not in newsletter_page
+      and "apex-expand" not in newsletter_page
+      and "apex-video-close" not in newsletter_page
+      and "Close ×" not in newsletter_page
+      and "Lukk ×" not in newsletter_page
+      and 'id="apex-details" hidden' not in newsletter_page
+      and 'src="https://www.youtube-nocookie.com/embed/gMKWIcmWru0?playsinline=1&amp;rel=0"' in newsletter_page
+      and 'loading="lazy"' in newsletter_page
+      and "autoplay=1" not in newsletter_page
       and 'data-umami-event="playbook-apex"' in newsletter_page
       and 'rel="noopener sponsored"' in newsletter_page
       and 'target="_blank"' in newsletter_page
@@ -678,8 +686,10 @@ check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and '<span class="l-en" lang="en">Skool ↗</span>' in newsletter_page
       and "Join APEX on Skool ↗" not in newsletter_page
       and "Bli med i APEX på Skool ↗" not in newsletter_page
-      and "documentation. your homework." in newsletter_page
-      and "dokumentasjon. leksa di." in newsletter_page
+      and "documentation. your cheat sheet." in newsletter_page
+      and "dokumentasjon. fasiten din." in newsletter_page
+      and "documentation. your homework." not in newsletter_page
+      and "dokumentasjon. leksa di." not in newsletter_page
       and "documentation. do your homework." not in newsletter_page
       and "dokumentasjon. gjør leksa di." not in newsletter_page
       and "I follow APEX for documentation." not in newsletter_page

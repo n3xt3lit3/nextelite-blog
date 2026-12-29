@@ -195,14 +195,15 @@
   color: var(--heading-color);
 }
 
-.nl-affiliate-heading {
-  margin: 0 0 10px;
-  padding: 0 14px;
+body.xrp-playbook-page .apex-bottom-section .nl-affiliate-heading {
+  margin: 0 0 14px;
+  padding: 0;
   color: var(--heading-color);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.4;
+  font-family: var(--display-heavy);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
   text-transform: lowercase;
 }
 
@@ -222,10 +223,14 @@
   }
 }
 
-body.xrp-playbook-page.editorial-layout .apex-bottom-section > .affiliate-feature,
-body.xrp-playbook-page.editorial-layout .apex-bottom-section > .affiliate-feature:not(.is-playing) {
-  padding-left: 14px;
-  padding-right: 14px;
+body.xrp-playbook-page.editorial-layout .apex-bottom-section > .affiliate-feature {
+  width: 100%;
+  padding: 16px;
+  cursor: default;
+}
+
+body.xrp-playbook-page .apex-bottom-section h2 {
+  cursor: default;
 }
 
 /* Apex keeps the nextelite.no homepage card width.
@@ -362,23 +367,20 @@ body.xrp-playbook-page .promo-rail .promo-img {
   .xrp-playbook-main,
   body.xrp-playbook-page .apex-bottom-section,
   body.xrp-playbook-page .promo-rail {
-    width: calc(100% - 2 * var(--side));
+    width: calc(100% - 2 * var(--layout-gutter));
   }
 
   .nl-ref-card {
     padding: 10px 12px;
   }
 
-  .nl-affiliate-heading,
   .nl-disclosure {
     padding-left: 12px;
     padding-right: 12px;
   }
 
-  body.xrp-playbook-page.editorial-layout .apex-bottom-section > .affiliate-feature,
-  body.xrp-playbook-page.editorial-layout .apex-bottom-section > .affiliate-feature:not(.is-playing) {
-    padding-left: 12px;
-    padding-right: 12px;
+  body.xrp-playbook-page.editorial-layout .apex-bottom-section > .affiliate-feature {
+    padding: 16px;
   }
 
   .nl-ref-card span:first-child {
@@ -414,11 +416,7 @@ body.xrp-playbook-page .promo-rail .promo-img {
   }
 }
 
-/* Expanded Apex card: compact poster, bilingual copy, solid pill CTA. */
-body.xrp-playbook-page .apex-bottom-section > .affiliate-feature.is-playing {
-  padding: 16px;
-}
-
+/* Open Apex card: native embed, bilingual copy, solid pill CTA. */
 body.xrp-playbook-page .apex-bottom-section .apex-video iframe {
   border-radius: 12px;
 }
@@ -450,9 +448,4 @@ body.xrp-playbook-page .apex-bottom-section .affiliate-feature-link {
 body.xrp-playbook-page .apex-bottom-section .affiliate-feature-link:hover {
   background: var(--heading-color);
   color: var(--bg);
-}
-
-body.xrp-playbook-page .apex-bottom-section .apex-video-close {
-  font-weight: 600;
-  color: var(--heading-color);
 }

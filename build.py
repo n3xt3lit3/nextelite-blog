@@ -1113,27 +1113,24 @@ def newsletter_nav_html():
 
 
 def newsletter_apex_card_html():
-    card = read_template("apex-card.html")
-    card = card.replace('src="img/', 'src="../img/')
-    card = card.replace(
-        '<button class="apex-expand"',
-        '<button class="apex-expand" data-umami-event="playbook-apex"',
-    )
-    card = card.replace(
-        '<span class="l-no">NextElite-protokollen er expensive enough. Jeg trenger ikke dårlige kryptotips i tillegg. Derfor følger jeg med her.</span>'
-        '<span class="l-en" lang="en">The NextElite protocol is expensive enough. I don’t need bad crypto tips on top of that. That’s why I follow along here.</span>',
-        '<span class="l-no">dokumentasjon. leksa di.</span>'
-        '<span class="l-en" lang="en">documentation. your homework.</span>',
-    )
-    card = card.replace(
-        '<span class="l-no">Bli med i communityet på Skool ↗ <em>(annonselenke)</em></span>'
-        '<span class="l-en" lang="en">Join the community on Skool ↗ <em>(affiliate link)</em></span>',
-        '<span class="l-no">Skool ↗</span>'
-        '<span class="l-en" lang="en">Skool ↗</span>',
-    )
-    return card.replace(
-        'rel="sponsored noopener"',
-        'rel="noopener sponsored" data-umami-event="playbook-apex"',
+    """Playbook Apex card stays open: native lazy YouTube embed, no toggle."""
+    return (
+        '  <aside class="affiliate-feature" aria-labelledby="apex-title">\n'
+        '    <h2 id="apex-title"><span class="affiliate-feature-name">Apex</span>'
+        '<span class="affiliate-feature-category">Crypto Community</span></h2>\n'
+        '    <div id="apex-details">\n'
+        '    <div class="apex-video">\n'
+        '      <iframe src="https://www.youtube-nocookie.com/embed/gMKWIcmWru0?playsinline=1&amp;rel=0" '
+        'title="Apex Crypto livestream" allow="encrypted-media; picture-in-picture; fullscreen" '
+        'referrerpolicy="strict-origin-when-cross-origin" loading="lazy" playsinline="1"></iframe>\n'
+        '    </div>\n'
+        '    <p class="apex-video-caption"><span class="l-no">dokumentasjon. fasiten din.</span>'
+        '<span class="l-en" lang="en">documentation. your cheat sheet.</span></p>\n'
+        '    <a class="affiliate-feature-link" href="https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" '
+        'target="_blank" rel="noopener sponsored" data-umami-event="playbook-apex">'
+        '<span class="l-no">Skool ↗</span><span class="l-en" lang="en">Skool ↗</span></a>\n'
+        '    </div>\n'
+        '  </aside>\n'
     )
 
 

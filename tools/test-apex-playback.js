@@ -8,6 +8,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../assets/blog.js'), 'utf8');
 const template = fs.readFileSync(path.join(__dirname, '../templates/apex-card.html'), 'utf8');
+const playbook = fs.readFileSync(path.join(__dirname, '../xrp-playbook/index.html'), 'utf8');
 
 function fixture() {
   let document;
@@ -162,6 +163,22 @@ test('language switching still updates the page and the shared template stays bi
   assert.doesNotMatch(source, /iframe_api/);
   assert.doesNotMatch(source, /autoplay=1/);
   assert.match(source, /playsinline=1&rel=0/);
+});
+
+test('the playbook Apex card stays open with a lazy native embed and no close control', () => {
+  assert.match(playbook, /<h2 id="apex-title"><span class="affiliate-feature-name">Apex<\/span><span class="affiliate-feature-category">Crypto Community<\/span><\/h2>/);
+  assert.match(playbook, /src="https:\/\/www\.youtube-nocookie\.com\/embed\/gMKWIcmWru0\?playsinline=1&amp;rel=0"/);
+  assert.match(playbook, /loading="lazy"/);
+  assert.doesNotMatch(playbook, /autoplay=1/);
+  assert.doesNotMatch(playbook, /apex-expand/);
+  assert.doesNotMatch(playbook, /apex-video-close/);
+  assert.doesNotMatch(playbook, /Close ×/);
+  assert.doesNotMatch(playbook, /Lukk ×/);
+  assert.doesNotMatch(playbook, /id="apex-details" hidden/);
+  assert.match(playbook, /documentation\. your cheat sheet\./);
+  assert.match(playbook, /dokumentasjon\. fasiten din\./);
+  assert.match(playbook, /rel="noopener sponsored" data-umami-event="playbook-apex"/);
+  assert.match(playbook, /<span class="l-en" lang="en">Skool ↗<\/span>/);
 });
 
 (async () => {
