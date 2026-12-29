@@ -729,13 +729,17 @@ check('href="xrp-playbook/"' in home_page
       "forside: lenke til /xrp-playbook/")
 check('data-umami-event="home-xrp-playbook"' in home_page
       and 'class="home-playbook-card"' in home_page
-      and ">xrp playbook</strong>" in home_page
+      and 'href="/xrp-playbook/"' in home_page
+      and 'class="promo-word">xrp playbook</span>' in home_page
       and 'class="promo-pill">crypto</span>' in home_page
+      and 'src="img/xrp-playbook-tile.jpg"' in home_page
+      and 'class="promo-rail home-bento-rail"' in home_page
       and "Daglige XRP-videotips · Ikke finansråd" not in home_page
       and "Daily XRP video picks · Not financial advice" not in home_page
       and 'class="affiliate-feature-name">Apex</span>' not in home_page
       and 'href="links/"' in home_page
-      and ">socials</a>" in home_page,
+      and ">socials</a>" in home_page
+      and home_page.find('class="promo-word">Week 1</span>') < home_page.find('class="promo-word">xrp playbook</span>'),
       "forside: xrp playbook-bento erstatter apex-kortet")
 check('href="https://nextelite.no/"' in links_page
       and 'href="https://nextelite.no/xrp-playbook/"' in links_page
