@@ -134,7 +134,7 @@ for relpath in [
     "arkiv/index.html", "arkiv/2026.html",
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
-    "img/xrp-playbook-tile.jpg", "img/share-cards/xrp-playbook-og.jpg",
+    "img/xrp-playbook-tile.jpg", "img/xrp-playbook-hero.jpg", "img/share-cards/xrp-playbook-og.jpg",
     "xrp-playbook/index.html", "xrp-playbook/xrp-playbook.css", "data/xrp-playbook.json",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
@@ -636,6 +636,19 @@ check("aspect-ratio: 16 / 9" in newsletter_css
       and "width: 88px" in newsletter_css
       and "-webkit-line-clamp: 2" in newsletter_css,
       "newsletter: kompakte horisontale videokort med 16:9-miniatyrer")
+check('class="nl-hero"' in newsletter_page
+      and 'src="../img/xrp-playbook-hero.jpg"' in newsletter_page
+      and 'width="1200"' in newsletter_page
+      and 'height="630"' in newsletter_page
+      and 'alt="SELL YOUR XRP or draw 25 / ME"' in newsletter_page
+      and newsletter_page.find('class="nl-cross"') < newsletter_page.find('class="nl-hero"')
+      and newsletter_page.find('class="nl-hero"') < newsletter_page.find('class="nl-day-heading"')
+      and os.path.exists(os.path.join(ROOT, "img/xrp-playbook-hero.jpg"))
+      and "aspect-ratio: 1200 / 630" in newsletter_css
+      and "object-fit: contain" in newsletter_css
+      and ".nl-hero img" in newsletter_css
+      and "object-fit: cover" not in newsletter_css.split(".nl-hero img", 1)[-1][:280],
+      "xrp playbook: uncropped 1200x630 hero between intro and UPDATED")
 check('rel="canonical" href="https://nextelite.no/xrp-playbook/"' in newsletter_page,
       "xrp playbook: canonical https://nextelite.no/xrp-playbook/")
 check('property="og:image" content="https://nextelite.no/img/share-cards/xrp-playbook-og.jpg"' in newsletter_page
