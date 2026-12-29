@@ -196,9 +196,8 @@
 }
 
 .nl-disclosure {
-  margin: 0 auto 38px;
-  margin-inline: auto;
-  text-align: center;
+  margin: 0 0 38px;
+  text-align: left;
   color: var(--text);
   font-size: 12px;
   line-height: 1.4;
@@ -228,11 +227,10 @@ body.xrp-playbook-page .promo-rail {
   position: static;
   inset: auto;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   width: calc(100% - 48px);
   max-width: 520px;
   margin: 0 auto 20px;
-  margin-inline: auto;
   padding: 0;
   gap: 0;
   transform: none;
@@ -242,7 +240,7 @@ body.xrp-playbook-page .promo-rail {
 body.xrp-playbook-page .promo-rail .sidebar-promo {
   width: 153px;
   min-width: 0;
-  margin-inline: auto;
+  margin-inline: 0;
 }
 
 body.xrp-playbook-page .promo-rail .sidebar-promo a {
@@ -318,11 +316,10 @@ body.xrp-playbook-page .promo-rail .promo-img {
     position: static;
     inset: auto;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     width: calc(100% - 48px);
     max-width: 520px;
     margin: 0 auto 20px;
-    margin-inline: auto;
     padding: 0;
     max-height: none;
     overflow: visible;
@@ -330,7 +327,7 @@ body.xrp-playbook-page .promo-rail .promo-img {
 
   body.xrp-playbook-page.editorial-layout .promo-rail .sidebar-promo {
     width: 204px;
-    margin-inline: auto;
+    margin-inline: 0;
   }
 }
 
@@ -376,7 +373,6 @@ body.xrp-playbook-page .promo-rail .promo-img {
 
   body.xrp-playbook-page .promo-rail {
     margin: 0 auto 20px;
-    margin-inline: auto;
     padding: 0;
   }
 

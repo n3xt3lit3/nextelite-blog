@@ -684,9 +684,11 @@ check("width: 204px" in newsletter_css
       and "padding: 10px" in newsletter_css
       and "border-radius: 20px" in newsletter_css
       and "border-radius: 18px" in newsletter_css
-      and "margin-inline: auto" in newsletter_css
-      and "margin: 0 auto 38px" in newsletter_css
+      and "text-align: left" in newsletter_css
+      and "justify-content: flex-start" in newsletter_css
+      and "margin: 0 0 38px" in newsletter_css
       and "margin-bottom: 46px" in newsletter_css
+      and "text-align: center" not in newsletter_css
       and "flex-direction: column" in newsletter_css
       and "aspect-ratio: 1 / 1" in newsletter_css
       and "border-radius: 8px" in newsletter_css
