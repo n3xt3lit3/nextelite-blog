@@ -1087,11 +1087,7 @@ def newsletter_footer_html():
     if start < 0 or end < 0:
         sys.exit("templates/index.html: mangler footer-magazine")
     footer = index_tpl[start:end + len("</footer>")]
-    footer = footer.replace('href="links/"', 'href="../links/"')
-    return footer.replace(
-        '<a href="xrp-playbook/">xrp playbook</a>\n      <a href="../links/">socials</a>',
-        '<a href="/">nextelite.no</a>\n      <a href="../links/">socials</a>',
-    )
+    return footer.replace('href="links/"', 'href="../links/"')
 
 
 def newsletter_nav_html():

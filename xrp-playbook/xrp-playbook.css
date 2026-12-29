@@ -67,7 +67,9 @@ body.xrp-playbook-page {
   margin: 8px 0 0;
 }
 
-.nl-cross a {
+.nl-cross a,
+.nl-cross a:link,
+.nl-cross a:visited {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -250,13 +252,16 @@ body.xrp-playbook-page .apex-card-header {
   gap: 12px;
 }
 
-body.xrp-playbook-page .apex-skool-mark {
+body.xrp-playbook-page .apex-skool-mark,
+body.xrp-playbook-page .apex-skool-mark:link,
+body.xrp-playbook-page .apex-skool-mark:visited {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
   margin: -8px -10px 0 0;
+  color: inherit;
   text-decoration: none;
   opacity: 1;
   flex: 0 0 auto;

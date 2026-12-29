@@ -52,7 +52,9 @@ h1, h2, h3, h4 {
 }
 h5, h6, p { overflow-wrap: revert; }
 p { max-width: revert; text-wrap: revert; }
-a { color: revert; text-decoration: revert; transition: revert; }
+a { color: inherit; text-decoration: revert; transition: revert; }
+a:where(:not([class])),
+a:where(:not([class])):visited { color: inherit; }
 a:hover { opacity: revert; }
 ul, ol { list-style: revert; }
 img, picture, video, canvas, svg { display: revert; max-width: revert; }
@@ -281,6 +283,13 @@ main {
   padding-top: 48px;
   border-top: 1px solid var(--border);
 }
+.section-label a,
+.section-label a:link,
+.section-label a:visited {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* ═══════════════════════════════════════
    ARTICLE BODY — Libre Franklin, regular weight
@@ -290,6 +299,13 @@ main {
   margin-bottom: 0;
   font-weight: 400;
   line-height: 1.85;
+}
+.article-body a:where(:not([class])),
+.article-body a:where(:not([class])):link,
+.article-body a:where(:not([class])):visited {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .article-body .fade-in + .fade-in {
@@ -540,7 +556,9 @@ main {
   border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.post-nav-link {
+.post-nav-link,
+.post-nav-link:link,
+.post-nav-link:visited {
   display: block;
   text-decoration: none;
   color: inherit;
@@ -673,20 +691,21 @@ footer .tagline {
 .footer-legal-name {
   display: block;
 }
-.footer-legal-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 20px;
-  margin: 0;
-}
-.footer-legal-links a {
+.footer-orgnr {
   color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
+  text-decoration: none;
+}
+.footer-legal a,
+.footer-legal a:link,
+.footer-legal a:visited,
+.footer-legal a[href^="tel:"],
+.footer-legal a[x-apple-data-detectors],
+a[x-apple-data-detectors],
+a[x-apple-data-detectors]:link,
+a[x-apple-data-detectors]:visited {
+  color: inherit !important;
+  text-decoration: none !important;
+  font: inherit !important;
 }
 
 .tagline-code {
