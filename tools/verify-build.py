@@ -590,14 +590,15 @@ check(newsletter_dates == sorted(newsletter_dates, reverse=True),
       "xrp playbook: datoer står nyeste først")
 check("<title>xrp playbook — nextelite</title>" in newsletter_page
       and ">xrp playbook</h1>" in newsletter_page
-      and "Here are a few videos for today." in newsletter_page
+      and "Here are a few videos for today." not in newsletter_page
       and "Newsletter" not in newsletter_page
       and "the playbook" not in newsletter_page
       and "/newsletter/" not in newsletter_page
       and "nextelite.no/playbook/" not in newsletter_page,
       "xrp playbook: tittel og undertittel")
-check("29 December 2026" in newsletter_page,
-      "newsletter: 29 December 2026")
+check('class="nl-day-heading">UPDATED 29 December 2026</h2>' in newsletter_page
+      and 'class="nl-day-heading">29 December 2026</h2>' not in newsletter_page,
+      "newsletter: UPDATED 29 December 2026")
 check("SOMETHING BIG IS HAPPENING! IS XRP READY?!" in newsletter_page,
       "newsletter: SOMETHING BIG IS HAPPENING! IS XRP READY?!")
 check("Austin Hilton" in newsletter_page,
@@ -669,10 +670,40 @@ check('class="footer-magazine"' in newsletter_page
 check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and "Crypto Community" in newsletter_page
       and "https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" in newsletter_page
-      and 'src="../img/apex-video-gMKWIcmWru0.jpg"' in newsletter_page
+      and 'src="../img/apex-video-gMKWIcmWru0.jpg"' not in newsletter_page
+      and "apex-video-cover" not in newsletter_page
+      and "apex-expand" not in newsletter_page
+      and "apex-video-close" not in newsletter_page
+      and "Close ×" not in newsletter_page
+      and "Lukk ×" not in newsletter_page
+      and 'id="apex-details" hidden' not in newsletter_page
+      and 'src="https://www.youtube-nocookie.com/embed/gMKWIcmWru0?playsinline=1&amp;rel=0"' in newsletter_page
+      and 'loading="lazy"' in newsletter_page
+      and "autoplay=1" not in newsletter_page
       and 'data-umami-event="playbook-apex"' in newsletter_page
-      and 'rel="noopener sponsored"' in newsletter_page,
+      and 'rel="noopener sponsored"' in newsletter_page
+      and 'target="_blank"' in newsletter_page
+      and '<span class="l-no">Skool ↗</span>' in newsletter_page
+      and '<span class="l-en" lang="en">Skool ↗</span>' in newsletter_page
+      and "Join APEX on Skool ↗" not in newsletter_page
+      and "Bli med i APEX på Skool ↗" not in newsletter_page
+      and "documentation. your cheat sheet." in newsletter_page
+      and "dokumentasjon. fasiten din." not in newsletter_page
+      and "documentation. your homework." not in newsletter_page
+      and "dokumentasjon. leksa di." not in newsletter_page
+      and "documentation. do your homework." not in newsletter_page
+      and "dokumentasjon. gjør leksa di." not in newsletter_page
+      and "I follow APEX for documentation." not in newsletter_page
+      and "Jeg følger APEX for dokumentasjon." not in newsletter_page
+      and "Avspillingen startet ikke" not in newsletter_page
+      and "Åpne på YouTube" not in newsletter_page
+      and "data-apex-video-feedback" not in newsletter_page,
       "newsletter: apex CRYPTO COMMUNITY-kort")
+check('<html lang="en">' in newsletter_page
+      and 'data-lang="en"' in newsletter_page
+      and newsletter_page.count('class="lang-btn active" data-lang-btn="en"') == 2
+      and 'class="lang-btn active" data-lang-btn="no"' not in newsletter_page,
+      "xrp playbook: English default with NO / EN toggle")
 check('class="promo-word">Week 1</span>' in newsletter_page
       and 'class="promo-pill">spotify</span>' in newsletter_page
       and "https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL" in newsletter_page
@@ -688,6 +719,8 @@ check("width: 204px" in newsletter_css
       and "justify-content: flex-start" in newsletter_css
       and "margin: 0 0 38px" in newsletter_css
       and "margin-bottom: 46px" in newsletter_css
+      and "padding-left: 14px" in newsletter_css
+      and "padding-left: 12px" in newsletter_css
       and "text-align: center" not in newsletter_css
       and "flex-direction: column" in newsletter_css
       and "aspect-ratio: 1 / 1" in newsletter_css
@@ -729,16 +762,21 @@ check('href="https://tangem.com/invite/BHDC5D"' in newsletter_page
       and ">nexo</span>" in newsletter_page
       and 'data-umami-event="playbook-tangem"' in newsletter_page
       and 'data-umami-event="playbook-nexo"' in newsletter_page
-      and "Affiliate links (APEX, Tangem, Nexo). Not financial advice." in newsletter_page
+      and "copy my homework" in newsletter_page
+      and "kopier leksa mi" not in newsletter_page
+      and "I did the research so you don't have to, including APEX for the documentation everyone should have before investing. Not sponsored, only what I use, and yes, affiliate links should pay the bills. Not financial advice." in newsletter_page
+      and "Jeg gjorde researchen så du slipper, inkludert APEX for dokumentasjonen alle bør ha før de investerer. Ikke sponset, kun ting jeg bruker selv, og ja, annonselenker burde betale regningene. Ikke økonomisk rådgivning." not in newsletter_page
+      and "Affiliate links (APEX, Tangem, Nexo). Not financial advice." not in newsletter_page
       and "Contains affiliate links." not in newsletter_page
       and "grid-template-columns: 1fr 1fr" in newsletter_css
       and "border-left" not in newsletter_css,
       "xrp playbook: kompakte Tangem- og Nexo-kort med affiliate-merking")
 playbook_videos_pos = newsletter_page.find('id="videos"')
-playbook_apex_pos = newsletter_page.find('class="apex-bottom-section"')
+playbook_heading_pos = newsletter_page.find('id="nl-affiliate-heading"')
+playbook_apex_pos = newsletter_page.find('class="affiliate-feature"')
 playbook_tangem_pos = newsletter_page.find("https://tangem.com/invite/BHDC5D")
 playbook_week_pos = newsletter_page.find('class="promo-rail"')
-check(0 <= playbook_videos_pos < playbook_apex_pos < playbook_tangem_pos < playbook_week_pos,
+check(0 <= playbook_videos_pos < playbook_heading_pos < playbook_apex_pos < playbook_tangem_pos < playbook_week_pos,
       "xrp playbook: videoer, apex, tangem/nexo og week 1 i den rekkefølgen")
 
 # ── (f3) gjensidige krysslenker ────────────────

@@ -1066,7 +1066,7 @@ def newsletter_video_card(video):
 def newsletter_days_html(days):
     sections = []
     for day in days:
-        heading = format_newsletter_date(day["iso"])
+        heading = "UPDATED " + format_newsletter_date(day["iso"])
         cards = "\n".join(newsletter_video_card(video) for video in day["videos"])
         sections.append(
             f'      <section class="nl-day">\n'
@@ -1094,16 +1094,43 @@ def newsletter_footer_html():
     )
 
 
-def newsletter_apex_card_html():
-    card = read_template("apex-card.html")
-    card = card.replace('src="img/', 'src="../img/')
-    card = card.replace(
-        '<button class="apex-expand"',
-        '<button class="apex-expand" data-umami-event="playbook-apex"',
+def newsletter_nav_html():
+    """Playbook nav defaults to English, matching the page copy."""
+    nav = nav_html("index", "home").replace(
+        'href="arkiv/"', 'href="../arkiv/"'
+    ).replace(
+        '<a href="../arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
+        '<a href="/" class="nav-link" data-no="blogg" data-en="blog">blog</a>\n'
+        '    <a href="../links/" class="nav-link" data-no="socials" data-en="socials">socials</a>',
     )
-    return card.replace(
-        'rel="sponsored noopener"',
-        'rel="noopener sponsored" data-umami-event="playbook-apex"',
+    return nav.replace(
+        '<button class="lang-btn active" data-lang-btn="no">NO</button>',
+        '<button class="lang-btn" data-lang-btn="no">NO</button>',
+    ).replace(
+        '<button class="lang-btn" data-lang-btn="en">EN</button>',
+        '<button class="lang-btn active" data-lang-btn="en">EN</button>',
+    )
+
+
+def newsletter_apex_card_html():
+    """Playbook Apex card stays open: native lazy YouTube embed, no toggle."""
+    return (
+        '  <aside class="affiliate-feature" aria-labelledby="apex-title">\n'
+        '    <h2 id="apex-title"><span class="affiliate-feature-name">Apex</span>'
+        '<span class="affiliate-feature-category">Crypto Community</span></h2>\n'
+        '    <div id="apex-details">\n'
+        '    <div class="apex-video">\n'
+        '      <iframe src="https://www.youtube-nocookie.com/embed/gMKWIcmWru0?playsinline=1&amp;rel=0" '
+        'title="Apex Crypto livestream" allow="encrypted-media; picture-in-picture; fullscreen" '
+        'referrerpolicy="strict-origin-when-cross-origin" loading="lazy" playsinline="1"></iframe>\n'
+        '    </div>\n'
+        '    <p class="apex-video-caption"><span class="l-no" lang="en">documentation. your cheat sheet.</span>'
+        '<span class="l-en" lang="en">documentation. your cheat sheet.</span></p>\n'
+        '    <a class="affiliate-feature-link" href="https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" '
+        'target="_blank" rel="noopener sponsored" data-umami-event="playbook-apex">'
+        '<span class="l-no">Skool ↗</span><span class="l-en" lang="en">Skool ↗</span></a>\n'
+        '    </div>\n'
+        '  </aside>\n'
     )
 
 
@@ -1134,13 +1161,7 @@ def build_xrp_playbook_page(posts):
         "{{BLOG_CSS_HREF}}": attr(f"../assets/blog.css?v={blog_css_content_hash()}"),
         "{{PLAYBOOK_DAYS}}": newsletter_days_html(load_newsletter_days()),
         "{{MARQUEE}}": marquee_html(latest, root="../"),
-        "{{NAV}}": nav_html("index", "home").replace(
-            'href="arkiv/"', 'href="../arkiv/"'
-        ).replace(
-            '<a href="../arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
-            '<a href="/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>\n'
-            '    <a href="../links/" class="nav-link" data-no="socials" data-en="socials">socials</a>',
-        ),
+        "{{NAV}}": newsletter_nav_html(),
         "{{APEX_CARD}}": newsletter_apex_card_html(),
         "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html(),
         "{{FOOTER}}": newsletter_footer_html(),
