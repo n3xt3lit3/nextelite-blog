@@ -242,9 +242,10 @@ body.xrp-playbook-page .apex-bottom-section h2 {
 }
 
 /* Apex keeps the nextelite.no homepage card width.
-   The single week 1 card uses the compact Bento sizes from / and /links/. */
+   The single week 1 card uses the same home-bento-rail card rules as /.
+   The rail stays on the playbook column so the card left-aligns with tangem. */
 body.xrp-playbook-page .apex-bottom-section,
-body.xrp-playbook-page .promo-rail {
+body.xrp-playbook-page .promo-rail.home-bento-rail {
   width: calc(100% - 48px);
   max-width: 520px;
   margin-left: auto;
@@ -255,11 +256,13 @@ body.xrp-playbook-page .apex-bottom-section {
   margin-bottom: 16px;
 }
 
-body.xrp-playbook-page .promo-rail {
+body.xrp-playbook-page .promo-rail.home-bento-rail,
+body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail {
   position: static;
   inset: auto;
   display: flex;
   justify-content: flex-start;
+  align-items: stretch;
   width: calc(100% - 48px);
   max-width: 520px;
   margin: 0 auto 20px;
@@ -267,15 +270,18 @@ body.xrp-playbook-page .promo-rail {
   gap: 0;
   transform: none;
   z-index: auto;
+  max-height: none;
+  overflow: visible;
 }
 
-body.xrp-playbook-page .promo-rail .sidebar-promo {
+body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo {
   width: 153px;
   min-width: 0;
+  height: auto;
   margin-inline: 0;
 }
 
-body.xrp-playbook-page .promo-rail .sidebar-promo a {
+body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo a {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -284,7 +290,7 @@ body.xrp-playbook-page .promo-rail .sidebar-promo a {
   border-radius: 18px;
 }
 
-body.xrp-playbook-page .promo-rail .promo-top {
+body.xrp-playbook-page .promo-rail.home-bento-rail .promo-top {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -293,7 +299,7 @@ body.xrp-playbook-page .promo-rail .promo-top {
   margin-bottom: 0;
 }
 
-body.xrp-playbook-page .promo-rail .promo-word {
+body.xrp-playbook-page .promo-rail.home-bento-rail .promo-word {
   max-width: 100%;
   min-height: 0;
   font-size: 0.9375rem;
@@ -302,14 +308,14 @@ body.xrp-playbook-page .promo-rail .promo-word {
   white-space: nowrap;
 }
 
-body.xrp-playbook-page .promo-rail .promo-pill {
+body.xrp-playbook-page .promo-rail.home-bento-rail .promo-pill {
   font-size: 10px;
   padding: 2.5px 9px;
   line-height: 1.2;
   margin: 0 0 8px;
 }
 
-body.xrp-playbook-page .promo-rail .promo-img {
+body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
   width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
@@ -321,22 +327,30 @@ body.xrp-playbook-page .promo-rail .promo-img {
 }
 
 @media (min-width: 640px) {
-  body.xrp-playbook-page .promo-rail .sidebar-promo {
+  body.xrp-playbook-page .promo-rail.home-bento-rail,
+  body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail {
+    width: calc(100% - 48px);
+    max-width: 520px;
+    margin: 0 auto 20px;
+    gap: 0;
+  }
+
+  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo {
     width: 204px;
   }
 
-  body.xrp-playbook-page .promo-rail .sidebar-promo a {
+  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo a {
     padding: 12px;
     border-radius: 20px;
   }
 
-  body.xrp-playbook-page .promo-rail .promo-word {
+  body.xrp-playbook-page .promo-rail.home-bento-rail .promo-word {
     font-size: 1.0625rem;
     line-height: 1.15;
     margin: 0 0 6px;
   }
 
-  body.xrp-playbook-page .promo-rail .promo-pill {
+  body.xrp-playbook-page .promo-rail.home-bento-rail .promo-pill {
     font-size: 11px;
     padding: 3px 10px;
     margin: 0 0 10px;
@@ -344,7 +358,7 @@ body.xrp-playbook-page .promo-rail .promo-img {
 }
 
 @media (min-width: 1200px) {
-  body.xrp-playbook-page.editorial-layout .promo-rail {
+  body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail {
     position: static;
     inset: auto;
     display: flex;
@@ -357,16 +371,46 @@ body.xrp-playbook-page .promo-rail .promo-img {
     overflow: visible;
   }
 
-  body.xrp-playbook-page.editorial-layout .promo-rail .sidebar-promo {
+  body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail .sidebar-promo {
     width: 204px;
     margin-inline: 0;
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 720px) {
+  body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail {
+    position: static;
+    inset: auto;
+    display: flex;
+    justify-content: flex-start;
+    width: calc(100% - 48px);
+    max-width: 520px;
+    margin: 0 auto 20px;
+    padding: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail .sidebar-promo {
+    width: 204px;
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail {
+    width: calc(100% - 48px);
+    max-width: 520px;
+    margin: 0 auto 20px;
+    padding: 0;
+    gap: 0;
   }
 }
 
 @media (max-width: 600px) {
   .xrp-playbook-main,
   body.xrp-playbook-page .apex-bottom-section,
-  body.xrp-playbook-page .promo-rail {
+  body.xrp-playbook-page .promo-rail.home-bento-rail {
     width: calc(100% - 40px);
   }
 }
@@ -374,7 +418,7 @@ body.xrp-playbook-page .promo-rail .promo-img {
 @media (max-width: 519px) {
   .xrp-playbook-main,
   body.xrp-playbook-page .apex-bottom-section,
-  body.xrp-playbook-page .promo-rail {
+  body.xrp-playbook-page .promo-rail.home-bento-rail {
     width: calc(100% - 2 * var(--layout-gutter));
   }
 
@@ -412,12 +456,16 @@ body.xrp-playbook-page .promo-rail .promo-img {
     margin-bottom: 16px;
   }
 
-  body.xrp-playbook-page .promo-rail {
+  body.xrp-playbook-page .promo-rail.home-bento-rail,
+  body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail {
+    width: calc(100% - 2 * var(--layout-gutter));
+    max-width: 520px;
     margin: 0 auto 20px;
     padding: 0;
+    gap: 0;
   }
 
-  body.xrp-playbook-page .promo-rail .promo-top {
+  body.xrp-playbook-page .promo-rail.home-bento-rail .promo-top {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;

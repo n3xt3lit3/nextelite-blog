@@ -707,7 +707,8 @@ check('<html lang="en">' in newsletter_page
 check('class="promo-word">Week 1</span>' in newsletter_page
       and 'class="promo-pill">spotify</span>' in newsletter_page
       and "https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL" in newsletter_page
-      and 'src="../img/baklengs-spotify-week1.jpg"' in newsletter_page,
+      and 'src="../img/baklengs-spotify-week1.jpg"' in newsletter_page
+      and 'class="promo-rail home-bento-rail"' in newsletter_page,
       "newsletter: week 1 spotify-kort")
 check("width: 204px" in newsletter_css
       and "width: 153px" in newsletter_css
@@ -775,7 +776,7 @@ playbook_videos_pos = newsletter_page.find('id="videos"')
 playbook_heading_pos = newsletter_page.find('id="nl-affiliate-heading"')
 playbook_apex_pos = newsletter_page.find('class="affiliate-feature"')
 playbook_tangem_pos = newsletter_page.find("https://tangem.com/invite/BHDC5D")
-playbook_week_pos = newsletter_page.find('class="promo-rail"')
+playbook_week_pos = newsletter_page.find('class="promo-rail home-bento-rail"')
 check(0 <= playbook_videos_pos < playbook_heading_pos < playbook_apex_pos < playbook_tangem_pos < playbook_week_pos,
       "xrp playbook: videoer, apex, tangem/nexo og week 1 i den rekkefølgen")
 
