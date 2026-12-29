@@ -1094,12 +1094,42 @@ def newsletter_footer_html():
     )
 
 
+def newsletter_nav_html():
+    """Playbook nav defaults to English, matching the page copy."""
+    nav = nav_html("index", "home").replace(
+        'href="arkiv/"', 'href="../arkiv/"'
+    ).replace(
+        '<a href="../arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
+        '<a href="/" class="nav-link" data-no="blogg" data-en="blog">blog</a>\n'
+        '    <a href="../links/" class="nav-link" data-no="socials" data-en="socials">socials</a>',
+    )
+    return nav.replace(
+        '<button class="lang-btn active" data-lang-btn="no">NO</button>',
+        '<button class="lang-btn" data-lang-btn="no">NO</button>',
+    ).replace(
+        '<button class="lang-btn" data-lang-btn="en">EN</button>',
+        '<button class="lang-btn active" data-lang-btn="en">EN</button>',
+    )
+
+
 def newsletter_apex_card_html():
     card = read_template("apex-card.html")
     card = card.replace('src="img/', 'src="../img/')
     card = card.replace(
         '<button class="apex-expand"',
         '<button class="apex-expand" data-umami-event="playbook-apex"',
+    )
+    card = card.replace(
+        '<span class="l-no">NextElite-protokollen er expensive enough. Jeg trenger ikke dårlige kryptotips i tillegg. Derfor følger jeg med her.</span>'
+        '<span class="l-en" lang="en">The NextElite protocol is expensive enough. I don’t need bad crypto tips on top of that. That’s why I follow along here.</span>',
+        '<span class="l-no">Jeg følger APEX for den daglige briefingen.</span>'
+        '<span class="l-en" lang="en">I follow APEX for the daily briefing.</span>',
+    )
+    card = card.replace(
+        '<span class="l-no">Bli med i communityet på Skool ↗ <em>(annonselenke)</em></span>'
+        '<span class="l-en" lang="en">Join the community on Skool ↗ <em>(affiliate link)</em></span>',
+        '<span class="l-no">Bli med i APEX på Skool ↗</span>'
+        '<span class="l-en" lang="en">Join APEX on Skool ↗</span>',
     )
     return card.replace(
         'rel="sponsored noopener"',
@@ -1134,13 +1164,7 @@ def build_xrp_playbook_page(posts):
         "{{BLOG_CSS_HREF}}": attr(f"../assets/blog.css?v={blog_css_content_hash()}"),
         "{{PLAYBOOK_DAYS}}": newsletter_days_html(load_newsletter_days()),
         "{{MARQUEE}}": marquee_html(latest, root="../"),
-        "{{NAV}}": nav_html("index", "home").replace(
-            'href="arkiv/"', 'href="../arkiv/"'
-        ).replace(
-            '<a href="../arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
-            '<a href="/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>\n'
-            '    <a href="../links/" class="nav-link" data-no="socials" data-en="socials">socials</a>',
-        ),
+        "{{NAV}}": newsletter_nav_html(),
         "{{APEX_CARD}}": newsletter_apex_card_html(),
         "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html(),
         "{{FOOTER}}": newsletter_footer_html(),

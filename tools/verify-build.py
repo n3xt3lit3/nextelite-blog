@@ -671,8 +671,21 @@ check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and "https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" in newsletter_page
       and 'src="../img/apex-video-gMKWIcmWru0.jpg"' in newsletter_page
       and 'data-umami-event="playbook-apex"' in newsletter_page
-      and 'rel="noopener sponsored"' in newsletter_page,
+      and 'rel="noopener sponsored"' in newsletter_page
+      and 'target="_blank"' in newsletter_page
+      and "Join APEX on Skool ↗" in newsletter_page
+      and "Bli med i APEX på Skool ↗" in newsletter_page
+      and "I follow APEX for the daily briefing." in newsletter_page
+      and "Jeg følger APEX for den daglige briefingen." in newsletter_page
+      and "Avspillingen startet ikke" not in newsletter_page
+      and "Åpne på YouTube" not in newsletter_page
+      and "data-apex-video-feedback" not in newsletter_page,
       "newsletter: apex CRYPTO COMMUNITY-kort")
+check('<html lang="en">' in newsletter_page
+      and 'data-lang="en"' in newsletter_page
+      and newsletter_page.count('class="lang-btn active" data-lang-btn="en"') == 2
+      and 'class="lang-btn active" data-lang-btn="no"' not in newsletter_page,
+      "xrp playbook: English default with NO / EN toggle")
 check('class="promo-word">Week 1</span>' in newsletter_page
       and 'class="promo-pill">spotify</span>' in newsletter_page
       and "https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL" in newsletter_page
@@ -688,6 +701,8 @@ check("width: 204px" in newsletter_css
       and "justify-content: flex-start" in newsletter_css
       and "margin: 0 0 38px" in newsletter_css
       and "margin-bottom: 46px" in newsletter_css
+      and "padding-left: 14px" in newsletter_css
+      and "padding-left: 12px" in newsletter_css
       and "text-align: center" not in newsletter_css
       and "flex-direction: column" in newsletter_css
       and "aspect-ratio: 1 / 1" in newsletter_css

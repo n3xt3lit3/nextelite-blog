@@ -197,6 +197,7 @@
 
 .nl-disclosure {
   margin: 0 0 38px;
+  padding-left: 14px;
   text-align: left;
   color: var(--text);
   font-size: 12px;
@@ -350,6 +351,10 @@ body.xrp-playbook-page .promo-rail .promo-img {
     padding: 10px 12px;
   }
 
+  .nl-disclosure {
+    padding-left: 12px;
+  }
+
   .nl-ref-card span:first-child {
     font-size: 18px;
   }
@@ -381,4 +386,48 @@ body.xrp-playbook-page .promo-rail .promo-img {
     align-items: flex-start;
     justify-content: flex-start;
   }
+}
+
+/* Expanded Apex card: compact poster, bilingual copy, solid pill CTA. */
+body.xrp-playbook-page .apex-bottom-section > .affiliate-feature.is-playing {
+  padding: 16px;
+}
+
+body.xrp-playbook-page .apex-bottom-section .apex-video-cover,
+body.xrp-playbook-page .apex-bottom-section .apex-video iframe {
+  border-radius: 12px;
+}
+
+body.xrp-playbook-page .apex-bottom-section .apex-video-caption {
+  margin: 14px 0 16px;
+  max-width: none;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--text);
+}
+
+body.xrp-playbook-page .apex-bottom-section .affiliate-feature-link {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--heading-color);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body.xrp-playbook-page .apex-bottom-section .affiliate-feature-link:hover {
+  background: var(--heading-color);
+  color: var(--bg);
+}
+
+body.xrp-playbook-page .apex-bottom-section .apex-video-close {
+  font-weight: 600;
+  color: var(--heading-color);
 }

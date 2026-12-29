@@ -52,6 +52,8 @@
     });
   });
 
+  setLang(document.body.getAttribute('data-lang') === 'en' ? 'en' : 'no');
+
   // ═══════════════════════════════════════
   // INTERSECTION OBSERVER — fade-in on scroll
   // (index-sider: threshold 0.1 + rootMargin; vega-sider: 0.15)
@@ -122,8 +124,8 @@
   }, { passive: true });
 })();
 
-// Expand the community card and request playback on the visitor’s click.
-// The local preview stays visible until YouTube reports PLAYING, not just ready.
+// Expand the community card to a tap-to-play poster. Playback starts only
+// from the poster click, so iOS Safari can honour the user gesture.
 (function () {
   'use strict';
 
@@ -133,137 +135,26 @@
   var card = opener.closest('.affiliate-feature');
   var details = document.getElementById('apex-details');
   var container = opener.parentElement;
-  var feedback = document.querySelector('[data-apex-video-feedback]');
-  var message = document.querySelector('[data-apex-video-status]');
-  var externalLink = document.querySelector('[data-apex-video-external]');
-  var label = opener.querySelector('.apex-video-label');
-  var player = null;
   var frame = null;
-  var ready = false;
-  var hasPlayed = false;
-  var generation = 0;
-  var playbackTimer = null;
-  var apiLoad = null;
-  var state = 'idle';
   var close = document.createElement('button');
   close.type = 'button';
   close.className = 'apex-video-close';
-  close.innerHTML = '<span class="l-no">Lukk video ×</span><span class="l-en" lang="en">Close video ×</span>';
+  close.innerHTML = '<span class="l-no">Lukk ×</span><span class="l-en" lang="en">Close ×</span>';
 
-  function bilingual(element, no, en) {
-    element.querySelector('.l-no').textContent = no;
-    element.querySelector('.l-en').textContent = en;
-  }
-
-  function setState(next) {
-    state = next;
+  function setPlayback(next) {
     container.setAttribute('data-apex-playback', next);
-    container.setAttribute('aria-busy', next === 'loading' ? 'true' : 'false');
-    // Keep the native button focusable while ignoring duplicate loading clicks.
-    opener.setAttribute('aria-disabled', next === 'loading' ? 'true' : 'false');
-  }
-
-  function clearPlaybackTimer() {
-    window.clearTimeout(playbackTimer);
-    playbackTimer = null;
+    container.setAttribute('aria-busy', 'false');
   }
 
   function destroyPlayer() {
-    // Invalidate queued ready/state events before stopping or removing the frame.
-    generation += 1;
-    clearPlaybackTimer();
-    if (apiLoad) apiLoad.cancel();
-    var previous = player;
-    player = null;
-    ready = false;
-    hasPlayed = false;
-    if (previous) {
-      try { previous.stopVideo(); } catch (error) { /* It may not be ready yet. */ }
-      try { previous.destroy(); } catch (error) { /* Still remove its frame below. */ }
-    }
     if (frame) frame.remove();
     frame = null;
-  }
-
-  function showPreview() {
     opener.hidden = false;
-    if (frame) {
-      frame.setAttribute('aria-hidden', 'true');
-      frame.setAttribute('tabindex', '-1');
-    }
-  }
-
-  function recover(kind, keepPlayer) {
-    var restoreFocus = frame && document.activeElement === frame;
-    clearPlaybackTimer();
-    if (!keepPlayer) destroyPlayer();
-    showPreview();
-    setState(kind);
-    bilingual(label, 'Prøv å spille av igjen', 'Try playing again');
-    bilingual(message,
-      kind === 'blocked' ? 'Avspillingen startet ikke. Trykk på bildet for å prøve igjen.' : 'Videoen kunne ikke lastes. Prøv igjen, eller åpne den på YouTube.',
-      kind === 'blocked' ? 'Playback did not start. Select the image to try again.' : 'The video could not load. Try again, or open it on YouTube.');
-    feedback.hidden = false;
-    externalLink.hidden = false;
-    if (restoreFocus) opener.focus({ preventScroll: true });
-  }
-
-  function waitForPlayback() {
-    clearPlaybackTimer();
-    var current = generation;
-    playbackTimer = window.setTimeout(function () {
-      if (generation === current && !details.hidden) recover('error', false);
-    }, 15000);
-  }
-
-  function loadYouTubeAPI() {
-    if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
-    if (apiLoad) return apiLoad.promise;
-    var loading = {};
-    apiLoad = loading;
-    loading.promise = new Promise(function (resolve, reject) {
-      var script = document.createElement('script');
-      var previousReady = window.onYouTubeIframeAPIReady;
-      var settled = false;
-      var timer;
-      function finish(error) {
-        if (settled) return;
-        settled = true;
-        if (apiLoad === loading) apiLoad = null;
-        window.clearTimeout(timer);
-        script.onerror = null;
-        if (window.onYouTubeIframeAPIReady === onAPIReady) window.onYouTubeIframeAPIReady = previousReady;
-        if (error) {
-          script.remove();
-          reject(error);
-        } else {
-          resolve(window.YT);
-        }
-      }
-      function onAPIReady() {
-        try {
-          if (typeof previousReady === 'function') previousReady();
-        } finally {
-          finish(window.YT && window.YT.Player ? null : new Error('YouTube API unavailable'));
-        }
-      }
-      window.onYouTubeIframeAPIReady = onAPIReady;
-      loading.cancel = function () { finish(new Error('YouTube API cancelled')); };
-      script.src = 'https://www.youtube.com/iframe_api';
-      script.async = true;
-      script.onerror = function () { finish(new Error('YouTube API failed to load')); };
-      timer = window.setTimeout(function () { finish(new Error('YouTube API timed out')); }, 10000);
-      document.head.appendChild(script);
-    });
-    return loading.promise;
+    setPlayback('idle');
   }
 
   function collapse() {
     destroyPlayer();
-    showPreview();
-    setState('idle');
-    bilingual(label, 'Spill av video', 'Play the video');
-    feedback.hidden = true;
     details.hidden = true;
     card.classList.remove('is-playing');
     toggle.setAttribute('aria-expanded', 'false');
@@ -272,73 +163,17 @@
   }
 
   function playVideo() {
-    if (details.hidden || state === 'loading') return;
-    setState('loading');
-    bilingual(label, 'Laster video', 'Loading video');
-    bilingual(message, 'Laster video …', 'Loading video …');
-    feedback.hidden = false;
-    externalLink.hidden = true;
-    waitForPlayback();
-
-    // Keep a blocked, ready player: this call runs directly in the retry gesture.
-    if (player && ready) {
-      try { player.playVideo(); } catch (error) { recover('error', false); }
-      return;
-    }
-
-    var current = generation;
-    loadYouTubeAPI().then(function (YT) {
-      if (generation !== current || details.hidden) return;
-      var startMuted = window.matchMedia && window.matchMedia('(max-width: 1100px), (pointer: coarse)').matches;
-      frame = document.createElement('iframe');
-      var origin = /^https?:$/.test(window.location.protocol) ? '&origin=' + encodeURIComponent(window.location.origin) : '';
-      frame.src = 'https://www.youtube-nocookie.com/embed/gMKWIcmWru0?enablejsapi=1&playsinline=1&start=28' + origin + (startMuted ? '&mute=1' : '');
-      frame.title = 'Apex Crypto livestream';
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.setAttribute('aria-hidden', 'true');
-      frame.setAttribute('tabindex', '-1');
-      container.appendChild(frame);
-      player = new YT.Player(frame, {
-        events: {
-          onReady: function (event) {
-            if (generation !== current || details.hidden) return;
-            ready = true;
-            try {
-              if (startMuted) event.target.mute();
-              event.target.playVideo();
-            } catch (error) { recover('error', false); }
-          },
-          onStateChange: function (event) {
-            if (generation !== current || details.hidden) return;
-            if (event.data === YT.PlayerState.PLAYING) {
-              clearPlaybackTimer();
-              hasPlayed = true;
-              setState('playing');
-              // Nothing covers YouTube's controls or advertising during playback.
-              opener.hidden = true;
-              frame.removeAttribute('aria-hidden');
-              frame.setAttribute('tabindex', '0');
-              feedback.hidden = true;
-              if (document.activeElement === opener) frame.focus({ preventScroll: true });
-            } else if (!hasPlayed && event.data === YT.PlayerState.PAUSED) {
-              recover('blocked', true);
-            } else if (hasPlayed) {
-              setState(event.data === YT.PlayerState.BUFFERING ? 'buffering' : event.data === YT.PlayerState.ENDED ? 'ended' : 'paused');
-            }
-          },
-          onAutoplayBlocked: function () {
-            if (generation === current && !details.hidden && !hasPlayed) recover('blocked', true);
-          },
-          onError: function () {
-            if (generation === current && !details.hidden) recover('error', false);
-          }
-        }
-      });
-    }).catch(function () {
-      if (generation === current && !details.hidden) recover('error', false);
-    });
+    if (details.hidden || frame) return;
+    frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/gMKWIcmWru0?playsinline=1&autoplay=1&rel=0';
+    frame.title = 'Apex Crypto livestream';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.setAttribute('playsinline', '1');
+    container.appendChild(frame);
+    opener.hidden = true;
+    setPlayback('playing');
+    frame.focus({ preventScroll: true });
   }
 
   toggle.addEventListener('click', function () {
@@ -347,9 +182,9 @@
     details.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
     card.classList.add('is-playing');
+    destroyPlayer();
     card.appendChild(close);
     close.focus({ preventScroll: true });
-    playVideo();
   });
   close.addEventListener('click', collapse);
   card.addEventListener('keydown', function (event) {

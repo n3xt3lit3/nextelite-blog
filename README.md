@@ -54,5 +54,5 @@ mediene kompakt: opptil 520px for vanlige figurer, 400px for portrett/hero
 og 300px for høye klipp, med mindre grenser i lave vinduer. Leseteksten er
 17px. Telefonens størrelse, utsnitt og typografi endres ikke.
 
-APEX tilstandstester: `node tools/test-apex-playback.js`. De bruker en falsk
-YouTube API for feilsituasjoner og erstatter ikke test med faktisk avspilling.
+APEX tilstandstester: `node tools/test-apex-playback.js`. De sjekker at kortet
+åpner et trykk-for-å-spille-plakat og først deretter setter inn YouTube-iframe.
