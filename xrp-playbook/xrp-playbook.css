@@ -31,7 +31,7 @@
 .nl-intro h1 {
   margin: 0 0 8px;
   font-family: var(--display-heavy);
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 0.95;
@@ -180,7 +180,7 @@
 
 .nl-ref-card span:first-child {
   font-family: var(--display-heavy);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 0.95;
@@ -193,7 +193,7 @@ body.xrp-playbook-page .apex-bottom-section .nl-affiliate-heading {
   padding: 0;
   color: var(--heading-color);
   font-family: var(--display-heavy);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -220,6 +220,21 @@ body.xrp-playbook-page.editorial-layout .apex-bottom-section > .affiliate-featur
   width: 100%;
   padding: 16px;
   cursor: default;
+}
+
+body.xrp-playbook-page.editorial-layout .apex-bottom-section .affiliate-feature-name {
+  font-size: 28px;
+  line-height: 0.95;
+}
+
+body.xrp-playbook-page.editorial-layout .apex-bottom-section .affiliate-feature-category {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+body.xrp-playbook-page.editorial-layout .apex-bottom-section #apex-details {
+  margin-top: 14px;
 }
 
 body.xrp-playbook-page .apex-bottom-section h2 {
