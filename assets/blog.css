@@ -1861,7 +1861,9 @@ body.editorial-layout .home-playbook-card {
 }
 body.editorial-layout .home-playbook-copy {
   min-width: 0;
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
 }
 body.editorial-layout .home-playbook-card strong {
@@ -1874,11 +1876,18 @@ body.editorial-layout .home-playbook-card strong {
   text-transform: lowercase;
   color: var(--heading-color);
 }
-body.editorial-layout .home-playbook-note {
-  display: block;
-  color: var(--text);
-  font-size: 13px;
+body.editorial-layout .home-playbook-card .promo-pill {
+  font-size: 12px;
+  padding: 8px 12px;
   line-height: 1.4;
+  margin: 0;
+}
+@media (max-width: 440px) {
+  body.editorial-layout .home-playbook-card .promo-pill {
+    font-size: 12px;
+    padding: 6px 10px;
+    margin-top: 0;
+  }
 }
 body.editorial-layout .home-playbook-arrow {
   flex-shrink: 0;

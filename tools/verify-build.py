@@ -730,8 +730,9 @@ check('href="xrp-playbook/"' in home_page
 check('data-umami-event="home-xrp-playbook"' in home_page
       and 'class="home-playbook-card"' in home_page
       and ">xrp playbook</strong>" in home_page
-      and "Daglige XRP-videotips · Ikke finansråd" in home_page
-      and "Daily XRP video picks · Not financial advice" in home_page
+      and 'class="promo-pill">crypto</span>' in home_page
+      and "Daglige XRP-videotips · Ikke finansråd" not in home_page
+      and "Daily XRP video picks · Not financial advice" not in home_page
       and 'class="affiliate-feature-name">Apex</span>' not in home_page
       and 'href="links/"' in home_page
       and ">socials</a>" in home_page,
