@@ -11,6 +11,7 @@ Sjekker (Krav 7 / dvl:// catch):
       (selv-canonical, BlogPosting på alle poster)
   (d) sitemap.xml komplett inkl. boxing/ og medlemskap/
   (e) feed.xml er well-formed XML med riktig antall items
+  (h) footer uten redundante tekstlenker, og ingen rå nettleser-blå lenker
 
 Exit 0 = alle PASS. Exit 1 = minst én FAIL.
 """
@@ -670,7 +671,9 @@ check('class="nav-logo"' in newsletter_page
 check('class="footer-magazine"' in newsletter_page
       and 'class="footer-wordmark"' in newsletter_page
       and '© 2026 NEMINEE STEFFENSEN ENK' in newsletter_page
-      and "ORG.NR. 926 490 486 · VESTERÅLEN" in newsletter_page
+      and "ORG.NR." in newsletter_page
+      and 'class="footer-orgnr"' in newsletter_page
+      and "926 490 486" in newsletter_page
       and 'href="https://x.com/N3XT3LIT3"' in newsletter_page
       and 'href="https://www.youtube.com/@n3xt3lit3"' in newsletter_page
       and 'href="https://www.instagram.com/neminesteffensen/"' in newsletter_page
@@ -855,7 +858,7 @@ blog_pages = [
     ("arkiv/2026.html", "../assets/blog.css"),
 ]
 legal_line_1 = '<span class="footer-legal-line">© 2026 NEMINEE STEFFENSEN ENK</span>'
-legal_line_2 = '<span class="footer-legal-line">ORG.NR. 926 490 486 · VESTERÅLEN</span>'
+legal_line_2 = '<span class="footer-legal-line">ORG.NR. <span class="footer-orgnr">926 490 486</span> · VESTERÅLEN</span>'
 for relpath, css_prefix in blog_pages:
     page = read(relpath)
     check(f'href="{css_prefix}?v={blog_css_hash}"' in page,
@@ -880,6 +883,133 @@ check(".footer-legal-line" in blog_css
       "blog.css: to-linjers legal uten nowrap-pyramide")
 check(not os.path.exists(os.path.join(ROOT, "preview-styles", "footer-options.html")),
       "preview-styles/footer-options.html er slettet")
+
+# ── (h) footer-opprydding + monokrome lenker ───
+
+print("(h) Footer-opprydding og monokrome lenker")
+
+BROWSER_BLUE_MARKERS = (
+    "#0000ee",
+    "#0000ff",
+    "rgb(0, 0, 238)",
+    "rgb(0,0,238)",
+    "#551a8b",
+    "rgb(85, 26, 139)",
+    "rgb(85,26,139)",
+)
+
+FOOTER_PAGES = [
+    "index.html",
+    "forste-kamp.html",
+    "fotball.html",
+    "pakken-kom.html",
+    "snake-oil.html",
+    "arkiv/index.html",
+    "arkiv/2026.html",
+    "xrp-playbook/index.html",
+]
+
+
+def footer_html(page):
+    start = page.find('<footer class="footer-magazine">')
+    end = page.find("</footer>", start)
+    if start < 0 or end < 0:
+        return ""
+    return page[start:end + len("</footer>")]
+
+
+def normalize_href(href):
+    href = (href or "").strip()
+    if href.startswith("https://nextelite.no"):
+        href = href[len("https://nextelite.no"):] or "/"
+    href = href.split("#", 1)[0].split("?", 1)[0]
+    while href.startswith("../"):
+        href = href[3:]
+    if href in ("", ".", "./", "index.html", "/index.html"):
+        return "/"
+    if href in ("links", "links/", "/links", "/links/"):
+        return "/links/"
+    if not href.startswith("/") and href.endswith("/"):
+        return "/" + href
+    if href in ("/", "/links/"):
+        return href
+    return href
+
+
+check("a { color: revert" not in blog_css
+      and "a { color: inherit" in blog_css
+      and "a:where(:not([class])):visited { color: inherit; }" in blog_css,
+      "blog.css: standard <a> er monokrom, ikke nettleser-revert")
+check(".article-body a:where(:not([class]))" in blog_css
+      and ".section-label a" in blog_css
+      and ".footer-orgnr" in blog_css
+      and ".footer-legal a" in blog_css
+      and "a[x-apple-data-detectors]" in blog_css,
+      "blog.css: brodtekst-, arkiv- og footer-lenker har monokrom styling")
+check("color: inherit" in newsletter_css.split(".apex-skool-mark", 1)[-1][:280],
+      "xrp playbook: apex-skool-mark har monokrom farge")
+check(all(marker not in blog_css.lower() and marker not in newsletter_css.lower()
+          and marker not in links_css.lower()
+          for marker in BROWSER_BLUE_MARKERS),
+      "css: ingen rå nettleser-blå eller visited-lilla fargeverdier")
+
+for relpath in FOOTER_PAGES:
+    page = read(relpath)
+    footer = footer_html(page)
+    check(bool(footer), f"{relpath}: magasin-footer finnes")
+    check('class="footer-wordmark"' in footer
+          and 'href="/"' in footer
+          and 'class="footer-social-link"' in footer
+          and 'aria-label="Alle lenker"' in footer,
+          f"{relpath}: footer beholder wordmark og /links/-ikon")
+    check("footer-legal-links" not in footer
+          and ">socials</a>" not in footer
+          and ">nextelite.no</a>" not in footer
+          and ">xrp playbook</a>" not in footer,
+          f"{relpath}: ingen redundant footer-tekstlenke")
+    check(legal_line_2 in footer
+          and 'class="footer-orgnr"' in footer
+          and not re.search(r"<a\b[^>]*>[^<]*926 490 486", footer),
+          f"{relpath}: ORG.NR. er wrappet og ikke en rå lenke")
+    check('name="format-detection" content="telephone=no"' in page,
+          f"{relpath}: format-detection slår av telefon-autolenker")
+
+    wordmark_and_icons = set()
+    if 'class="footer-wordmark"' in footer:
+        wordmark_and_icons.add("/")
+    if 'aria-label="Alle lenker"' in footer:
+        wordmark_and_icons.add("/links/")
+    redundant = []
+    for match in re.finditer(r"<a\b([^>]*)>(.*?)</a>", footer, flags=re.S):
+        attrs, inner = match.group(1), match.group(2)
+        if 'class="footer-wordmark"' in attrs or 'class="footer-social-link"' in attrs:
+            continue
+        href_m = re.search(r'href="([^"]+)"', attrs)
+        if not href_m:
+            continue
+        dest = normalize_href(href_m.group(1))
+        text = norm(inner)
+        if dest in wordmark_and_icons and text:
+            redundant.append(f"{text} -> {dest}")
+    check(not redundant,
+          f"{relpath}: ingen footer-tekstlenker som dupliserer / eller /links/",
+          ", ".join(redundant))
+
+check("footer-legal-links" not in read("templates/index.html")
+      and "footer-legal-links" not in blog_css,
+      "footer-legal-links er fjernet fra template og CSS")
+check('name="format-detection" content="telephone=no"' in read("links/index.html"),
+      "links: format-detection slår av telefon-autolenker")
+
+for relpath in [
+    "index.html", "forste-kamp.html", "fotball.html", "pakken-kom.html",
+    "snake-oil.html", "arkiv/index.html", "arkiv/2026.html",
+    "xrp-playbook/index.html", "links/index.html",
+]:
+    page = read(relpath)
+    raw_blue = [m for m in BROWSER_BLUE_MARKERS if m in page.lower()]
+    check(not raw_blue, f"{relpath}: ingen rå nettleser-blå farge i markup",
+          ", ".join(raw_blue))
 
 # ── resultat ───────────────────────────────────
 
