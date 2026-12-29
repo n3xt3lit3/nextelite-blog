@@ -187,7 +187,9 @@ test('the playbook Apex card stays open with a lazy native embed and no close co
   assert.match(playbook, /I did the research so you don't have to/);
   assert.doesNotMatch(playbook, /Jeg gjorde researchen/);
   assert.match(playbook, /rel="noopener sponsored" data-umami-event="playbook-apex"/);
-  assert.match(playbook, /<span class="l-en" lang="en">Skool ↗<\/span>/);
+  assert.match(playbook, /<span class="l-en" lang="en">Skool<\/span>/);
+  assert.doesNotMatch(playbook, /Skool ↗/);
+  assert.doesNotMatch(playbook, /↗/);
 });
 
 (async () => {

@@ -90,19 +90,42 @@ body.xrp-playbook-page {
 .nl-bento-card {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 10px;
   padding: 11px 12px;
   text-decoration: none;
   color: inherit;
   background: var(--card-bg);
   border-radius: 24px;
   min-height: 44px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: background-color 150ms ease-out, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.nl-bento-card:hover {
+.nl-bento-card:hover,
+.nl-bento-card:focus-visible {
+  background: color-mix(in srgb, var(--card-bg) 78%, var(--heading-color));
   transform: translateY(-2px);
   box-shadow: 0 10px 28px color-mix(in srgb, var(--text-dark) 7%, transparent);
+}
+
+.nl-bento-card:focus-visible {
+  outline: 2px solid var(--heading-color);
+  outline-offset: 2px;
+}
+
+.nl-play {
+  display: block;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--heading-color);
+}
+
+.nl-chevron {
+  display: none;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: var(--text-dark);
 }
 
 .nl-thumb {
@@ -151,14 +174,6 @@ body.xrp-playbook-page {
   line-height: 1.3;
 }
 
-.nl-arrow {
-  color: var(--heading-color);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
 .xrp-playbook-affiliates {
   padding-bottom: 0;
 }
@@ -173,14 +188,30 @@ body.xrp-playbook-page {
 .nl-ref-card {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
+  box-sizing: border-box;
   min-height: 44px;
   padding: 12px 14px;
   text-decoration: none;
   color: inherit;
   background: var(--card-bg);
+  border: 1px solid var(--border);
   border-radius: 24px;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, transform 150ms ease-out;
+}
+
+.nl-ref-card:hover,
+.nl-ref-card:focus-visible {
+  background: color-mix(in srgb, var(--card-bg) 70%, var(--bg));
+  border-color: color-mix(in srgb, var(--heading-color) 16%, transparent);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--text-dark) 8%, transparent);
+  transform: translateY(-1px);
+}
+
+.nl-ref-card:focus-visible {
+  outline: 2px solid var(--heading-color);
+  outline-offset: 2px;
 }
 
 .nl-ref-card span:first-child {
@@ -264,6 +295,21 @@ body.xrp-playbook-page .apex-skool-mark svg {
   height: 24px;
 }
 
+@media (hover: hover) {
+  .nl-chevron {
+    display: block;
+    opacity: 0;
+    transform: translateX(0);
+    transition: opacity 150ms ease-out, transform 150ms ease-out;
+  }
+
+  .nl-bento-card:hover .nl-chevron,
+  .nl-bento-card:focus-visible .nl-chevron {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   body.xrp-playbook-page .apex-skool-mark {
     transition: none;
@@ -271,6 +317,21 @@ body.xrp-playbook-page .apex-skool-mark svg {
 
   body.xrp-playbook-page .apex-skool-mark:hover,
   body.xrp-playbook-page .apex-skool-mark:focus-visible {
+    transform: none;
+  }
+
+  .nl-bento-card,
+  .nl-ref-card,
+  .nl-chevron {
+    transition: none;
+  }
+
+  .nl-bento-card:hover,
+  .nl-bento-card:focus-visible,
+  .nl-ref-card:hover,
+  .nl-ref-card:focus-visible,
+  .nl-bento-card:hover .nl-chevron,
+  .nl-bento-card:focus-visible .nl-chevron {
     transform: none;
   }
 }
@@ -493,7 +554,7 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
   }
 
   .nl-bento-card {
-    gap: 12px;
+    gap: 8px;
     padding: 10px;
   }
 
@@ -541,10 +602,12 @@ body.xrp-playbook-page .apex-bottom-section .apex-video-caption {
 
 body.xrp-playbook-page .apex-bottom-section .affiliate-feature-link {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: fit-content;
   max-width: 100%;
   min-height: 48px;
-  padding: 12px 20px;
+  padding: 12px 22px;
   border: 0;
   border-radius: 999px;
   background: var(--heading-color);

@@ -1045,6 +1045,19 @@ def load_newsletter_days():
 
 
 def newsletter_video_card(video):
+    play = (
+        '<svg class="nl-play" width="13" height="13" viewBox="0 0 12 12" '
+        'aria-hidden="true" focusable="false">'
+        '<path d="M3.2 1.55v8.9L10.45 6z" fill="currentColor"/>'
+        "</svg>"
+    )
+    chevron = (
+        '<svg class="nl-chevron" width="12" height="12" viewBox="0 0 12 12" '
+        'aria-hidden="true" focusable="false">'
+        '<path d="M4.35 2.15 8.2 6 4.35 9.85" fill="none" stroke="currentColor" '
+        'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        "</svg>"
+    )
     return (
         f'        <a class="nl-bento-card" href="{attr(video["url"])}" '
         f'target="_blank" rel="noopener noreferrer">\n'
@@ -1052,13 +1065,14 @@ def newsletter_video_card(video):
         f'data-fallback="{attr(video["thumbnail_fallback"])}" '
         f'width="1280" height="720" alt="{attr(video["title"])}" '
         f'loading="eager" decoding="async">\n'
+        f'          {play}\n'
         f'          <span class="nl-bento-meta">\n'
         f'            <span class="nl-bento-copy">\n'
         f'              <strong>{esc_text(video["title"])}</strong>\n'
         f'              <span class="nl-channel">{esc_text(video["channel"])}</span>\n'
         f'            </span>\n'
-        f'            <span class="nl-arrow" aria-hidden="true">↗</span>\n'
         f'          </span>\n'
+        f'          {chevron}\n'
         f'        </a>'
     )
 
@@ -1140,7 +1154,7 @@ def newsletter_apex_card_html():
         '<span class="l-en" lang="en">documentation. your cheat sheet.</span></p>\n'
         '    <a class="affiliate-feature-link" href="https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" '
         'target="_blank" rel="noopener sponsored" data-umami-event="playbook-apex">'
-        '<span class="l-no">Skool ↗</span><span class="l-en" lang="en">Skool ↗</span></a>\n'
+        '<span class="l-no">Skool</span><span class="l-en" lang="en">Skool</span></a>\n'
         '    </div>\n'
         '  </aside>\n'
     )
