@@ -868,6 +868,261 @@ check(".footer-legal-line" in blog_css
 check(not os.path.exists(os.path.join(ROOT, "preview-styles", "footer-options.html")),
       "preview-styles/footer-options.html er slettet")
 
+# ── (h) Round 1 typography / text-UI (typo-1) ──
+# Permanent ruleset: docs/TYPOGRAPHY-TEXT-UI-RULES.md
+# Round 2/3 stay non-blocking until those rounds ship:
+#   Round 2: browser-blue / purple visited links; forced uppercase on @handles
+#   Round 3: flush column/rail alignment (<= 2px); heading wrap; metadata above H1
+
+print("(h) Round 1 typography and text-UI")
+
+_FONT_FACE_RE = re.compile(
+    r"@font-face\s*\{[^}]*?font-family:\s*['\"]?([^;'\"}]+)",
+    re.IGNORECASE | re.DOTALL,
+)
+_FONT_DECL_RE = re.compile(
+    r"(?:^|[;{\s])((?:--font-body)|(?:--font-display)|(?:--font)|(?:--heading)|(?:--display-heavy)|(?:font-family))\s*:\s*([^;}{]+)",
+    re.IGNORECASE | re.MULTILINE,
+)
+_PX_RE = re.compile(r"(-?\d+(?:\.\d+)?)px")
+_FORBIDDEN_FONTS = {"arimo", "arial", "times new roman", "nn rektorat"}
+_GENERIC_FONTS = {
+    "serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui",
+    "ui-sans-serif", "ui-serif", "ui-monospace", "ui-rounded", "emoji", "math",
+    "fangsong", "inherit", "initial", "unset", "revert", "revert-layer",
+    "-apple-system", "blinkmacsystemfont",
+}
+
+
+def _strip_css_comments(css):
+    return re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
+
+
+def _split_font_stack(value):
+    parts = []
+    current = []
+    quote = None
+    for ch in value:
+        if quote:
+            if ch == quote:
+                quote = None
+            else:
+                current.append(ch)
+            continue
+        if ch in ("'", '"'):
+            quote = ch
+            continue
+        if ch == ",":
+            family_name = "".join(current).strip()
+            if family_name:
+                parts.append(family_name)
+            current = []
+            continue
+        current.append(ch)
+    family_name = "".join(current).strip()
+    if family_name:
+        parts.append(family_name)
+    return parts
+
+
+def _css_custom_props(css):
+    props = {}
+    for match in re.finditer(r"(--[\w-]+)\s*:\s*([^;}{]+)", css):
+        props[match.group(1)] = match.group(2).strip()
+    return props
+
+
+def _resolve_css_value(value, props, depth=0):
+    if depth > 8:
+        return value
+    def repl(match):
+        name = match.group(1)
+        fallback = match.group(2)
+        if name in props:
+            return _resolve_css_value(props[name], props, depth + 1)
+        if fallback:
+            return _resolve_css_value(fallback.strip(), props, depth + 1)
+        return ""
+    return re.sub(
+        r"var\(\s*(--[\w-]+)\s*(?:,\s*([^)]+))?\)",
+        repl,
+        value,
+    )
+
+
+def _max_px(value):
+    nums = [float(n) for n in _PX_RE.findall(value)]
+    return max(nums) if nums else None
+
+
+site_fonts_css = read("fonts/site-fonts.css")
+design_tokens_css = read("assets/ds/design-tokens.css")
+blog_css_typo = read("assets/blog.css")
+playbook_css_typo = read("xrp-playbook/xrp-playbook.css")
+loaded_fonts = {
+    name.strip().strip("'\"").lower()
+    for name in _FONT_FACE_RE.findall(_strip_css_comments(site_fonts_css))
+}
+check({"clash display", "rektorat heavy", "inter", "archivo black"} <= loaded_fonts,
+      "font_load_check: site-fonts.css declares Clash Display, Rektorat Heavy, Inter, Archivo Black",
+      f"loaded={sorted(loaded_fonts)}")
+
+affiliate_sizes = []
+for css_label, css_text in (
+    ("assets/blog.css", blog_css_typo),
+    ("xrp-playbook/xrp-playbook.css", playbook_css_typo),
+):
+    cleaned = _strip_css_comments(css_text)
+    for match in re.finditer(
+        r"\.affiliate-feature-name\s*\{([^}]*)\}",
+        cleaned,
+    ):
+        size_match = re.search(r"font-size:\s*([^;}{]+)", match.group(1))
+        if size_match:
+            affiliate_sizes.append((css_label, size_match.group(1).strip()))
+    for match in re.finditer(
+        r"\.affiliate-feature-name\s*\{[^}]*font-size:\s*([^;}{]+)",
+        cleaned,
+    ):
+        affiliate_sizes.append((css_label, match.group(1).strip()))
+
+affiliate_ok = bool(affiliate_sizes)
+affiliate_detail = []
+seen_affiliate = set()
+for css_label, size_value in affiliate_sizes:
+    key = (css_label, size_value)
+    if key in seen_affiliate:
+        continue
+    seen_affiliate.add(key)
+    max_px = _max_px(size_value)
+    if max_px is None or max_px > 28 or "64px" in size_value:
+        affiliate_ok = False
+        affiliate_detail.append(f"{css_label}: {size_value}")
+check(affiliate_ok and "64px" not in "".join(
+        size for _, size in affiliate_sizes
+      ),
+      "h1_dominance_check: .affiliate-feature-name is <= 28px and never 64px",
+      "; ".join(affiliate_detail) or "no .affiliate-feature-name font-size found")
+
+vega_title = re.search(
+    r"\.v-vega\s+\.article-title\s*\{([^}]*)\}",
+    _strip_css_comments(blog_css_typo),
+)
+vega_size = None
+if vega_title:
+    vega_size_match = re.search(r"font-size:\s*([^;}{]+)", vega_title.group(1))
+    if vega_size_match:
+        vega_size = _max_px(vega_size_match.group(1))
+check(vega_size is not None and vega_size >= 36
+      and "font-size: 34px" not in blog_css_typo,
+      "h1_dominance_check: .v-vega .article-title stays >= 36px on mobile",
+      f"vega mobile H1={vega_size}")
+
+archive_title = re.search(
+    r"(?m)^\.article-title\s*\{([^}]*)\}",
+    _strip_css_comments(blog_css_typo),
+)
+archive_size = None
+archive_weight = None
+if archive_title:
+    size_match = re.search(r"font-size:\s*([^;}{]+)", archive_title.group(1))
+    weight_match = re.search(r"font-weight:\s*([^;}{]+)", archive_title.group(1))
+    if size_match:
+        archive_size = _max_px(size_match.group(1))
+    if weight_match:
+        archive_weight = weight_match.group(1).strip()
+arkiv_index = read("arkiv/index.html")
+arkiv_2026 = read("arkiv/2026.html")
+check(archive_size == 48
+      and archive_weight == "600"
+      and "clamp(36px, 6vw, 56px)" not in blog_css_typo
+      and 'class="article-title"' in arkiv_index
+      and 'class="article-title"' in arkiv_2026,
+      "h1_dominance_check: archive H1 is standardized at 48px / weight 600",
+      f"size={archive_size} weight={archive_weight}")
+
+design_token_props = _css_custom_props(_strip_css_comments(design_tokens_css))
+blog_props = _css_custom_props(_strip_css_comments(blog_css_typo))
+merged_props = {}
+merged_props.update(design_token_props)
+merged_props.update(blog_props)
+
+font_failures = []
+for css_label, css_text in (
+    ("assets/ds/design-tokens.css", design_tokens_css),
+    ("assets/blog.css", blog_css_typo),
+):
+    cleaned = _strip_css_comments(css_text)
+    for prop, raw_value in _FONT_DECL_RE.findall(cleaned):
+        resolved = _resolve_css_value(raw_value.strip(), merged_props)
+        for family in _split_font_stack(resolved):
+            key = family.strip().strip("'\"").lower()
+            if not key or key in _GENERIC_FONTS:
+                continue
+            if key in _FORBIDDEN_FONTS or key not in loaded_fonts:
+                font_failures.append(f"{css_label} {prop}: {family}")
+check(not font_failures
+      and "NN Rektorat" not in design_tokens_css
+      and "NN Rektorat" not in blog_css_typo
+      and "Arimo" not in design_tokens_css
+      and "Arimo" not in blog_css_typo
+      and "--font-display:" in design_tokens_css
+      and "Clash Display" in design_tokens_css,
+      "font_load_check: design-tokens.css and blog.css resolve to loaded families",
+      "; ".join(font_failures[:8]))
+
+header_caption_pads = []
+for match in re.finditer(
+    r"article-header-image(?:\s*>\s*figcaption|\s+figcaption)\s*\{([^}]*)\}",
+    _strip_css_comments(blog_css_typo),
+):
+    pad_match = re.search(
+        r"padding(?:-inline|-left|-right)?(?:-inline)?\s*:\s*([^;}{]+)",
+        match.group(1),
+    )
+    if pad_match:
+        header_caption_pads.append(pad_match.group(1).strip())
+caption_pad_ok = False
+for pad_value in header_caption_pads:
+    max_px = _max_px(pad_value)
+    if max_px is not None and max_px >= 16:
+        caption_pad_ok = True
+        break
+    # padding: 0 24px
+    nums = [float(n) for n in _PX_RE.findall(pad_value)]
+    if nums and max(nums) >= 16:
+        caption_pad_ok = True
+        break
+forste_kamp_html = read("forste-kamp.html")
+check(caption_pad_ok
+      and 'class="article-header-image' in forste_kamp_html
+      and "<figcaption>" in forste_kamp_html,
+      "mobile_gutter_and_overflow_check: .article-header-image figcaption has mobile inline padding >= 16px",
+      f"pads={header_caption_pads}")
+
+playbook_cleaned = _strip_css_comments(playbook_css_typo)
+unclamp_block = re.search(
+    r"@media\s*\(\s*max-width:\s*(?:520|640)px\s*\)\s*\{(?:[^{}]|\{[^}]*\})*?"
+    r"\.nl-bento-copy\s+strong\s*\{([^}]*)\}",
+    playbook_cleaned,
+    re.DOTALL,
+)
+unclamp_ok = False
+if unclamp_block:
+    body = unclamp_block.group(1)
+    unclamp_ok = (
+        ("-webkit-line-clamp: unset" in body or "-webkit-line-clamp: none" in body
+         or "line-clamp: unset" in body or "line-clamp: none" in body)
+        and ("overflow: visible" in body or "display: block" in body)
+    )
+check(unclamp_ok
+      and "SOMETHING BIG IS HAPPENING! IS XRP READY?!" in read("xrp-playbook/index.html"),
+      "mobile_gutter_and_overflow_check: .nl-bento-copy strong is unclamped at <= 640px",
+      "missing narrow-mobile unclamp on playbook video titles")
+
+# Round 2 (non-blocking): browser_blue_link_check, handle_casing_check
+# Round 3 (non-blocking): flush_rail_alignment_check, heading_wrap_and_metadata_check
+
 # ── resultat ───────────────────────────────────
 
 print()

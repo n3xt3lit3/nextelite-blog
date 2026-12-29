@@ -1,6 +1,13 @@
-/* Self-hosted Inter, Archivo Black, and Clash Display.
+/* Self-hosted Inter, Archivo Black, Clash Display, and Rektorat Heavy.
    Same woff2 files the previous Google Fonts and Fontshare stylesheets served.
    Latin and Latin-ext. Inter is a variable font (wght 100–900). */
+@font-face {
+  font-family: 'Rektorat Heavy';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/RektoratHeavy-Regular.woff2') format('woff2');
+}
 @font-face {
   font-family: 'Archivo Black';
   font-style: normal;
