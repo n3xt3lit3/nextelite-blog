@@ -42,6 +42,11 @@ TEMPLATES_DIR = os.path.join(ROOT, "templates")
 
 SITE = "https://nextelite.no"
 SITE_NAME = "nextelite"
+OG_SITE_NAME = "NextElite"
+HOME_OG_IMAGE = "img/share-cards/home-og.jpg"
+HOME_OG_IMAGE_ALT = "Nyksund in Vesterålen. Red houses, sea, and mountains."
+ARKIV_OG_IMAGE = "img/share-cards/home-og.jpg"
+ARKIV_OG_IMAGE_ALT = "Nyksund in Vesterålen. Red houses, sea, and mountains."
 SITE_DESCRIPTION = "nextelite. boxing, protocol, art. en blogg fra vesteralen."
 SITE_FOOTER_LABEL = "uke 1 / 2026"  # forsidens live footer-tekst i dag
 PUBLISHER_LOGO = SITE + "/img/boxing-topten-mirror.jpg"
@@ -712,9 +717,6 @@ def og_image_abs(post):
 
 def og_image_extra(post):
     out = ""
-    if post.get("og_image_width"):
-        out += f'<meta property="og:image:width" content="{attr(post["og_image_width"])}">\n'
-        out += f'<meta property="og:image:height" content="{attr(post["og_image_height"])}">\n'
     if post.get("og_image_alt"):
         out += f'<meta property="og:image:alt" content="{attr(post["og_image_alt"])}">\n'
     return out
@@ -812,7 +814,7 @@ def build_post_page(post, other, tpl, latest):
     repl = {
         "{{DESCRIPTION}}": attr(post["description"]),
         "{{CANONICAL}}": canonical_url(post),
-        "{{OG_TITLE}}": attr(f"{post['title_no']} / {SITE_NAME}"),
+        "{{OG_TITLE}}": attr(post["title_no"]),
         "{{OG_IMAGE}}": attr(og_image_abs(post)),
         "{{OG_IMAGE_EXTRA}}": og_image_extra(post),
         "{{PUBLISHED_TIME}}": iso_time(post["date"]),
@@ -842,8 +844,8 @@ def build_index_page(posts, tpl):
         "{{REDIRECT_SLUGS}}": json.dumps(slug_map),
         "{{OG_TITLE}}": attr(latest["title_no"]),
         "{{OG_DESCRIPTION}}": attr(latest["description"]),
-        "{{OG_IMAGE}}": attr(og_image_abs(latest)),
-        "{{OG_IMAGE_EXTRA}}": og_image_extra(latest),
+        "{{OG_IMAGE}}": attr(f"{SITE}/{HOME_OG_IMAGE}"),
+        "{{OG_IMAGE_EXTRA}}": f'<meta property="og:image:alt" content="{attr(HOME_OG_IMAGE_ALT)}">\n',
         "{{LATEST_SLUG}}": latest["slug"],
         "{{MARQUEE}}": marquee_html(latest),
         "{{NAV}}": nav_html("index", "home").replace(
@@ -1152,7 +1154,7 @@ def newsletter_playlist_html():
 
 
 def build_xrp_playbook_page(posts):
-    """Daily video picks. Cards and dates come from data/xrp-playbook.json."""
+    """XRP playbook cards and dates come from data/xrp-playbook.json."""
     tpl = read_template("xrp-playbook.html")
     required = (
         "{{XRP_PLAYBOOK_CSS_HREF}}",
@@ -1208,7 +1210,9 @@ def build_arkiv_pages(posts, tpl):
     repl = {
         "{{DESCRIPTION}}": "Alle innlegg fra nextelite-bloggen.",
         "{{CANONICAL}}": f"{SITE}/arkiv/",
-        "{{OG_TITLE}}": f"arkiv. / {SITE_NAME}",
+        "{{OG_TITLE}}": "arkiv.",
+        "{{OG_IMAGE}}": f"{SITE}/{ARKIV_OG_IMAGE}",
+        "{{OG_IMAGE_ALT}}": ARKIV_OG_IMAGE_ALT,
         "{{ROOT}}": "../",
         "{{NAV}}": nav_html("index", "arkiv", root="../"),
         "{{ARKIV_TITLE}}": bi("arkiv.", "archive."),
@@ -1228,7 +1232,9 @@ def build_arkiv_pages(posts, tpl):
         repl = {
             "{{DESCRIPTION}}": f"Innlegg fra {y} på nextelite-bloggen.",
             "{{CANONICAL}}": f"{SITE}/arkiv/{y}",
-            "{{OG_TITLE}}": f"{y}. / {SITE_NAME}",
+            "{{OG_TITLE}}": f"{y}.",
+            "{{OG_IMAGE}}": f"{SITE}/{ARKIV_OG_IMAGE}",
+            "{{OG_IMAGE_ALT}}": ARKIV_OG_IMAGE_ALT,
             "{{ROOT}}": "../",
             "{{NAV}}": nav_html("index", "arkiv", root="../"),
             "{{ARKIV_TITLE}}": str(y) + ".",

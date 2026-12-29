@@ -1,0 +1,25 @@
+name: verify
+
+# Rebuilds and checks the committed static site on every pull request.
+# Does not publish or write to the repo.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-build:
+    name: Build and verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: build site (Python 3 stdlib)
+        run: python3 build.py
+
+      - name: verify URL-, content-, and OG-bevaring
+        run: python3 tools/verify-build.py
