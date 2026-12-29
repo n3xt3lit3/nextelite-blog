@@ -27,6 +27,8 @@ Every public HTML page must declare:
 - `og:image:height="630"`
 - `twitter:card="summary_large_image"`
 
+`/links/` is currently `needs_approval`, pending Nemine's visual photo approval. Until that photo is approved, `/links/` omits `og:image`, `og:image:width`, `og:image:height`, and `twitter:image`, and uses `twitter:card="summary"`. `img/share-cards/links-og.jpg` must not exist while `/links/` is `needs_approval`.
+
 ## Visual design (Apple TN3156)
 
 Share images are clean full-bleed `1200×630` photographs (`object-fit: cover`, center-cropped).

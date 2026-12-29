@@ -137,7 +137,7 @@ for relpath in [
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
     "img/xrp-playbook-tile.jpg", "img/share-cards/xrp-playbook-og.jpg",
-    "img/share-cards/home-og.jpg", "img/share-cards/links-og.jpg",
+    "img/share-cards/home-og.jpg",
     "xrp-playbook/index.html", "xrp-playbook/xrp-playbook.css", "data/xrp-playbook.json",
     "docs/OG-SHARE-CARD-RULES.md",
 ]:
@@ -462,8 +462,11 @@ check('property="og:title" content="Nemine Steffensen"' in links_page
       and 'property="og:url" content="https://nextelite.no/links/"' in links_page
       and 'property="og:type" content="website"' in links_page
       and 'property="og:site_name" content="NextElite"' in links_page
-      and 'property="og:image" content="https://nextelite.no/img/share-cards/links-og.jpg"' in links_page
-      and 'name="twitter:card" content="summary_large_image"' in links_page,
+      and 'property="og:image"' not in links_page
+      and 'property="og:image:width"' not in links_page
+      and 'property="og:image:height"' not in links_page
+      and 'name="twitter:image"' not in links_page
+      and 'name="twitter:card" content="summary"' in links_page,
       "links: Open Graph metadata")
 header_html = ""
 header_match = re.search(r'<header class="ps-links-header">(.*?)</header>', links_page, flags=re.S)
@@ -650,7 +653,7 @@ check('rel="canonical" href="https://nextelite.no/xrp-playbook/"' in newsletter_
 check('property="og:image" content="https://nextelite.no/img/share-cards/xrp-playbook-og.jpg"' in newsletter_page
       and 'property="og:image:width" content="1200"' in newsletter_page
       and 'property="og:image:height" content="630"' in newsletter_page
-      and 'property="og:image:alt" content="Bodø harbour in winter light."' in newsletter_page
+      and 'property="og:image:alt" content="SELL YOUR XRP or draw 25. ME."' in newsletter_page
       and 'property="og:title" content="xrp playbook"' in newsletter_page
       and 'property="og:description"' not in newsletter_page
       and 'name="twitter:description"' not in newsletter_page
@@ -889,6 +892,7 @@ OG_MAX_BYTES = 1048576
 OG_WIDTH = 1200
 OG_HEIGHT = 630
 HUB_PAGES = {"links/index.html", "xrp-playbook/index.html"}
+NEEDS_APPROVAL_PAGES = {"links/index.html"}
 SKIP_HTML_DIRS = {".git", "templates", "tools", "content", "docs", "assets",
                   "fonts", "data", "node_modules", "__pycache__"}
 META_RE = re.compile(
@@ -1047,6 +1051,11 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
 check(not phrase_hits, 'og: "Daily video picks" er fjernet fra HTML, meta, generatorer og assets',
       ", ".join(phrase_hits[:8]))
 
+links_og_path = os.path.join(ROOT, "img/share-cards/links-og.jpg")
+if "links/index.html" in NEEDS_APPROVAL_PAGES:
+    check(not os.path.exists(links_og_path),
+          "og: img/share-cards/links-og.jpg finnes ikke mens /links/ er needs_approval")
+
 for rel, full in public_pages:
     html_text = open(full, encoding="utf-8").read()
     meta = meta_map(html_text)
@@ -1077,6 +1086,15 @@ for rel, full in public_pages:
                 desc_ok = False
                 detail = f"title={og_title!r} description={og_desc!r}"
         check(desc_ok, f"{rel}: og:description gjentar ikke og:title", detail)
+
+    tw_image = first_meta(meta, "twitter:image")
+    if rel in NEEDS_APPROVAL_PAGES:
+        check(og_image is None and og_w is None and og_h is None and tw_image is None,
+              f"{rel}: needs_approval omitter og:image, width, height og twitter:image")
+        check(tw_card in (None, "summary"),
+              f"{rel}: twitter:card er summary eller utelatt mens bildet venter på godkjenning",
+              tw_card or "utelatt")
+        continue
 
     image_path = resolve_og_image(rel, og_image)
     dims_ok = False
