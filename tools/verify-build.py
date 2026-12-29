@@ -913,15 +913,15 @@ def _split_font_stack(value):
             quote = ch
             continue
         if ch == ",":
-            token = "".join(current).strip()
-            if token:
-                parts.append(token)
+            family_name = "".join(current).strip()
+            if family_name:
+                parts.append(family_name)
             current = []
             continue
         current.append(ch)
-    token = "".join(current).strip()
-    if token:
-        parts.append(token)
+    family_name = "".join(current).strip()
+    if family_name:
+        parts.append(family_name)
     return parts
 
 
@@ -1041,10 +1041,10 @@ check(archive_size == 48
       "h1_dominance_check: archive H1 is standardized at 48px / weight 600",
       f"size={archive_size} weight={archive_weight}")
 
-token_props = _css_custom_props(_strip_css_comments(design_tokens_css))
+design_token_props = _css_custom_props(_strip_css_comments(design_tokens_css))
 blog_props = _css_custom_props(_strip_css_comments(blog_css_typo))
 merged_props = {}
-merged_props.update(token_props)
+merged_props.update(design_token_props)
 merged_props.update(blog_props)
 
 font_failures = []
