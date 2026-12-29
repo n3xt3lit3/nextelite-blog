@@ -45,6 +45,30 @@
   line-height: 1.5;
 }
 
+.nl-cross {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 16px 0 0;
+}
+
+.nl-cross a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--heading-color);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nl-cross a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .nl-day {
   margin: 0 0 28px;
 }

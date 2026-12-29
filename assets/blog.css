@@ -676,7 +676,9 @@ footer .tagline {
 .footer-legal-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px 20px;
+  margin: 0;
 }
 .footer-legal-links a {
   color: inherit;

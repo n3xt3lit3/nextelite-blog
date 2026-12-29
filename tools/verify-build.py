@@ -434,7 +434,7 @@ check('class="ps-link-card ps-link-card--blog"' in links_page
       and 'src="../img/baklengs-nyksund.jpg"' in card_html
       and "ps-blog-arrow" in card_html,
       "links: nextelite.no bruker Alt 5 foto-kort")
-check(card_html.count('class="ps-tile') == 6 and card_html.count("<svg") == 6,
+check(card_html.count('class="ps-tile') == 7 and card_html.count("<svg") == 7,
       "links: øvrige lenkekort bruker ikon-tiles og inline SVG")
 check("linktree" not in links_page.lower(), "links: ingen Linktree-branding")
 check("grok" not in links_page.lower() and "grok bot" not in links_page.lower(),
@@ -494,6 +494,7 @@ check(f'href="../{newest_slug}.html"' in links_page
 
 required_links = [
     ("https://nextelite.no/", "links-blog", "nextelite.no"),
+    ("https://nextelite.no/newsletter/", "links-newsletter", "Newsletter"),
     ("https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589",
      "links-apex", "APEX"),
     ("https://www.youtube.com/@n3xt3lit3", "links-youtube", "YouTube"),
@@ -506,9 +507,14 @@ for href, event, label in required_links:
     check(f'href="{href}"' in links_page and f'data-umami-event="{event}"' in links_page
           and label in links_page,
           f"links: {event} → {href}")
-check(links_page.count("data-umami-event=") == 9, "links: 9 Umami-klikk-events")
-check(card_html.count("<svg") == 6,
-      "links: inline SVG-ikoner på APEX, YouTube, X, Instagram, TikTok, Facebook")
+check(links_page.count("data-umami-event=") == 10, "links: 10 Umami-klikk-events")
+check(card_html.count("<svg") == 7,
+      "links: inline SVG-ikoner på Newsletter, APEX, YouTube, X, Instagram, TikTok, Facebook")
+check('href="https://nextelite.no/newsletter/"' in links_page
+      and ">Newsletter</strong>" in links_page
+      and "Daily video picks" in links_page
+      and "border-left" not in links_css,
+      "links: Newsletter-kort peker på /newsletter/")
 check("M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" in links_page,
       "links: offisiell X-logo path")
 check('fill="var(--ps-icon-skool-s, #1b36a8)"' in links_page
@@ -631,6 +637,28 @@ check("var(--card-bg)" in newsletter_css
       and "#fafafa" not in newsletter_css.lower()
       and "440px" not in newsletter_css,
       "newsletter: soft-grey bento-kort fra homepage-tokens")
+check('class="nav-logo" href="/"' in newsletter_page
+      or 'href="/" class="nav-logo"' in newsletter_page,
+      "newsletter: header-logo peker på /")
+check('href="/"' in newsletter_page
+      and ('href="../links/"' in newsletter_page or 'href="/links/"' in newsletter_page)
+      and ">lenker</a>" in newsletter_page
+      and newsletter_page.count("<nav") == 1,
+      "newsletter: lenker til / og /links/")
+
+# ── (f3) gjensidige krysslenker ────────────────
+
+print("(f3) gjensidige krysslenker")
+home_page = read("index.html")
+check('href="newsletter/"' in home_page
+      and ">newsletter</a>" in home_page,
+      "forside: lenke til /newsletter/")
+check('href="https://nextelite.no/"' in links_page
+      and 'href="https://nextelite.no/newsletter/"' in links_page,
+      "links: lenker til / og /newsletter/")
+check(('href="/"' in newsletter_page)
+      and ('href="../links/"' in newsletter_page),
+      "newsletter: lenker til / og /links/")
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 

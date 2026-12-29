@@ -846,7 +846,11 @@ def build_index_page(posts, tpl):
         "{{OG_IMAGE_EXTRA}}": og_image_extra(latest),
         "{{LATEST_SLUG}}": latest["slug"],
         "{{MARQUEE}}": marquee_html(latest),
-        "{{NAV}}": nav_html("index", "home"),
+        "{{NAV}}": nav_html("index", "home").replace(
+            '<a href="arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
+            '<a href="arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>\n'
+            '    <a href="newsletter/" class="nav-link" data-no="newsletter" data-en="newsletter">newsletter</a>',
+        ),
         "{{CONTENT}}": content,
         "{{APEX_CARD}}": read_template("apex-card.html"),
         "{{FOOTER_LABEL}}": SITE_FOOTER_LABEL,
@@ -1083,7 +1087,11 @@ def newsletter_footer_html():
     if start < 0 or end < 0:
         sys.exit("templates/index.html: mangler footer-magazine")
     footer = index_tpl[start:end + len("</footer>")]
-    return footer.replace('href="links/"', 'href="../links/"')
+    footer = footer.replace('href="links/"', 'href="../links/"')
+    return footer.replace(
+        '<a href="newsletter/">newsletter</a>',
+        '<a href="/">nextelite.no</a>\n      <a href="../links/">lenker</a>',
+    )
 
 
 def newsletter_apex_card_html():
@@ -1118,7 +1126,13 @@ def build_newsletter_page(posts):
         "{{BLOG_CSS_HREF}}": attr(f"../assets/blog.css?v={blog_css_content_hash()}"),
         "{{NEWSLETTER_DAYS}}": newsletter_days_html(load_newsletter_days()),
         "{{MARQUEE}}": marquee_html(latest, root="../"),
-        "{{NAV}}": nav_html("index", "home").replace('href="arkiv/"', 'href="../arkiv/"'),
+        "{{NAV}}": nav_html("index", "home").replace(
+            'href="arkiv/"', 'href="../arkiv/"'
+        ).replace(
+            '<a href="../arkiv/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>',
+            '<a href="/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>\n'
+            '    <a href="../links/" class="nav-link" data-no="lenker" data-en="links">lenker</a>',
+        ),
         "{{APEX_CARD}}": newsletter_apex_card_html(),
         "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html(),
         "{{FOOTER}}": newsletter_footer_html(),
