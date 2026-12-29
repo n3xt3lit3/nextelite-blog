@@ -674,8 +674,10 @@ check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and 'data-umami-event="playbook-apex"' in newsletter_page
       and 'rel="noopener sponsored"' in newsletter_page
       and 'target="_blank"' in newsletter_page
-      and "Join APEX on Skool ↗" in newsletter_page
-      and "Bli med i APEX på Skool ↗" in newsletter_page
+      and '<span class="l-no">Skool ↗</span>' in newsletter_page
+      and '<span class="l-en" lang="en">Skool ↗</span>' in newsletter_page
+      and "Join APEX on Skool ↗" not in newsletter_page
+      and "Bli med i APEX på Skool ↗" not in newsletter_page
       and "I follow APEX for documentation." in newsletter_page
       and "Jeg følger APEX for dokumentasjon." in newsletter_page
       and "Avspillingen startet ikke" not in newsletter_page

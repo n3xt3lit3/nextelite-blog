@@ -1128,8 +1128,8 @@ def newsletter_apex_card_html():
     card = card.replace(
         '<span class="l-no">Bli med i communityet på Skool ↗ <em>(annonselenke)</em></span>'
         '<span class="l-en" lang="en">Join the community on Skool ↗ <em>(affiliate link)</em></span>',
-        '<span class="l-no">Bli med i APEX på Skool ↗</span>'
-        '<span class="l-en" lang="en">Join APEX on Skool ↗</span>',
+        '<span class="l-no">Skool ↗</span>'
+        '<span class="l-en" lang="en">Skool ↗</span>',
     )
     return card.replace(
         'rel="sponsored noopener"',
