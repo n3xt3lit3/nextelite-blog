@@ -134,6 +134,12 @@ for relpath in [
     "arkiv/index.html", "arkiv/2026.html",
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
+    "portfolio/index.html", "portfolio/portfolio.css", "portfolio/portfolio.js",
+    "data/nordic-series-i.json",
+    "portfolio/images/01-nyksund-winter-pier-2400px-srgb.jpg",
+    "portfolio/images/02-arctic-harbor-dusk-2400px-srgb.jpg",
+    "portfolio/images/03-golden-fjord-reflection-2400px-srgb.jpg",
+    "portfolio/images/04-still-winter-bay-2400px-srgb.jpg",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
 for d in ["img", "fonts", "share-cards"]:
@@ -382,7 +388,7 @@ locs = {el.text for el in sm.getroot().findall(".//s:url/s:loc", ns)}
 for required in [
     f"{SITE}/", f"{SITE}/forste-kamp", f"{SITE}/pakken-kom", f"{SITE}/fotball",
     f"{SITE}/arkiv/", f"{SITE}/arkiv/2026",
-    f"{SITE}/boxing/", f"{SITE}/medlemskap/",
+    f"{SITE}/boxing/", f"{SITE}/medlemskap/", f"{SITE}/portfolio/",
 ]:
     check(required in locs, f"sitemap: {required}")
 
@@ -570,6 +576,59 @@ check(".footer-legal-line" in blog_css
       "blog.css: to-linjers legal uten nowrap-pyramide")
 check(not os.path.exists(os.path.join(ROOT, "preview-styles", "footer-options.html")),
       "preview-styles/footer-options.html er slettet")
+
+# ── (h) /portfolio/ Nordic Series I ────────────
+
+print("(h) /portfolio/ Nordic Series I")
+portfolio_page = read("portfolio/index.html")
+portfolio_css = read("portfolio/portfolio.css")
+portfolio_js = read("portfolio/portfolio.js")
+series = json.loads(read("data/nordic-series-i.json"))
+check("Nordic Series I" in portfolio_page, "portfolio: Nordic Series I")
+check("Neminee" in portfolio_page and "Nyksund &amp; Vesterålen, Norway" in portfolio_page,
+      "portfolio: brand header Neminee and place")
+expected_pieces = [
+    ("01", "Nyksund Winter Pier", "Nyksund, Norway · March 2019"),
+    ("02", "Arctic Harbor Dusk", "Vesterålen, Norway · April 2019"),
+    ("03", "Golden Fjord Reflection", "Vesterålen, Norway · April 2019"),
+    ("04", "Still Winter Bay", "Vesterålen, Norway · April 2019"),
+]
+check(len(series.get("pieces", [])) == 4, "portfolio: JSON has 4 pieces")
+for number, title, meta in expected_pieces:
+    check(title in portfolio_page and meta in portfolio_page and f"{number} / 04" in portfolio_page,
+          f"portfolio: piece {number} {title}")
+check(portfolio_page.count('class="portfolio-card"') == 4, "portfolio: four photograph cards")
+check("Print specifications" in portfolio_page
+      and "4:3" in portfolio_page
+      and "34 × 25.6 cm" in portfolio_page
+      and "51 × 38.4 cm" in portfolio_page
+      and "50 × 70 cm" in portfolio_page
+      and "68 × 51 cm" in portfolio_page
+      and "102 × 76 cm" in portfolio_page,
+      "portfolio: print specifications")
+check("© 2026 Neminee Steffensen ENK / Neminee. All rights reserved." in portfolio_page,
+      "portfolio: copyright footer")
+check("© 2026 Neminee" in portfolio_page, "portfolio: lightbox copyright credit")
+check("®" not in portfolio_page and "Patent Pending" not in portfolio_page,
+      "portfolio: no registered-mark or patent wording")
+check('rel="canonical" href="https://nextelite.no/portfolio/"' in portfolio_page,
+      "portfolio: canonical https://nextelite.no/portfolio/")
+check("aspect-ratio: 4 / 3" in portfolio_css, "portfolio: 4:3 image frames")
+check("Escape" in portfolio_js and "ArrowLeft" in portfolio_js and "ArrowRight" in portfolio_js,
+      "portfolio: lightbox keyboard navigation")
+check('data-lightbox-prev' in portfolio_page and 'data-lightbox-next' in portfolio_page
+      and 'data-lightbox-close' in portfolio_page,
+      "portfolio: Previous, Next, and Close controls")
+with open(os.path.join(ROOT, "portfolio", "portfolio.css"), "rb") as _portfolio_css_fh:
+    portfolio_css_hash = hashlib.sha256(_portfolio_css_fh.read()).hexdigest()[:8]
+check(f'href="portfolio.css?v={portfolio_css_hash}"' in portfolio_page,
+      f"portfolio: stylesheet cache-bust portfolio.css?v={portfolio_css_hash}")
+for piece in series["pieces"]:
+    check(piece["full"] in portfolio_page and piece["thumb"] in portfolio_page,
+          f"portfolio: image paths for {piece['number']}")
+    check(os.path.isfile(os.path.join(ROOT, "portfolio", piece["full"]))
+          and os.path.isfile(os.path.join(ROOT, "portfolio", piece["thumb"])),
+          f"portfolio: image files for {piece['number']}")
 
 # ── resultat ───────────────────────────────────
 

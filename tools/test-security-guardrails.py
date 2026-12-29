@@ -185,6 +185,13 @@ class GuardrailTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("PASS", result.stdout)
 
+    def test_valid_portfolio_image_passes(self) -> None:
+        self._write("portfolio/images/series-piece.jpg", b"\xff\xd8\xff" + b"\x00" * 128)
+        head = commit_all(self.repo, "portfolio image")
+        result = run_scan(self.repo, self.base, head)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("PASS", result.stdout)
+
     def test_public_site_email_is_allowed(self) -> None:
         self._write("boxing/contact.html", "Mail <a href='mailto:nemine@nextelite.no'>us</a>\n")
         head = commit_all(self.repo, "public email")
