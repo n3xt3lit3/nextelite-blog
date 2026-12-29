@@ -11,6 +11,8 @@ Sjekker (Krav 7 / dvl:// catch):
       (selv-canonical, BlogPosting på alle poster)
   (d) sitemap.xml komplett inkl. boxing/ og medlemskap/
   (e) feed.xml er well-formed XML med riktig antall items
+  (h) NextElite OG Share Card Rules: title, site_name, description,
+      1200×630 image, twitter card, and generator layout
 
 Exit 0 = alle PASS. Exit 1 = minst én FAIL.
 """
@@ -135,10 +137,12 @@ for relpath in [
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
     "img/xrp-playbook-tile.jpg", "img/share-cards/xrp-playbook-og.jpg",
+    "img/share-cards/home-og.jpg", "img/share-cards/links-og.jpg",
     "xrp-playbook/index.html", "xrp-playbook/xrp-playbook.css", "data/xrp-playbook.json",
+    "docs/OG-SHARE-CARD-RULES.md",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
-for d in ["img", "fonts", "share-cards"]:
+for d in ["img", "fonts", "img/share-cards"]:
     check(os.path.isdir(os.path.join(ROOT, d)), f"katalog: /{d}/")
 
 # ── (b) innholds-bevaring ──────────────────────
@@ -452,9 +456,14 @@ check('rel="canonical" href="https://nextelite.no/links/"' in links_page,
       "links: canonical https://nextelite.no/links/")
 check("<title>Nemine Steffensen — NextElite</title>" in links_page,
       "links: produksjonstittel")
-check('property="og:title"' in links_page and 'property="og:description"' in links_page
+check('property="og:title" content="Nemine Steffensen"' in links_page
+      and 'property="og:description"' not in links_page
+      and 'name="twitter:description"' not in links_page
       and 'property="og:url" content="https://nextelite.no/links/"' in links_page
-      and 'property="og:type" content="website"' in links_page,
+      and 'property="og:type" content="website"' in links_page
+      and 'property="og:site_name" content="NextElite"' in links_page
+      and 'property="og:image" content="https://nextelite.no/img/share-cards/links-og.jpg"' in links_page
+      and 'name="twitter:card" content="summary_large_image"' in links_page,
       "links: Open Graph metadata")
 header_html = ""
 header_match = re.search(r'<header class="ps-links-header">(.*?)</header>', links_page, flags=re.S)
@@ -641,7 +650,11 @@ check('rel="canonical" href="https://nextelite.no/xrp-playbook/"' in newsletter_
 check('property="og:image" content="https://nextelite.no/img/share-cards/xrp-playbook-og.jpg"' in newsletter_page
       and 'property="og:image:width" content="1200"' in newsletter_page
       and 'property="og:image:height" content="630"' in newsletter_page
-      and 'property="og:image:alt" content="xrp playbook"' in newsletter_page
+      and 'property="og:image:alt" content="Bodø harbour in winter light."' in newsletter_page
+      and 'property="og:title" content="xrp playbook"' in newsletter_page
+      and 'property="og:description"' not in newsletter_page
+      and 'name="twitter:description"' not in newsletter_page
+      and 'property="og:site_name" content="NextElite"' in newsletter_page
       and 'name="twitter:card" content="summary_large_image"' in newsletter_page
       and 'name="twitter:image" content="https://nextelite.no/img/share-cards/xrp-playbook-og.jpg"' in newsletter_page
       and os.path.exists(os.path.join(ROOT, "img/xrp-playbook-tile.jpg"))
@@ -867,6 +880,240 @@ check(".footer-legal-line" in blog_css
       "blog.css: to-linjers legal uten nowrap-pyramide")
 check(not os.path.exists(os.path.join(ROOT, "preview-styles", "footer-options.html")),
       "preview-styles/footer-options.html er slettet")
+
+# ── (h) NextElite OG Share Card Rules ──────────
+
+print("(h) NextElite OG Share Card Rules")
+
+OG_MAX_BYTES = 1048576
+OG_WIDTH = 1200
+OG_HEIGHT = 630
+HUB_PAGES = {"links/index.html", "xrp-playbook/index.html"}
+SKIP_HTML_DIRS = {".git", "templates", "tools", "content", "docs", "assets",
+                  "fonts", "data", "node_modules", "__pycache__"}
+META_RE = re.compile(
+    r'<meta\s+[^>]*(?:property|name)=["\']([^"\']+)["\'][^>]*content=["\']([^"\']*)["\']'
+    r'|<meta\s+[^>]*content=["\']([^"\']*)["\'][^>]*(?:property|name)=["\']([^"\']+)["\']',
+    re.I,
+)
+BANNED_OG_TITLE_RE = re.compile(r"—|--|\||nextelite", re.I)
+DAILY_PICKS_RE = re.compile(r"daily video picks", re.I)
+FONT_SIZE_RE = re.compile(r"font-size\s*:\s*(\d+(?:\.\d+)?)px", re.I)
+BAKED_URL_RE = re.compile(r"NEXTELITE\.NO/", re.I)
+SPLIT_BOX_RE = re.compile(
+    r"split[-_ ]?box|grid-template-columns\s*:\s*[^;]*\s+[^;]*|"
+    r"display\s*:\s*flex[^;]*;[^}]*justify-content\s*:\s*space-between",
+    re.I | re.S,
+)
+FRAME_BADGE_RE = re.compile(
+    r"\b(?:border(?:-radius)?|outline|box-shadow)\s*:|"
+    r"\bbadge\b|\bframe\b",
+    re.I,
+)
+
+
+def meta_map(html_text):
+    found = {}
+    for m in META_RE.finditer(html_text):
+        if m.group(1) is not None:
+            key, val = m.group(1), m.group(2)
+        else:
+            val, key = m.group(3), m.group(4)
+        found.setdefault(key.lower(), []).append(htmllib.unescape(val))
+    return found
+
+
+def first_meta(meta, key):
+    vals = meta.get(key.lower(), [])
+    return vals[0] if vals else None
+
+
+def normalize_og_text(value):
+    value = htmllib.unescape(value or "").lower()
+    value = re.sub(r"[^\w\s]", "", value, flags=re.UNICODE)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def jpeg_dimensions(data):
+    if len(data) < 4 or data[:2] != b"\xff\xd8":
+        return None
+    i = 2
+    while i < len(data) - 8:
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        i += 2
+        if marker in (0xD8, 0xD9) or marker == 0x01 or 0xD0 <= marker <= 0xD7:
+            continue
+        if i + 2 > len(data):
+            return None
+        seglen = int.from_bytes(data[i:i + 2], "big")
+        if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
+                      0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+            if i + 7 > len(data):
+                return None
+            height = int.from_bytes(data[i + 3:i + 5], "big")
+            width = int.from_bytes(data[i + 5:i + 7], "big")
+            return width, height
+        i += seglen
+    return None
+
+
+def png_dimensions(data):
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    if data[12:16] != b"IHDR":
+        return None
+    width = int.from_bytes(data[16:20], "big")
+    height = int.from_bytes(data[20:24], "big")
+    return width, height
+
+
+def image_dimensions(path):
+    with open(path, "rb") as fh:
+        data = fh.read()
+    lower = path.lower()
+    if lower.endswith(".png"):
+        return png_dimensions(data), "png", len(data)
+    if lower.endswith((".jpg", ".jpeg")):
+        return jpeg_dimensions(data), "jpeg", len(data)
+    return None, None, len(data)
+
+
+def resolve_og_image(page_rel, og_image):
+    if not og_image:
+        return None
+    if og_image.startswith(SITE + "/"):
+        rel = og_image[len(SITE) + 1:]
+    elif og_image.startswith("/"):
+        rel = og_image.lstrip("/")
+    elif og_image.startswith("http://") or og_image.startswith("https://"):
+        return None
+    else:
+        rel = os.path.normpath(os.path.join(os.path.dirname(page_rel), og_image))
+    full = os.path.join(ROOT, rel)
+    return full if os.path.isfile(full) else None
+
+
+def iter_public_html():
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_HTML_DIRS and not d.startswith(".")]
+        for name in filenames:
+            if not name.endswith(".html"):
+                continue
+            full = os.path.join(dirpath, name)
+            rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
+            yield rel, full
+
+
+def iter_og_generators():
+    patterns = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in {".git", "__pycache__", "node_modules"}]
+        for name in filenames:
+            rel = os.path.relpath(os.path.join(dirpath, name), ROOT).replace(os.sep, "/")
+            lower = rel.lower()
+            if any(token in lower for token in (
+                "share-card", "share_card", "og-card", "og_card", "og-share",
+            )) and lower.endswith((".html", ".css", ".py", ".js", ".svg")):
+                patterns.append(rel)
+            elif lower.startswith("share-cards/") and lower.endswith((".html", ".css", ".py", ".js")):
+                patterns.append(rel)
+    return patterns
+
+
+public_pages = list(iter_public_html())
+check(len(public_pages) >= 8, "og: fant offentlige HTML-sider",
+      f"{len(public_pages)} sider")
+
+# Phrase ban: built HTML, templates, generators, assets, and other source text.
+# docs/ and this checker may name the forbidden phrase while documenting the rule.
+phrase_hits = []
+for dirpath, dirnames, filenames in os.walk(ROOT):
+    dirnames[:] = [d for d in dirnames if d not in {".git", "__pycache__", "node_modules"}]
+    for name in filenames:
+        rel = os.path.relpath(os.path.join(dirpath, name), ROOT).replace(os.sep, "/")
+        if rel in {"tools/verify-build.py", "docs/OG-SHARE-CARD-RULES.md"}:
+            continue
+        if not name.endswith((".html", ".css", ".js", ".json", ".md", ".py", ".txt", ".xml", ".yml")):
+            continue
+        try:
+            text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        if DAILY_PICKS_RE.search(text):
+            phrase_hits.append(rel)
+check(not phrase_hits, 'og: "Daily video picks" er fjernet fra HTML, meta, generatorer og assets',
+      ", ".join(phrase_hits[:8]))
+
+for rel, full in public_pages:
+    html_text = open(full, encoding="utf-8").read()
+    meta = meta_map(html_text)
+    og_title = first_meta(meta, "og:title")
+    og_site = first_meta(meta, "og:site_name")
+    og_desc = first_meta(meta, "og:description")
+    tw_desc = first_meta(meta, "twitter:description")
+    og_image = first_meta(meta, "og:image")
+    og_w = first_meta(meta, "og:image:width")
+    og_h = first_meta(meta, "og:image:height")
+    tw_card = first_meta(meta, "twitter:card")
+
+    title_ok = bool(og_title) and not BANNED_OG_TITLE_RE.search(og_title)
+    check(title_ok, f"{rel}: og:title er ren sidetittel uten brand-suffiks",
+          og_title or "mangler og:title")
+    check(og_site == "NextElite", f"{rel}: og:site_name er NextElite",
+          og_site or "mangler og:site_name")
+
+    if rel in HUB_PAGES:
+        check(og_desc is None and tw_desc is None,
+              f"{rel}: hub omitter og:description og twitter:description")
+    else:
+        desc_ok = True
+        detail = ""
+        if og_desc and og_title:
+            nt, nd = normalize_og_text(og_title), normalize_og_text(og_desc)
+            if nt and nd and nt == nd:
+                desc_ok = False
+                detail = f"title={og_title!r} description={og_desc!r}"
+        check(desc_ok, f"{rel}: og:description gjentar ikke og:title", detail)
+
+    image_path = resolve_og_image(rel, og_image)
+    dims_ok = False
+    size_ok = False
+    type_ok = False
+    dim_detail = og_image or "mangler og:image"
+    if image_path:
+        dims, kind, size = image_dimensions(image_path)
+        type_ok = kind in {"jpeg", "png"}
+        size_ok = size < OG_MAX_BYTES
+        dims_ok = dims == (OG_WIDTH, OG_HEIGHT)
+        dim_detail = f"{os.path.relpath(image_path, ROOT)} {dims} {size}B {kind}"
+    check(bool(og_image) and image_path is not None and type_ok and dims_ok and size_ok,
+          f"{rel}: og:image er lokal 1200×630 JPG/PNG under 1 MB",
+          dim_detail)
+    check(og_w == "1200" and og_h == "630",
+          f"{rel}: og:image:width=1200 og og:image:height=630",
+          f"width={og_w} height={og_h}")
+    check(tw_card == "summary_large_image",
+          f"{rel}: twitter:card er summary_large_image",
+          tw_card or "mangler twitter:card")
+
+generators = iter_og_generators()
+if not generators:
+    check(True, "og: ingen gjenværende split-box OG-generatorer")
+else:
+    for rel in generators:
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        small = [m.group(0) for m in FONT_SIZE_RE.finditer(text) if float(m.group(1)) < 48]
+        check(not SPLIT_BOX_RE.search(text),
+              f"{rel}: OG-generator uten split-box layout")
+        check(not FRAME_BADGE_RE.search(text),
+              f"{rel}: OG-generator uten frames/borders/badges")
+        check(not small, f"{rel}: OG-generator uten tekst under 48px",
+              ", ".join(small[:6]))
+        check(not BAKED_URL_RE.search(text),
+              f"{rel}: OG-generator uten baked-in NEXTELITE.NO/-URL")
 
 # ── resultat ───────────────────────────────────
 

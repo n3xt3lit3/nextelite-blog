@@ -11,10 +11,10 @@ date_label_en: April 2026
 nav_date_label_no: April 2026
 nav_date_label_en: April 2026
 description: Forrige uke sa jeg at brettet funka og at stacken ikke var ferdig. Nå kom den store.
-og_image: img/share-cards/pakken-kom-og.png
+og_image: img/share-cards/pakken-kom-og.jpg
 og_image_width: 1200
 og_image_height: 630
-og_image_alt: pakken kom.
+og_image_alt: Meg og Blue i gresset etter morgenrutinen.
 section: Protocol
 footer_label: uke 1 / 2026
 affiliate: true

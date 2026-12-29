@@ -11,7 +11,10 @@ date_label_en: 21 February 2026
 nav_date_label_no: April 2026
 nav_date_label_en: April 2026
 description: Jeg gikk fra hjerneskade til boksekamp. Arctic Boxing, Bodø Spektrum, 21. februar 2026. Min første kamp. Ikke planlagt. Bare nordlenning-logikk.
-og_image: img/boxing-bodo-ring-purple.jpg
+og_image: img/share-cards/forste-kamp-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: Tom ring i Bodø Spektrum. Lilla lys.
 section: Boxing
 keywords: boksing, første kamp, arctic boxing, bodø, nextelite, norway
 footer_label: april 2026
