@@ -29,7 +29,7 @@
 }
 
 .nl-intro h1 {
-  margin: 0 0 4px;
+  margin: 0 0 8px;
   font-family: var(--display-heavy);
   font-size: 32px;
   font-weight: 400;
@@ -37,13 +37,6 @@
   line-height: 0.95;
   text-transform: lowercase;
   color: var(--heading-color);
-}
-
-.nl-intro p {
-  margin: 0;
-  color: var(--text);
-  font-size: 15px;
-  line-height: 1.4;
 }
 
 .nl-cross {

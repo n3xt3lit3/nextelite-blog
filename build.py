@@ -1066,7 +1066,7 @@ def newsletter_video_card(video):
 def newsletter_days_html(days):
     sections = []
     for day in days:
-        heading = format_newsletter_date(day["iso"])
+        heading = "UPDATED " + format_newsletter_date(day["iso"])
         cards = "\n".join(newsletter_video_card(video) for video in day["videos"])
         sections.append(
             f'      <section class="nl-day">\n'

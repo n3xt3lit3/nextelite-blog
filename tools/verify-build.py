@@ -590,14 +590,15 @@ check(newsletter_dates == sorted(newsletter_dates, reverse=True),
       "xrp playbook: datoer står nyeste først")
 check("<title>xrp playbook — nextelite</title>" in newsletter_page
       and ">xrp playbook</h1>" in newsletter_page
-      and "Here are a few videos for today." in newsletter_page
+      and "Here are a few videos for today." not in newsletter_page
       and "Newsletter" not in newsletter_page
       and "the playbook" not in newsletter_page
       and "/newsletter/" not in newsletter_page
       and "nextelite.no/playbook/" not in newsletter_page,
       "xrp playbook: tittel og undertittel")
-check("29 December 2026" in newsletter_page,
-      "newsletter: 29 December 2026")
+check('class="nl-day-heading">UPDATED 29 December 2026</h2>' in newsletter_page
+      and 'class="nl-day-heading">29 December 2026</h2>' not in newsletter_page,
+      "newsletter: UPDATED 29 December 2026")
 check("SOMETHING BIG IS HAPPENING! IS XRP READY?!" in newsletter_page,
       "newsletter: SOMETHING BIG IS HAPPENING! IS XRP READY?!")
 check("Austin Hilton" in newsletter_page,
