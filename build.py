@@ -1124,7 +1124,7 @@ def newsletter_apex_card_html():
         'title="Apex Crypto livestream" allow="encrypted-media; picture-in-picture; fullscreen" '
         'referrerpolicy="strict-origin-when-cross-origin" loading="lazy" playsinline="1"></iframe>\n'
         '    </div>\n'
-        '    <p class="apex-video-caption"><span class="l-no">dokumentasjon. fasiten din.</span>'
+        '    <p class="apex-video-caption"><span class="l-no" lang="en">documentation. your cheat sheet.</span>'
         '<span class="l-en" lang="en">documentation. your cheat sheet.</span></p>\n'
         '    <a class="affiliate-feature-link" href="https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589" '
         'target="_blank" rel="noopener sponsored" data-umami-event="playbook-apex">'

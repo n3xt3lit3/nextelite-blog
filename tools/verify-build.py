@@ -687,7 +687,7 @@ check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and "Join APEX on Skool ↗" not in newsletter_page
       and "Bli med i APEX på Skool ↗" not in newsletter_page
       and "documentation. your cheat sheet." in newsletter_page
-      and "dokumentasjon. fasiten din." in newsletter_page
+      and "dokumentasjon. fasiten din." not in newsletter_page
       and "documentation. your homework." not in newsletter_page
       and "dokumentasjon. leksa di." not in newsletter_page
       and "documentation. do your homework." not in newsletter_page
@@ -762,9 +762,9 @@ check('href="https://tangem.com/invite/BHDC5D"' in newsletter_page
       and 'data-umami-event="playbook-tangem"' in newsletter_page
       and 'data-umami-event="playbook-nexo"' in newsletter_page
       and "copy my homework" in newsletter_page
-      and "kopier leksa mi" in newsletter_page
+      and "kopier leksa mi" not in newsletter_page
       and "I did the research so you don't have to, including APEX for the documentation everyone should have before investing. Not sponsored, only what I use, and yes, affiliate links should pay the bills. Not financial advice." in newsletter_page
-      and "Jeg gjorde researchen så du slipper, inkludert APEX for dokumentasjonen alle bør ha før de investerer. Ikke sponset, kun ting jeg bruker selv, og ja, annonselenker burde betale regningene. Ikke økonomisk rådgivning." in newsletter_page
+      and "Jeg gjorde researchen så du slipper, inkludert APEX for dokumentasjonen alle bør ha før de investerer. Ikke sponset, kun ting jeg bruker selv, og ja, annonselenker burde betale regningene. Ikke økonomisk rådgivning." not in newsletter_page
       and "Affiliate links (APEX, Tangem, Nexo). Not financial advice." not in newsletter_page
       and "Contains affiliate links." not in newsletter_page
       and "grid-template-columns: 1fr 1fr" in newsletter_css

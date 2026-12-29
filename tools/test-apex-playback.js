@@ -176,7 +176,11 @@ test('the playbook Apex card stays open with a lazy native embed and no close co
   assert.doesNotMatch(playbook, /Lukk ×/);
   assert.doesNotMatch(playbook, /id="apex-details" hidden/);
   assert.match(playbook, /documentation\. your cheat sheet\./);
-  assert.match(playbook, /dokumentasjon\. fasiten din\./);
+  assert.doesNotMatch(playbook, /dokumentasjon\. fasiten din\./);
+  assert.match(playbook, /copy my homework/);
+  assert.doesNotMatch(playbook, /kopier leksa mi/);
+  assert.match(playbook, /I did the research so you don't have to/);
+  assert.doesNotMatch(playbook, /Jeg gjorde researchen/);
   assert.match(playbook, /rel="noopener sponsored" data-umami-event="playbook-apex"/);
   assert.match(playbook, /<span class="l-en" lang="en">Skool ↗<\/span>/);
 });
