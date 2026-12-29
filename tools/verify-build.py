@@ -425,7 +425,7 @@ check("All previews" not in links_page, "links: ingen All previews-knapp")
 check("preview-styles" not in links_page and "preview-styles" not in links_css,
       "links: ingen preview-styles-referanser")
 img_tags = re.findall(r"<img\b[^>]*>", links_page, flags=re.I)
-check(len(img_tags) == 3, "links: tre img-tag (profilavatar, nextelite.no-foto og xrp playbook-miniatyr)",
+check(len(img_tags) == 4, "links: fire img-tag (profilavatar, nextelite.no-foto, week 1 og xrp playbook)",
       f"fant {len(img_tags)}")
 check(any("links-avatar." in tag and 'alt="Nemine Steffensen"' in tag
           for tag in img_tags),
@@ -436,12 +436,14 @@ check(any('src="../img/xrp-playbook-tile.jpg"' in tag
           and 'height="512"' in tag
           for tag in img_tags),
       "links: xrp playbook-kort bruker xrp-playbook-tile.jpg")
+check(any('src="../img/baklengs-spotify-week1.jpg"' in tag for tag in img_tags),
+      "links: week 1-kort bruker baklengs-spotify-week1.jpg")
 card_html = "".join(re.findall(r'<a class="ps-link-card[^"]*".*?</a>', links_page, flags=re.S))
 check('class="ps-link-card ps-link-card--blog"' in links_page
       and 'src="../img/baklengs-nyksund.jpg"' in card_html
       and "ps-blog-arrow" in card_html,
       "links: nextelite.no bruker Alt 5 foto-kort")
-check(card_html.count('class="ps-tile') == 7 and card_html.count("<svg") == 6,
+check(card_html.count('class="ps-tile') == 6 and card_html.count("<svg") == 6,
       "links: øvrige lenkekort bruker ikon-tiles og inline SVG")
 check("linktree" not in links_page.lower(), "links: ingen Linktree-branding")
 check("grok" not in links_page.lower() and "grok bot" not in links_page.lower(),
@@ -522,20 +524,31 @@ check(links_page.count("data-umami-event=") == 10, "links: 10 Umami-klikk-events
 check(card_html.count("<svg") == 6,
       "links: inline SVG-ikoner på APEX, YouTube, X, Instagram, TikTok, Facebook")
 check('href="https://nextelite.no/xrp-playbook/"' in links_page
-      and ">xrp playbook</strong>" in links_page
-      and "Daily video picks" in links_page
+      and 'class="promo-word">xrp playbook</span>' in links_page
+      and 'class="promo-pill">crypto</span>' in links_page
+      and 'class="promo-word">Week 1</span>' in links_page
+      and 'class="promo-pill">spotify</span>' in links_page
+      and 'href="https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL"' in links_page
+      and 'src="../img/baklengs-spotify-week1.jpg"' in links_page
       and 'src="../img/xrp-playbook-tile.jpg"' in links_page
+      and 'class="links-bento-rail"' in links_page
+      and "Daily video picks" not in links_page
       and "object-fit: cover" in links_css
       and "border-left" not in links_css,
       "links: xrp playbook-kort peker på /xrp-playbook/")
-links_playbook_pos = links_page.find('data-umami-event="links-xrp-playbook"')
+links_blog_pos = links_page.find('data-umami-event="links-blog"')
 links_apex_pos = links_page.find('data-umami-event="links-apex"')
-check(0 <= links_playbook_pos < links_apex_pos
+links_facebook_pos = links_page.find('data-umami-event="links-facebook"')
+links_playbook_pos = links_page.find('data-umami-event="links-xrp-playbook"')
+links_rail_pos = links_page.find('class="links-bento-rail"')
+check(0 <= links_blog_pos < links_apex_pos < links_facebook_pos < links_rail_pos < links_playbook_pos
+      and links_page.count('data-umami-event="links-xrp-playbook"') == 1
       and 'rel="noopener sponsored"' in links_page[links_apex_pos - 220:links_apex_pos + 80]
       and "Crypto community · Annonselenke" in links_page
       and "tangem.com" not in links_page
-      and "nexo.com" not in links_page,
-      "links: xrp playbook over APEX med annonselenke, uten Tangem/Nexo")
+      and "nexo.com" not in links_page
+      and links_page.find('class="promo-word">Week 1</span>') < links_page.find('class="promo-word">xrp playbook</span>'),
+      "links: twin week 1 og xrp playbook under Facebook, APEX med annonselenke, uten Tangem/Nexo")
 check("M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" in links_page,
       "links: offisiell X-logo path")
 check('fill="var(--ps-icon-skool-s, #1b36a8)"' in links_page
@@ -746,7 +759,8 @@ check('href="https://nextelite.no/"' in links_page
       and "Newsletter" not in links_page
       and "the playbook" not in links_page
       and "/newsletter/" not in links_page
-      and "nextelite.no/playbook/" not in links_page,
+      and "nextelite.no/playbook/" not in links_page
+      and "Daily video picks" not in links_page,
       "links: lenker til / og /xrp-playbook/")
 check(('href="/"' in newsletter_page)
       and ('href="../links/"' in newsletter_page)
