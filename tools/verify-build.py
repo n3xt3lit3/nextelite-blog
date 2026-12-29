@@ -678,8 +678,10 @@ check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and '<span class="l-en" lang="en">Skool ↗</span>' in newsletter_page
       and "Join APEX on Skool ↗" not in newsletter_page
       and "Bli med i APEX på Skool ↗" not in newsletter_page
-      and "documentation. do your homework." in newsletter_page
-      and "dokumentasjon. gjør leksa di." in newsletter_page
+      and "documentation. your homework." in newsletter_page
+      and "dokumentasjon. leksa di." in newsletter_page
+      and "documentation. do your homework." not in newsletter_page
+      and "dokumentasjon. gjør leksa di." not in newsletter_page
       and "I follow APEX for documentation." not in newsletter_page
       and "Jeg følger APEX for dokumentasjon." not in newsletter_page
       and "Avspillingen startet ikke" not in newsletter_page

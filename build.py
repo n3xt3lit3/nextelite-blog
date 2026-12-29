@@ -1122,8 +1122,8 @@ def newsletter_apex_card_html():
     card = card.replace(
         '<span class="l-no">NextElite-protokollen er expensive enough. Jeg trenger ikke dårlige kryptotips i tillegg. Derfor følger jeg med her.</span>'
         '<span class="l-en" lang="en">The NextElite protocol is expensive enough. I don’t need bad crypto tips on top of that. That’s why I follow along here.</span>',
-        '<span class="l-no">dokumentasjon. gjør leksa di.</span>'
-        '<span class="l-en" lang="en">documentation. do your homework.</span>',
+        '<span class="l-no">dokumentasjon. leksa di.</span>'
+        '<span class="l-en" lang="en">documentation. your homework.</span>',
     )
     card = card.replace(
         '<span class="l-no">Bli med i communityet på Skool ↗ <em>(annonselenke)</em></span>'
