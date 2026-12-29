@@ -135,6 +135,8 @@ for relpath in [
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
     "img/xrp-playbook-tile.jpg", "img/share-cards/xrp-playbook-og.jpg",
+    "img/share-cards/links-og.jpg", "favicon.ico", "img/favicon.svg",
+    "img/favicon-32.png", "img/apple-touch-icon.png",
     "xrp-playbook/index.html", "xrp-playbook/xrp-playbook.css", "data/xrp-playbook.json",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
@@ -368,6 +370,14 @@ for slug in ["forste-kamp", "pakken-kom", "fotball"]:
 idx = PAGES["index"]
 check(head_meta(idx, r'<link rel="canonical" href="([^"]+)"') == f"{SITE}/",
       "forside: canonical https://nextelite.no/")
+check(head_meta(idx, r'<meta property="og:url" content="([^"]+)"') == f"{SITE}/",
+      "forside: og:url https://nextelite.no/")
+check("<title>nextelite | blog by nemine steffensen</title>" in idx
+      and 'property="og:title" content="nextelite | blog by nemine steffensen"' in idx
+      and 'name="twitter:title" content="nextelite | blog by nemine steffensen"' in idx
+      and "Vesterålen" in idx
+      and "vesteralen" not in idx,
+      "forside: title/OG/Twitter matcher forsiden og Vesterålen")
 idx_types = [json.loads(m.group(1)).get("@type") for m in re.finditer(
     r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', idx, re.S)]
 check("Blog" in idx_types, "forside: JSON-LD Blog", f"fant {idx_types}")
@@ -385,6 +395,7 @@ for required in [
     f"{SITE}/", f"{SITE}/forste-kamp", f"{SITE}/pakken-kom", f"{SITE}/fotball",
     f"{SITE}/arkiv/", f"{SITE}/arkiv/2026",
     f"{SITE}/boxing/", f"{SITE}/medlemskap/",
+    f"{SITE}/links/", f"{SITE}/xrp-playbook/",
 ]:
     check(required in locs, f"sitemap: {required}")
 
@@ -450,11 +461,15 @@ check("grok" not in links_page.lower() and "grok bot" not in links_page.lower(),
       "links: ingen Grok-ord")
 check('rel="canonical" href="https://nextelite.no/links/"' in links_page,
       "links: canonical https://nextelite.no/links/")
-check("<title>Nemine Steffensen — NextElite</title>" in links_page,
+check("<title>Nemine Steffensen | NextElite</title>" in links_page,
       "links: produksjonstittel")
-check('property="og:title"' in links_page and 'property="og:description"' in links_page
+check('property="og:title" content="Nemine Steffensen | NextElite"' in links_page
+      and 'property="og:description"' in links_page
       and 'property="og:url" content="https://nextelite.no/links/"' in links_page
-      and 'property="og:type" content="website"' in links_page,
+      and 'property="og:type" content="website"' in links_page
+      and 'property="og:image" content="https://nextelite.no/img/share-cards/links-og.jpg"' in links_page
+      and 'name="twitter:card" content="summary_large_image"' in links_page
+      and 'name="twitter:image" content="https://nextelite.no/img/share-cards/links-og.jpg"' in links_page,
       "links: Open Graph metadata")
 header_html = ""
 header_match = re.search(r'<header class="ps-links-header">(.*?)</header>', links_page, flags=re.S)
@@ -469,7 +484,8 @@ check('class="ps-handle"' not in header_html
       and "NextElite" not in header_html
       and "nextelite" not in header_html.lower(),
       "links: ingen handle-linje eller NextElite i synlig toppheader")
-check('<p class="ps-bio">fra Vesterålen &lt;33</p>' in links_page
+check("fra Vesterålen &lt;33" in links_page
+      and "from Vesterålen &lt;33" in links_page
       and "Blogger fra Vesterålen og Lofoten." not in header_html,
       "links: bio er fra Vesterålen &lt;33")
 check("https://umami-alpha-gilt.vercel.app/script.js" in links_page
@@ -520,7 +536,18 @@ for href, event, label in required_links:
     check(f'href="{href}"' in links_page and f'data-umami-event="{event}"' in links_page
           and label in links_page,
           f"links: {event} → {href}")
-check(links_page.count("data-umami-event=") == 10, "links: 10 Umami-klikk-events")
+check(links_page.count("data-umami-event=") == 18, "links: 18 Umami-klikk-events")
+check('data-umami-event="links-spotify"' in links_page
+      and 'data-umami-event="links-footer-apex"' in links_page
+      and 'data-umami-event="links-footer-x"' in links_page
+      and 'data-lang-btn="no"' in links_page
+      and 'data-lang-btn="en"' in links_page
+      and "© 2026 Neminee Steffensen ENK / NextElite" in links_page
+      and "Alle rettigheter forbeholdt." in links_page
+      and "All rights reserved." in links_page
+      and "®" not in links_page
+      and "Patent Pending" not in links_page,
+      "links: NO/EN, copyright-footer og umami")
 check(card_html.count("<svg") == 6,
       "links: inline SVG-ikoner på APEX, YouTube, X, Instagram, TikTok, Facebook")
 check('href="https://nextelite.no/xrp-playbook/"' in links_page
@@ -588,7 +615,8 @@ check(isinstance(newsletter_days, list) and newsletter_days,
 newsletter_dates = [day.get("date") for day in newsletter_days]
 check(newsletter_dates == sorted(newsletter_dates, reverse=True),
       "xrp playbook: datoer står nyeste først")
-check("<title>xrp playbook — nextelite</title>" in newsletter_page
+check("<title>xrp playbook | nextelite</title>" in newsletter_page
+      and 'content="Daily XRP videos and links collected by Nemine."' in newsletter_page
       and ">xrp playbook</h1>" in newsletter_page
       and "Here are a few videos for today." not in newsletter_page
       and "Newsletter" not in newsletter_page
@@ -622,9 +650,11 @@ check(newsletter_page.count('class="nl-bento-card"') >= 2
       and newsletter_page.count('class="nl-arrow"') >= 2
       and "↗" in newsletter_page,
       "newsletter: to klikkbare bento-videokort med ↗")
-check('src="https://i.ytimg.com/vi/g-eBE_sNJ30/' in newsletter_page
-      and 'src="https://i.ytimg.com/vi/7Hc1I1k0ZOk/' in newsletter_page
-      and newsletter_page.count('<img class="nl-thumb"') >= 2,
+check('src="https://i.ytimg.com/vi/g-eBE_sNJ30/mqdefault.jpg"' in newsletter_page
+      and 'src="https://i.ytimg.com/vi/7Hc1I1k0ZOk/mqdefault.jpg"' in newsletter_page
+      and 'width="320" height="180"' in newsletter_page
+      and newsletter_page.count('<img class="nl-thumb"') >= 2
+      and "maxresdefault.jpg" not in newsletter_page,
       "newsletter: hvert videokort har YouTube-miniatyr fra i.ytimg.com")
 check("Austin Hilton · @AustinHilton" in newsletter_page
       and "Crypto Sensei · @CryptoSenseii" in newsletter_page,
@@ -729,6 +759,9 @@ check("width: 204px" in newsletter_css
       and "affiliate-feature-name {\n  font-size: 36px;" not in newsletter_css
       and "affiliate-feature-name {\n    font-size: 32px;" not in newsletter_css,
       "xrp playbook: week 1 matcher compact bento-proporsjoner fra / og /links/")
+check("@media (min-width: 769px)" in newsletter_css
+      and ".nl-cross {\n    display: none;" in newsletter_css,
+      "xrp playbook: .nl-cross skjules på desktop")
 check("border-left" not in newsletter_css,
       "newsletter: ingen farget venstrekant på kort")
 with open(os.path.join(ROOT, "xrp-playbook", "xrp-playbook.css"), "rb") as _newsletter_css_fh:
@@ -819,7 +852,16 @@ check('data-umami-event="home-xrp-playbook"' in home_page
       and 'data-umami-event="links-apex"' in links_page
       and 'data-umami-event="playbook-apex"' in newsletter_page
       and 'data-umami-event="playbook-tangem"' in newsletter_page
-      and 'data-umami-event="playbook-nexo"' in newsletter_page,
+      and 'data-umami-event="playbook-nexo"' in newsletter_page
+      and 'data-umami-event="home-spotify"' in home_page
+      and 'data-umami-event="home-whoop"' in home_page
+      and 'data-umami-event="home-iherb"' in home_page
+      and 'data-umami-event="home-next-post"' in home_page
+      and 'data-umami-event="home-footer-apex"' in home_page
+      and 'data-umami-event="playbook-spotify"' in newsletter_page
+      and 'data-umami-event="playbook-video-1"' in newsletter_page
+      and 'data-umami-event="playbook-footer-apex"' in newsletter_page
+      and 'rel="noopener sponsored"' in home_page,
       "umami: home-xrp-playbook, links-xrp-playbook, links-apex, playbook-apex, playbook-tangem, playbook-nexo")
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────

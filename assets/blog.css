@@ -756,6 +756,25 @@ footer.footer-magazine {
    FADE-IN ANIMATIONS
    ═══════════════════════════════════════ */
 
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 200;
+  background: var(--heading-color);
+  color: var(--bg);
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
 .fade-in {
   opacity: 0;
   transform: translateY(20px);
@@ -914,6 +933,52 @@ footer.footer-magazine {
   .nav-logo {
     padding: 0;
     font-size: 16px;
+  }
+
+  body.home-page nav {
+    justify-content: flex-start;
+    gap: 10px;
+    padding-left: 12px;
+    padding-right: 108px;
+  }
+
+  body.home-page .nav-left {
+    display: flex;
+    flex: 0 1 auto;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  body.home-page .nav-link--archive {
+    display: none;
+  }
+
+  body.home-page .nav-link {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding: 10px 2px;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  body.home-page .nav-link[href="xrp-playbook/"] {
+    font-size: 0;
+    letter-spacing: 0;
+  }
+
+  body.home-page .nav-link[href="xrp-playbook/"]::after {
+    content: "playbook";
+    font-family: var(--heading);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  body.home-page .nav-logo {
+    margin-left: auto;
+    padding: 0 8px;
+    font-size: 15px;
   }
 
   footer,

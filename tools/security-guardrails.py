@@ -33,6 +33,7 @@ MAX_BINARY_BYTES = 5 * 1024 * 1024
 MAX_NEW_IMAGES = 15
 
 APPROVED_IMAGE_PREFIXES = ("img/", "boxing/img/")
+APPROVED_ROOT_IMAGES = {"favicon.ico"}
 
 IMAGE_EXTENSIONS = {
     ".png",
@@ -270,6 +271,8 @@ def is_blocked_filename(path: str) -> str | None:
 
 def is_approved_image_path(path: str) -> bool:
     rel = posix(path)
+    if rel in APPROVED_ROOT_IMAGES:
+        return True
     return any(rel.startswith(prefix) for prefix in APPROVED_IMAGE_PREFIXES)
 
 
