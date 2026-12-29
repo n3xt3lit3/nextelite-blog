@@ -1,0 +1,34 @@
+# Vercel CLI merges this default list with .vercelignore. The build-utils
+# filter applies .vercelignore alone. Repeat the defaults so either path
+# keeps today's unpublished files unpublished, then omit docs/.
+# Defaults: https://vercel.com/docs/builds/build-features#ignored-files-and-folders
+.hg
+.git
+.gitmodules
+.svn
+.cache
+.next
+.now
+.vercel
+.npmignore
+.dockerignore
+.gitignore
+.*.swp
+.DS_Store
+.wafpicke-*
+.lock-wscript
+.env.local
+.env.*.local
+.venv
+.yarn/cache
+.pnp*
+npm-debug.log
+config.gypi
+node_modules
+__pycache__
+venv
+CVS
+
+/docs
+/_config.yml
+/.vercelignore
