@@ -33,6 +33,22 @@ body.xrp-playbook-page {
   margin: 0 0 16px;
 }
 
+/* Main photo: same column width and uncropped natural frame as blog
+   article images. Landscape 1200×630 keeps the full meme visible. */
+.nl-hero {
+  margin: 0 0 16px;
+}
+
+.nl-hero img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
 .nl-intro h1 {
   margin: 0 0 8px;
   font-family: var(--display-heavy);
