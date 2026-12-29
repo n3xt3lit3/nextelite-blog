@@ -619,9 +619,11 @@ check(newsletter_page.count('target="_blank"') >= 2
       and newsletter_page.count('rel="noopener noreferrer"') >= 2,
       "newsletter: videokort åpner i ny fane med noopener noreferrer")
 check(newsletter_page.count('class="nl-bento-card"') >= 2
-      and newsletter_page.count('class="nl-arrow"') >= 2
-      and "↗" in newsletter_page,
-      "newsletter: to klikkbare bento-videokort med ↗")
+      and newsletter_page.count('class="nl-play"') >= 2
+      and newsletter_page.count('class="nl-chevron"') >= 2
+      and "↗" not in newsletter_page
+      and 'class="nl-arrow"' not in newsletter_page,
+      "newsletter: to klikkbare bento-videokort med play-affordance")
 check('src="https://i.ytimg.com/vi/g-eBE_sNJ30/' in newsletter_page
       and 'src="https://i.ytimg.com/vi/7Hc1I1k0ZOk/' in newsletter_page
       and newsletter_page.count('<img class="nl-thumb"') >= 2,
@@ -687,8 +689,9 @@ check('class="affiliate-feature-name">Apex</span>' in newsletter_page
       and 'aria-label="APEX on Skool"' in newsletter_page
       and 'rel="noopener sponsored"' in newsletter_page
       and 'target="_blank"' in newsletter_page
-      and '<span class="l-no">Skool ↗</span>' in newsletter_page
-      and '<span class="l-en" lang="en">Skool ↗</span>' in newsletter_page
+      and '<span class="l-no">Skool</span>' in newsletter_page
+      and '<span class="l-en" lang="en">Skool</span>' in newsletter_page
+      and "Skool ↗" not in newsletter_page
       and "Join APEX on Skool ↗" not in newsletter_page
       and "Bli med i APEX på Skool ↗" not in newsletter_page
       and "documentation. your cheat sheet." in newsletter_page
