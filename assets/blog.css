@@ -1886,7 +1886,8 @@ body.editorial-layout .home-bento-rail .promo-top {
   margin-bottom: 0;
 }
 body.editorial-layout .home-bento-rail .promo-word,
-body.editorial-layout .home-bento-rail .sidebar-promo--playbook .promo-word {
+body.editorial-layout .home-bento-rail .sidebar-promo--playbook .promo-word,
+body.editorial-layout .home-bento-rail .sidebar-promo--blog .promo-word {
   max-width: 100%;
   min-height: 0;
   font-size: 0.9375rem;
@@ -1924,7 +1925,8 @@ body.editorial-layout .home-bento-rail .promo-img {
     border-radius: 20px;
   }
   body.editorial-layout .home-bento-rail .promo-word,
-  body.editorial-layout .home-bento-rail .sidebar-promo--playbook .promo-word {
+  body.editorial-layout .home-bento-rail .sidebar-promo--playbook .promo-word,
+  body.editorial-layout .home-bento-rail .sidebar-promo--blog .promo-word {
     font-size: 1.0625rem;
     line-height: 1.15;
     margin: 0 0 6px;

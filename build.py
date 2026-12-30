@@ -876,6 +876,36 @@ def sidebar_playlist_html(post):
 </aside>"""
 
 
+def sidebar_playbook_html(root="", umami_event="post-xrp-playbook"):
+    """Twin bento tile for /xrp-playbook/, matching / and /links/."""
+    image = f"{root}img/xrp-playbook-tile.jpg"
+    return f"""<aside class="sidebar-promo sidebar-promo--playbook" aria-label="xrp playbook">
+  <a class="home-playbook-card" href="/xrp-playbook/" data-umami-event="{attr(umami_event)}">
+    <div class="promo-top">
+      <span class="promo-word">xrp playbook</span>
+      <span class="promo-pill">crypto</span>
+    </div>
+    <img class="promo-img" src="{attr(image)}" alt="xrp playbook" width="630" height="630">
+  </a>
+</aside>"""
+
+
+def sidebar_blog_html(root="", umami_event="playbook-blog"):
+    """Twin bento tile for the blog home, using the Nyksund square crop."""
+    image = f"{root}img/blog-tile.jpg"
+    word = bi_text("blogg", "blog")
+    pill = bi_text("blogg", "blog")
+    return f"""<aside class="sidebar-promo sidebar-promo--blog" aria-label="blogg">
+  <a class="home-blog-card" href="/" data-umami-event="{attr(umami_event)}">
+    <div class="promo-top">
+      <span class="promo-word">{word}</span>
+      <span class="promo-pill">{pill}</span>
+    </div>
+    <img class="promo-img" src="{attr(image)}" alt="" width="630" height="630">
+  </a>
+</aside>"""
+
+
 def build_post_page(post, other, tpl, latest):
     variant = post.get("variant", "index")
     if variant == "vega":
@@ -905,7 +935,7 @@ def build_post_page(post, other, tpl, latest):
         "{{CONTENT}}": content,
         "{{APEX_CARD}}": read_template("apex-card.html"),
         "{{FOOTER_LABEL}}": attr(post.get("footer_label", SITE_FOOTER_LABEL)),
-        "{{SIDEBAR_PLAYLIST}}": sidebar_playlist_html(post),
+        "{{SIDEBAR_PLAYLIST}}": sidebar_playlist_html(post) + "\n" + sidebar_playbook_html(),
         "{{MARQUEE}}": marquee_html(latest),
     }
     for k, v in repl.items():
@@ -1294,7 +1324,7 @@ def build_xrp_playbook_page(posts):
         "{{MARQUEE}}": marquee_html(latest, root="../"),
         "{{NAV}}": newsletter_nav_html(),
         "{{APEX_CARD}}": newsletter_apex_card_html(),
-        "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html(),
+        "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html() + "\n" + sidebar_blog_html("../"),
         "{{FOOTER}}": newsletter_footer_html(),
     }
     out = tpl

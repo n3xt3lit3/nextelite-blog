@@ -135,7 +135,7 @@ for relpath in [
     "arkiv/index.html", "arkiv/2026.html",
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
-    "img/xrp-playbook-tile.jpg", "img/xrp-playbook-hero.jpg", "img/share-cards/xrp-playbook-og.jpg",
+    "img/xrp-playbook-tile.jpg", "img/blog-tile.jpg", "img/xrp-playbook-hero.jpg", "img/share-cards/xrp-playbook-og.jpg",
     "img/x-article-behavior-science.jpg", "img/x-article-meme-edition.jpg",
     "xrp-playbook/index.html", "xrp-playbook/xrp-playbook.css", "data/xrp-playbook.json",
 ]:
@@ -741,10 +741,17 @@ check('class="promo-word">Week 1</span>' in newsletter_page
       and 'class="promo-pill">spotify</span>' in newsletter_page
       and "https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL" in newsletter_page
       and 'src="../img/baklengs-spotify-week1.jpg"' in newsletter_page
-      and 'class="promo-rail home-bento-rail"' in newsletter_page,
-      "newsletter: week 1 spotify-kort")
-check("width: 204px" in newsletter_css
-      and "width: 153px" in newsletter_css
+      and 'class="promo-rail home-bento-rail"' in newsletter_page
+      and 'href="/"' in newsletter_page
+      and 'src="../img/blog-tile.jpg"' in newsletter_page
+      and 'data-umami-event="playbook-blog"' in newsletter_page
+      and 'class="l-no">blogg</span>' in newsletter_page
+      and 'class="l-en">blog</span>' in newsletter_page
+      and newsletter_page.find('class="promo-word">Week 1</span>') < newsletter_page.find('src="../img/blog-tile.jpg"'),
+      "newsletter: week 1 og blog i samme bento-rad")
+check("grid-template-columns: repeat(2, minmax(0, 1fr))" in newsletter_css
+      and "max-width: 316px" in newsletter_css
+      and "max-width: 420px" in newsletter_css
       and "padding: 12px" in newsletter_css
       and "padding: 10px" in newsletter_css
       and "border-radius: 20px" in newsletter_css
@@ -760,9 +767,11 @@ check("width: 204px" in newsletter_css
       and "aspect-ratio: 1 / 1" in newsletter_css
       and "border-radius: 8px" in newsletter_css
       and "height: 84px" not in newsletter_css
+      and "width: 204px" not in newsletter_css
+      and "width: 153px" not in newsletter_css
       and "affiliate-feature-name {\n  font-size: 36px;" not in newsletter_css
       and "affiliate-feature-name {\n    font-size: 32px;" not in newsletter_css,
-      "xrp playbook: week 1 matcher compact bento-proporsjoner fra / og /links/")
+      "xrp playbook: week 1 og blog matcher compact bento-proporsjoner fra / og /links/")
 check("border-left" not in newsletter_css,
       "newsletter: ingen farget venstrekant på kort")
 with open(os.path.join(ROOT, "xrp-playbook", "xrp-playbook.css"), "rb") as _newsletter_css_fh:
@@ -859,6 +868,23 @@ for article_img in ("img/x-article-behavior-science.jpg", "img/x-article-meme-ed
         i += 2 + seglen
     check(article_w == 1200 and article_h == 480,
           f"xrp playbook: {article_img} er 1200x480")
+blog_tile_path = os.path.join(ROOT, "img/blog-tile.jpg")
+with open(blog_tile_path, "rb") as blog_tile_fh:
+    blog_tile_bytes = blog_tile_fh.read()
+blog_tile_w = blog_tile_h = None
+i = 2
+while i < len(blog_tile_bytes) - 8:
+    if blog_tile_bytes[i] != 0xFF:
+        break
+    marker = blog_tile_bytes[i + 1]
+    if marker in (0xC0, 0xC1, 0xC2):
+        blog_tile_h = int.from_bytes(blog_tile_bytes[i + 5:i + 7], "big")
+        blog_tile_w = int.from_bytes(blog_tile_bytes[i + 7:i + 9], "big")
+        break
+    seglen = int.from_bytes(blog_tile_bytes[i + 2:i + 4], "big")
+    i += 2 + seglen
+check(blog_tile_w == 630 and blog_tile_h == 630,
+      "xrp playbook: img/blog-tile.jpg er 630x630")
 check(not os.path.exists(os.path.join(ROOT, "uploads")),
       "uploads/ er ikke en del av repoet")
 
@@ -885,6 +911,16 @@ check('data-umami-event="home-xrp-playbook"' in home_page
       and ">socials</a>" in home_page
       and home_page.find('class="promo-word">Week 1</span>') < home_page.find('class="promo-word">xrp playbook</span>'),
       "forside: xrp playbook-bento erstatter apex-kortet")
+for post_name in ("snake-oil.html", "pakken-kom.html", "fotball.html", "forste-kamp.html"):
+    post_page = read(post_name)
+    check('class="promo-rail home-bento-rail"' in post_page
+          and 'class="promo-word">Week 1</span>' in post_page
+          and 'class="promo-word">xrp playbook</span>' in post_page
+          and 'href="/xrp-playbook/"' in post_page
+          and 'src="img/xrp-playbook-tile.jpg"' in post_page
+          and 'data-umami-event="post-xrp-playbook"' in post_page
+          and post_page.find('class="promo-word">Week 1</span>') < post_page.find('class="promo-word">xrp playbook</span>'),
+          f"{post_name}: week 1 og xrp playbook i samme bento-rad")
 check('href="https://nextelite.no/"' in links_page
       and 'href="https://nextelite.no/xrp-playbook/"' in links_page
       and "Newsletter" not in links_page
@@ -902,8 +938,10 @@ check('data-umami-event="home-xrp-playbook"' in home_page
       and 'data-umami-event="links-apex"' in links_page
       and 'data-umami-event="playbook-apex"' in newsletter_page
       and 'data-umami-event="playbook-tangem"' in newsletter_page
-      and 'data-umami-event="playbook-nexo"' in newsletter_page,
-      "umami: home-xrp-playbook, links-xrp-playbook, links-apex, playbook-apex, playbook-tangem, playbook-nexo")
+      and 'data-umami-event="playbook-nexo"' in newsletter_page
+      and 'data-umami-event="playbook-blog"' in newsletter_page
+      and 'data-umami-event="post-xrp-playbook"' in read("snake-oil.html"),
+      "umami: home-xrp-playbook, links-xrp-playbook, links-apex, playbook-apex, playbook-tangem, playbook-nexo, playbook-blog, post-xrp-playbook")
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 
