@@ -856,6 +856,19 @@ def post_last_updated_html(post, escape_all=False):
 # Sidebygging
 # ─────────────────────────────────────────────
 
+def sidebar_challenges_html(umami_event="post-challenges"):
+    """Square challenges tile for the homepage and blog-post bento row."""
+    return f"""<aside class="sidebar-promo sidebar-promo--challenges" aria-label="challenges">
+  <a href="/challenges/" data-umami-event="{attr(umami_event)}">
+    <div class="promo-top">
+      <span class="promo-word">challenges</span>
+      <span class="promo-pill"><span class="l-no" lang="no">31. des</span><span class="l-en" lang="en">Dec 31</span></span>
+    </div>
+    <img class="promo-img" src="img/leo-square-glass-text.png" alt="Leonardo DiCaprio holding a champagne glass with the Nextelite logo: THE CHALLENGE. YOU SAY..." width="800" height="800">
+  </a>
+</aside>"""
+
+
 def sidebar_playlist_html(post):
     """Rail-kort for spilleliste: samme feature som gloves-on-promoen. Vises paa
     ALLE poster + forside (CEO 260722). Poster med egen ::spotify-card-blokk
@@ -934,7 +947,7 @@ def build_post_page(post, other, tpl, latest):
         "{{NAV}}": nav,
         "{{CONTENT}}": content,
         "{{FOOTER_LABEL}}": attr(post.get("footer_label", SITE_FOOTER_LABEL)),
-        "{{SIDEBAR_PLAYLIST}}": sidebar_playlist_html(post) + "\n" + sidebar_playbook_html(),
+        "{{SIDEBAR_PLAYLIST}}": sidebar_challenges_html("post-challenges") + "\n" + sidebar_playlist_html(post) + "\n" + sidebar_playbook_html(),
         "{{MARQUEE}}": marquee_html(latest),
     }
     for k, v in repl.items():
@@ -964,7 +977,7 @@ def build_index_page(posts, tpl):
         ),
         "{{CONTENT}}": content,
         "{{FOOTER_LABEL}}": SITE_FOOTER_LABEL,
-        "{{SIDEBAR_PLAYLIST}}": sidebar_playlist_html(latest),
+        "{{SIDEBAR_PLAYLIST}}": sidebar_challenges_html("home-challenges") + "\n" + sidebar_playlist_html(latest),
     }
     out = tpl
     for k, v in repl.items():

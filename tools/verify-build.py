@@ -141,6 +141,7 @@ for relpath in [
     "img/leo-hero-16x9-glass.png", "img/meme-kevin-hart-excuse-me.png",
     "img/meme-frodo-not-today.png", "img/myizDz0c5XA-hqdefault.jpg",
     "img/wHx51zMqmcg-hqdefault.jpg", "img/nextelite-logo-square.jpg",
+    "img/leo-square-glass-text.png",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
 for d in ["img", "fonts", "share-cards"]:
@@ -948,24 +949,42 @@ check('data-umami-event="home-xrp-playbook"' in home_page
       and 'class="promo-word">xrp playbook</span>' in home_page
       and 'class="promo-pill">crypto</span>' in home_page
       and 'src="img/xrp-playbook-tile.jpg"' in home_page
-      and 'class="promo-rail home-bento-rail"' in home_page
+      and 'class="promo-rail home-bento-rail blog-challenges-rail"' in home_page
       and "Daglige XRP-videotips · Ikke finansråd" not in home_page
       and "Daily XRP video picks · Not financial advice" not in home_page
       and 'class="affiliate-feature-name">Apex</span>' not in home_page
       and 'href="links/"' in home_page
       and ">socials</a>" in home_page
+      and home_page.find('class="promo-word">challenges</span>') < home_page.find('class="promo-word">Week 1</span>')
       and home_page.find('class="promo-word">Week 1</span>') < home_page.find('class="promo-word">xrp playbook</span>'),
       "forside: xrp playbook-bento erstatter apex-kortet")
+check('class="promo-rail home-bento-rail blog-challenges-rail"' in home_page
+      and 'href="/challenges/"' in home_page
+      and 'data-umami-event="home-challenges"' in home_page
+      and 'class="promo-word">challenges</span>' in home_page
+      and 'class="l-no" lang="no">31. des</span>' in home_page
+      and 'class="l-en" lang="en">Dec 31</span>' in home_page
+      and 'src="img/leo-square-glass-text.png"' in home_page
+      and 'width="800" height="800"' in home_page
+      and "flex: 0 0 45%" in read("assets/blog.css"),
+      "forside: challenges-kort med 31. des og leo-square-glass-text.png")
 for post_name in ("snake-oil.html", "pakken-kom.html", "fotball.html", "forste-kamp.html"):
     post_page = read(post_name)
-    check('class="promo-rail home-bento-rail"' in post_page
+    check('class="promo-rail home-bento-rail blog-challenges-rail"' in post_page
+          and 'class="promo-word">challenges</span>' in post_page
+          and 'href="/challenges/"' in post_page
+          and 'src="img/leo-square-glass-text.png"' in post_page
+          and 'data-umami-event="post-challenges"' in post_page
+          and 'class="l-no" lang="no">31. des</span>' in post_page
+          and 'class="l-en" lang="en">Dec 31</span>' in post_page
           and 'class="promo-word">Week 1</span>' in post_page
           and 'class="promo-word">xrp playbook</span>' in post_page
           and 'href="/xrp-playbook/"' in post_page
           and 'src="img/xrp-playbook-tile.jpg"' in post_page
           and 'data-umami-event="post-xrp-playbook"' in post_page
+          and post_page.find('class="promo-word">challenges</span>') < post_page.find('class="promo-word">Week 1</span>')
           and post_page.find('class="promo-word">Week 1</span>') < post_page.find('class="promo-word">xrp playbook</span>'),
-          f"{post_name}: week 1 og xrp playbook i samme bento-rad")
+          f"{post_name}: challenges, week 1 og xrp playbook i samme bento-rad")
     check("apex-expand" not in post_page
           and 'class="affiliate-feature"' not in post_page
           and "apex-bottom-section" not in post_page
@@ -1352,7 +1371,7 @@ for page_name in BENTO_PAGES:
             )
         if card.find('class="promo-word"') > card.find('class="promo-pill"'):
             bento_repeat_hits.append(f"{page_name}: heading står ikke over pill")
-check(bento_card_count >= 18 and not bento_repeat_hits,
+check(bento_card_count >= 23 and not bento_repeat_hits,
       "bento: heading over pill, og ingen pill gjentar heading",
       "; ".join(bento_repeat_hits) or f"kort={bento_card_count}")
 check("min-height: calc(1.15em * 2)" not in read("xrp-playbook/xrp-playbook.css"),
