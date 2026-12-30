@@ -266,7 +266,7 @@ a.ps-btn,
 
 .links-bento-rail .promo-word {
   max-width: 100%;
-  margin: 0 0 8px;
+  margin: 0 0 5px;
   color: var(--links-heading);
   font-family: "Rektorat Heavy", "Inter", system-ui, sans-serif;
   font-size: 0.9375rem;
@@ -278,7 +278,7 @@ a.ps-btn,
 }
 
 .links-bento-rail .promo-pill {
-  margin: 0 0 5px;
+  margin: 0 0 8px;
   padding: 2.5px 9px;
   border-radius: 999px;
   background: var(--links-pill-bg);
@@ -321,13 +321,13 @@ a.ps-btn,
 
   .links-bento-rail .promo-word {
     font-size: 1.0625rem;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
 
   .links-bento-rail .promo-pill {
     font-size: 11px;
     padding: 3px 10px;
-    margin-bottom: 6px;
+    margin-bottom: 10px;
   }
 }
 

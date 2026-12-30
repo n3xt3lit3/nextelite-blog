@@ -750,7 +750,8 @@ check('class="promo-word">Week 1</span>' in newsletter_page
       and 'src="../img/links-avatar.jpg"' in newsletter_page
       and 'alt="Nemine Steffensen"' in newsletter_page
       and 'data-umami-event="playbook-socials"' in newsletter_page
-      and 'class="promo-word">Nemine Steffensen</span>' in newsletter_page
+      and 'class="promo-name-line">Nemine</span>' in newsletter_page
+      and 'class="promo-name-line">Steffensen</span>' in newsletter_page
       and 'class="promo-pill">socials</span>' in newsletter_page
       and "text-transform: none" in newsletter_css
       and "blog-tile.jpg" not in newsletter_page
@@ -1264,13 +1265,16 @@ for page_name in BENTO_PAGES:
             bento_repeat_hits.append(
                 f"{page_name}: pill {sorted(pills)} gjentar heading {sorted(headings)}"
             )
-        if card.find('class="promo-pill"') > card.find('class="promo-word"'):
-            bento_repeat_hits.append(f"{page_name}: pill står ikke over heading")
+        if card.find('class="promo-word"') > card.find('class="promo-pill"'):
+            bento_repeat_hits.append(f"{page_name}: heading står ikke over pill")
 check(bento_card_count >= 14 and not bento_repeat_hits,
-      "bento: pill over heading, og ingen pill gjentar heading",
+      "bento: heading over pill, og ingen pill gjentar heading",
       "; ".join(bento_repeat_hits) or f"kort={bento_card_count}")
 check("min-height: calc(1.15em * 2)" not in read("xrp-playbook/xrp-playbook.css"),
       "xrp playbook: ingen reservert 2-linjers tittelhøyde")
+check('class="promo-name-line">Nemine</span>' in read("xrp-playbook/index.html")
+      and 'class="promo-name-line">Steffensen</span>' in read("xrp-playbook/index.html"),
+      "xrp playbook: Nemine Steffensen kan brytes ved fornavn og etternavn")
 
 # ── resultat ───────────────────────────────────
 

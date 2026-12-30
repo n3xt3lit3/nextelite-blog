@@ -381,19 +381,22 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .prom
   min-height: 0;
   font-size: 0.9375rem;
   line-height: 1.15;
-  margin: 0 0 8px;
-  white-space: normal;
+  margin: 0 0 5px;
+  white-space: nowrap;
   overflow-wrap: normal;
 }
 body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-word {
   text-transform: none;
+}
+body.xrp-playbook-page .promo-rail.home-bento-rail .promo-name-line {
+  display: inline;
 }
 
 body.xrp-playbook-page .promo-rail.home-bento-rail .promo-pill {
   font-size: 10px;
   padding: 2.5px 9px;
   line-height: 1.2;
-  margin: 0 0 5px;
+  margin: 0 0 8px;
 }
 
 body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
@@ -425,7 +428,7 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
   body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-word {
     font-size: 1.0625rem;
     line-height: 1.15;
-    margin: 0 0 10px;
+    margin: 0 0 6px;
     min-height: 0;
     white-space: nowrap;
   }
@@ -433,7 +436,53 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
   body.xrp-playbook-page .promo-rail.home-bento-rail .promo-pill {
     font-size: 11px;
     padding: 3px 10px;
-    margin: 0 0 6px;
+    margin: 0 0 10px;
+  }
+}
+
+@media (max-width: 639px) {
+  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "first pill"
+      "last last";
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 5px;
+    margin: 0 0 8px;
+  }
+
+  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-word {
+    display: contents;
+    margin: 0;
+    white-space: normal;
+  }
+
+  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-name-line {
+    display: block;
+    min-width: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    line-height: 1.15;
+    color: inherit;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-name-line:first-child {
+    grid-area: first;
+  }
+
+  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-name-line:last-child {
+    grid-area: last;
+  }
+
+  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-pill {
+    grid-area: pill;
+    margin: 0;
+    justify-self: end;
+    align-self: center;
   }
 }
 

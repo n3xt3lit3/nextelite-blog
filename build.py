@@ -868,8 +868,8 @@ def sidebar_playlist_html(post):
 <aside class="sidebar-promo sidebar-promo--playlist" aria-label="Spilleliste">
   <a href="{attr(href)}" target="_blank" rel="noopener noreferrer">
     <div class="promo-top">
-      <span class="promo-pill">spotify</span>
       <span class="promo-word">{esc_text(title)}</span>
+      <span class="promo-pill">spotify</span>
     </div>
     <img class="promo-img" src="{attr(image)}" alt="" loading="lazy">
   </a>
@@ -882,8 +882,8 @@ def sidebar_playbook_html(root="", umami_event="post-xrp-playbook"):
     return f"""<aside class="sidebar-promo sidebar-promo--playbook" aria-label="xrp playbook">
   <a class="home-playbook-card" href="/xrp-playbook/" data-umami-event="{attr(umami_event)}">
     <div class="promo-top">
-      <span class="promo-pill">crypto</span>
       <span class="promo-word">xrp playbook</span>
+      <span class="promo-pill">crypto</span>
     </div>
     <img class="promo-img" src="{attr(image)}" alt="xrp playbook" width="630" height="630">
   </a>
@@ -897,8 +897,8 @@ def sidebar_socials_html(root="", umami_event="playbook-socials"):
     return f"""<aside class="sidebar-promo sidebar-promo--socials" aria-label="Nemine Steffensen">
   <a class="home-socials-card" href="{attr(href)}" data-umami-event="{attr(umami_event)}">
     <div class="promo-top">
+      <span class="promo-word"><span class="promo-name-line">Nemine</span> <span class="promo-name-line">Steffensen</span></span>
       <span class="promo-pill">socials</span>
-      <span class="promo-word">Nemine Steffensen</span>
     </div>
     <img class="promo-img" src="{attr(image)}" alt="Nemine Steffensen" width="512" height="512">
   </a>
