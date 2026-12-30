@@ -136,6 +136,7 @@ for relpath in [
     "links/index.html", "links/links.css", "img/links-avatar.jpg",
     "img/baklengs-nyksund.jpg",
     "img/xrp-playbook-tile.jpg", "img/xrp-playbook-hero.jpg", "img/share-cards/xrp-playbook-og.jpg",
+    "img/x-article-behavior-science.jpg", "img/x-article-meme-edition.jpg",
     "xrp-playbook/index.html", "xrp-playbook/xrp-playbook.css", "data/xrp-playbook.json",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
@@ -805,12 +806,61 @@ check('href="https://tangem.com/invite/BHDC5D"' in newsletter_page
       and "border-left" not in newsletter_css,
       "xrp playbook: kompakte Tangem- og Nexo-kort med affiliate-merking")
 playbook_videos_pos = newsletter_page.find('id="videos"')
+playbook_articles_pos = newsletter_page.find('id="nl-articles-heading"')
 playbook_heading_pos = newsletter_page.find('id="nl-affiliate-heading"')
 playbook_apex_pos = newsletter_page.find('class="affiliate-feature"')
 playbook_tangem_pos = newsletter_page.find("https://tangem.com/invite/BHDC5D")
 playbook_week_pos = newsletter_page.find('class="promo-rail home-bento-rail"')
-check(0 <= playbook_videos_pos < playbook_heading_pos < playbook_apex_pos < playbook_tangem_pos < playbook_week_pos,
-      "xrp playbook: videoer, apex, tangem/nexo og week 1 i den rekkefølgen")
+check(0 <= playbook_videos_pos < playbook_articles_pos < playbook_heading_pos < playbook_apex_pos < playbook_tangem_pos < playbook_week_pos,
+      "xrp playbook: videoer, x articles, apex, tangem/nexo og week 1 i den rekkefølgen")
+check(">x articles</span>" in newsletter_page
+      and ">x-artikler</span>" in newsletter_page
+      and "https://x.com/N3XT3LIT3/status/2013974317797617711" in newsletter_page
+      and "https://x.com/N3XT3LIT3/status/1988964055592108237" in newsletter_page
+      and "NextElite: XRP analysis based on the Science of Behavior" in newsletter_page
+      and "NextElite: The XRP Playbook (Meme edition)" in newsletter_page
+      and "Behavior science, positive reinforcement, and Davos 2026. Why bank incentives drive the XRP shift." in newsletter_page
+      and "Atferdsanalyse, positiv forsterkning og Davos 2026. Hvorfor bankinsentiver driver XRP-skiftet." in newsletter_page
+      and "Decoding XRP culture, memes, YouTube voices, and Bearableguy123, where math meets myth." in newsletter_page
+      and "XRP-kultur, memer, YouTube-stemmer og Bearableguy123, der matte møter myte." in newsletter_page
+      and 'src="../img/x-article-behavior-science.jpg"' in newsletter_page
+      and 'src="../img/x-article-meme-edition.jpg"' in newsletter_page
+      and newsletter_page.count('class="nl-article-card"') == 2
+      and newsletter_page.count('width="1200" height="480"') >= 2
+      and "Read on X" in newsletter_page
+      and "Les på X" in newsletter_page
+      and "21 JAN 2026" in newsletter_page
+      and "13 NOV 2025" in newsletter_page
+      and "—" not in newsletter_page.split('id="nl-articles-heading"', 1)[-1].split('id="nl-affiliate-heading"', 1)[0]
+      and "uploads/" not in newsletter_page,
+      "xrp playbook: to X article-kort med covers, leads og Read on X")
+check("aspect-ratio: 5 / 2" in newsletter_css
+      and "object-fit: contain" in newsletter_css
+      and ".nl-article-card img" in newsletter_css
+      and "border-radius: 20px" in newsletter_css
+      and "font-family: var(--heading)" in newsletter_css
+      and "grid-template-columns: 1fr 1fr" in newsletter_css,
+      "xrp playbook: X article covers stay uncropped 5:2 on stacked cards")
+for article_img in ("img/x-article-behavior-science.jpg", "img/x-article-meme-edition.jpg"):
+    article_path = os.path.join(ROOT, article_img)
+    with open(article_path, "rb") as article_fh:
+        article_bytes = article_fh.read()
+    article_w = article_h = None
+    i = 2
+    while i < len(article_bytes) - 8:
+        if article_bytes[i] != 0xFF:
+            break
+        marker = article_bytes[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2):
+            article_h = int.from_bytes(article_bytes[i + 5:i + 7], "big")
+            article_w = int.from_bytes(article_bytes[i + 7:i + 9], "big")
+            break
+        seglen = int.from_bytes(article_bytes[i + 2:i + 4], "big")
+        i += 2 + seglen
+    check(article_w == 1200 and article_h == 480,
+          f"xrp playbook: {article_img} er 1200x480")
+check(not os.path.exists(os.path.join(ROOT, "uploads")),
+      "uploads/ er ikke en del av repoet")
 
 # ── (f3) gjensidige krysslenker ────────────────
 
