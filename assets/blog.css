@@ -1892,14 +1892,14 @@ body.editorial-layout .home-bento-rail .sidebar-promo--socials .promo-word {
   min-height: 0;
   font-size: 0.9375rem;
   line-height: 1.15;
-  margin: 0 0 5px;
+  margin: 0 0 8px;
   white-space: nowrap;
 }
 body.editorial-layout .home-bento-rail .promo-pill {
   font-size: 10px;
   padding: 2.5px 9px;
   line-height: 1.2;
-  margin: 0 0 8px;
+  margin: 0 0 5px;
 }
 body.editorial-layout .home-bento-rail .promo-img {
   width: 100%;
@@ -1929,12 +1929,12 @@ body.editorial-layout .home-bento-rail .promo-img {
   body.editorial-layout .home-bento-rail .sidebar-promo--socials .promo-word {
     font-size: 1.0625rem;
     line-height: 1.15;
-    margin: 0 0 6px;
+    margin: 0 0 10px;
   }
   body.editorial-layout .home-bento-rail .promo-pill {
     font-size: 11px;
     padding: 3px 10px;
-    margin: 0 0 10px;
+    margin: 0 0 6px;
   }
 }
 @media (min-width: 1280px) and (min-height: 720px) {

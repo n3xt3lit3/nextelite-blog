@@ -1264,9 +1264,13 @@ for page_name in BENTO_PAGES:
             bento_repeat_hits.append(
                 f"{page_name}: pill {sorted(pills)} gjentar heading {sorted(headings)}"
             )
+        if card.find('class="promo-pill"') > card.find('class="promo-word"'):
+            bento_repeat_hits.append(f"{page_name}: pill står ikke over heading")
 check(bento_card_count >= 14 and not bento_repeat_hits,
-      "bento: ingen pill gjentar heading, case-insensitive",
+      "bento: pill over heading, og ingen pill gjentar heading",
       "; ".join(bento_repeat_hits) or f"kort={bento_card_count}")
+check("min-height: calc(1.15em * 2)" not in read("xrp-playbook/xrp-playbook.css"),
+      "xrp playbook: ingen reservert 2-linjers tittelhøyde")
 
 # ── resultat ───────────────────────────────────
 
