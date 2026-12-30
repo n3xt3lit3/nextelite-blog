@@ -1963,3 +1963,72 @@ body.editorial-layout .home-bento-rail .promo-img {
     gap: 10px;
   }
 }
+
+/* Homepage and blog posts: 3-card challenges / week 1 / xrp playbook scroll row.
+   /xrp-playbook/ keeps the 2-column home-bento-rail. /links/ and /challenges/
+   keep their own rails. */
+body.editorial-layout .home-bento-rail.blog-challenges-rail,
+body.editorial-layout .home-bento-rail.blog-challenges-rail.promo-rail {
+  position: static;
+  inset: auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 12px;
+  width: min(100%, 640px);
+  max-width: 640px;
+  margin: 0 auto 48px;
+  padding: 0 var(--layout-gutter) 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--layout-gutter);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  transform: none;
+  z-index: auto;
+  max-height: none;
+  box-sizing: border-box;
+}
+body.editorial-layout .home-bento-rail.blog-challenges-rail::-webkit-scrollbar {
+  display: none;
+}
+body.editorial-layout .home-bento-rail.blog-challenges-rail .sidebar-promo {
+  flex: 0 0 45%;
+  width: 45%;
+  min-width: 0;
+  height: auto;
+  scroll-snap-align: start;
+}
+body.editorial-layout .home-bento-rail.blog-challenges-rail .sidebar-promo a {
+  min-height: 44px;
+}
+@media (max-width: 639px) {
+  body.editorial-layout .home-bento-rail.blog-challenges-rail,
+  body.editorial-layout .home-bento-rail.blog-challenges-rail.promo-rail {
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+    margin: 0 auto 56px;
+    padding: 0 var(--layout-gutter) 8px;
+  }
+}
+@media (min-width: 1280px) and (min-height: 720px) {
+  body.editorial-layout .home-bento-rail.blog-challenges-rail,
+  body.editorial-layout .home-bento-rail.blog-challenges-rail.promo-rail {
+    position: static;
+    inset: auto;
+    display: flex;
+    flex-direction: row;
+    width: min(100%, 640px);
+    max-width: 640px;
+    margin: 0 auto 48px;
+    padding: 0 var(--layout-gutter) 8px;
+  }
+  body.editorial-layout .home-bento-rail.blog-challenges-rail .sidebar-promo {
+    width: 45%;
+    flex: 0 0 45%;
+  }
+}
