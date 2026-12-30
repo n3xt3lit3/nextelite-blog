@@ -875,6 +875,29 @@ for post_name in ("snake-oil.html", "pakken-kom.html", "fotball.html", "forste-k
           and 'data-umami-event="post-xrp-playbook"' in post_page
           and post_page.find('class="promo-word">Week 1</span>') < post_page.find('class="promo-word">xrp playbook</span>'),
           f"{post_name}: week 1 og xrp playbook i samme bento-rad")
+    check("apex-expand" not in post_page
+          and 'class="affiliate-feature"' not in post_page
+          and "apex-bottom-section" not in post_page
+          and "NextElite-protokollen er expensive enough" not in post_page
+          and "The NextElite protocol is expensive enough" not in post_page
+          and 'id="apex-details"' not in post_page
+          and "apex-video-caption" not in post_page,
+          f"{post_name}: ingen gammel collapsed apex-kort")
+check("apex-expand" not in home_page
+      and 'class="affiliate-feature"' not in home_page
+      and "apex-bottom-section" not in home_page
+      and "NextElite-protokollen er expensive enough" not in home_page,
+      "forside: ingen gammel collapsed apex-kort")
+check('class="affiliate-feature-name">Apex</span>' in newsletter_page
+      and "apex-expand" not in newsletter_page
+      and 'class="apex-card-header"' in newsletter_page
+      and "copy my homework" in newsletter_page
+      and "documentation. your cheat sheet." in newsletter_page
+      and 'src="https://www.youtube-nocookie.com/embed/gMKWIcmWru0?playsinline=1&amp;rel=0"' in newsletter_page
+      and 'class="apex-skool-mark"' in newsletter_page
+      and '<span class="l-no">Skool ↗</span>' in newsletter_page
+      and 'id="apex-details" hidden' not in newsletter_page,
+      "xrp playbook: ny åpen apex-kort er urørt")
 check('href="https://nextelite.no/"' in links_page
       and 'href="https://nextelite.no/xrp-playbook/"' in links_page
       and "Newsletter" not in links_page
@@ -1116,6 +1139,12 @@ for fname in sorted(os.listdir(POSTS_DIR)):
               f"{slug}: synlig Last updated {updated}")
         check(blogposting.get("dateModified") == updated,
               f"{slug}: JSON-LD dateModified matcher synlig updated")
+        if slug in ("snake-oil", "fotball", "pakken-kom", "forste-kamp"):
+            check(updated == "2026-12-30"
+                  and "OPPDATERT 30. desember 2026" in page
+                  and "UPDATED 30 December 2026" in page
+                  and '"dateModified": "2026-12-30"' in page,
+                  f"{slug}: updated 2026-12-30 med synlig OPPDATERT / UPDATED")
     else:
         check(not has_line and "OPPDATERT " not in page,
               f"{slug}: ingen Last updated uten updated etter publish date")

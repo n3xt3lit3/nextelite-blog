@@ -932,7 +932,6 @@ def build_post_page(post, other, tpl, latest):
         "{{BODY_CLASS}}": body_class,
         "{{NAV}}": nav,
         "{{CONTENT}}": content,
-        "{{APEX_CARD}}": read_template("apex-card.html"),
         "{{FOOTER_LABEL}}": attr(post.get("footer_label", SITE_FOOTER_LABEL)),
         "{{SIDEBAR_PLAYLIST}}": sidebar_playlist_html(post) + "\n" + sidebar_playbook_html(),
         "{{MARQUEE}}": marquee_html(latest),
