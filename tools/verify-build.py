@@ -596,7 +596,11 @@ check(newsletter_dates == sorted(newsletter_dates, reverse=True),
       "xrp playbook: datoer står nyeste først")
 check(newsletter_payload.get("updated") == "2026-12-30",
       "xrp playbook: data/xrp-playbook.json updated er 2026-12-30")
-check("<title>xrp playbook — nextelite</title>" in newsletter_page
+check("<title>xrp playbook</title>" in newsletter_page
+      and '<meta property="og:title" content="xrp playbook">' in newsletter_page
+      and '<meta name="twitter:title" content="xrp playbook">' in newsletter_page
+      and "— nextelite" not in newsletter_page
+      and "NextElite —" not in newsletter_page
       and ">xrp playbook</h1>" in newsletter_page
       and "Here are a few videos for today." not in newsletter_page
       and "Newsletter" not in newsletter_page
