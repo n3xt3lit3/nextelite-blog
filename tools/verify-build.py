@@ -583,12 +583,18 @@ check(not os.path.exists(os.path.join(ROOT, "newsletter", "index.html"))
 newsletter_page = read("xrp-playbook/index.html")
 newsletter_css = read("xrp-playbook/xrp-playbook.css")
 with open(os.path.join(ROOT, "data", "xrp-playbook.json"), encoding="utf-8") as _newsletter_fh:
-    newsletter_days = json.load(_newsletter_fh)
-check(isinstance(newsletter_days, list) and newsletter_days,
-      "xrp playbook: data/xrp-playbook.json er en ikke-tom liste")
+    newsletter_payload = json.load(_newsletter_fh)
+check(isinstance(newsletter_payload, dict)
+      and isinstance(newsletter_payload.get("updated"), str)
+      and isinstance(newsletter_payload.get("days"), list)
+      and newsletter_payload["days"],
+      "xrp playbook: data/xrp-playbook.json har updated og en ikke-tom days-liste")
+newsletter_days = newsletter_payload["days"]
 newsletter_dates = [day.get("date") for day in newsletter_days]
 check(newsletter_dates == sorted(newsletter_dates, reverse=True),
       "xrp playbook: datoer står nyeste først")
+check(newsletter_payload.get("updated") == "2026-12-30",
+      "xrp playbook: data/xrp-playbook.json updated er 2026-12-30")
 check("<title>xrp playbook — nextelite</title>" in newsletter_page
       and ">xrp playbook</h1>" in newsletter_page
       and "Here are a few videos for today." not in newsletter_page
@@ -597,9 +603,15 @@ check("<title>xrp playbook — nextelite</title>" in newsletter_page
       and "/newsletter/" not in newsletter_page
       and "nextelite.no/playbook/" not in newsletter_page,
       "xrp playbook: tittel og undertittel")
-check('class="nl-day-heading">UPDATED 29 December 2026</h2>' in newsletter_page
-      and 'class="nl-day-heading">29 December 2026</h2>' not in newsletter_page,
-      "newsletter: UPDATED 29 December 2026")
+check('class="nl-day-heading">UPDATED 30 December 2026</h2>' in newsletter_page
+      and 'class="nl-day-heading">UPDATED 29 December 2026</h2>' not in newsletter_page
+      and 'class="nl-day-heading">29 December 2026</h2>' not in newsletter_page
+      and 'class="nl-day-heading">30 December 2026</h2>' not in newsletter_page,
+      "newsletter: UPDATED 30 December 2026")
+check('"dateModified": "2026-12-30"' in newsletter_page
+      and '"@type": "WebPage"' in newsletter_page
+      and "https://nextelite.no/xrp-playbook/" in newsletter_page,
+      "xrp playbook: JSON-LD dateModified 2026-12-30")
 check("SOMETHING BIG IS HAPPENING! IS XRP READY?!" in newsletter_page,
       "newsletter: SOMETHING BIG IS HAPPENING! IS XRP READY?!")
 check("Austin Hilton" in newsletter_page,
@@ -1010,6 +1022,100 @@ for relpath in [
     raw_blue = [m for m in BROWSER_BLUE_MARKERS if m in page.lower()]
     check(not raw_blue, f"{relpath}: ingen rå nettleser-blå farge i markup",
           ", ".join(raw_blue))
+
+# ── (i) Last updated / dateModified ────────────
+# Visible Last updated is opt-in: only an explicit `updated` date strictly
+# after publish `date`. Existing `modified` values must not invent a line.
+
+print("(i) Last updated og dateModified")
+check(builder["post_shows_last_updated"]({"date": "2026-07-18"}) is False,
+      "updated-regel: manglende updated gir ingen synlig Last updated")
+check(builder["post_shows_last_updated"](
+          {"date": "2026-07-18", "updated": "2026-07-18"}) is False,
+      "updated-regel: updated lik date gir ingen synlig Last updated")
+check(builder["post_shows_last_updated"](
+          {"date": "2026-07-18", "modified": "2026-09-02"}) is False,
+      "updated-regel: modified alene gir ingen synlig Last updated")
+check(builder["post_shows_last_updated"](
+          {"date": "2026-07-18", "updated": "2026-12-30"}) is True,
+      "updated-regel: updated etter date viser Last updated")
+check(builder["post_date_modified"]({"date": "2026-07-18"}) == "2026-07-18",
+      "updated-regel: dateModified faller tilbake til date")
+check(builder["post_date_modified"](
+          {"date": "2026-07-18", "modified": "2026-09-02"}) == "2026-09-02",
+      "updated-regel: dateModified bruker modified når updated mangler")
+check(builder["post_date_modified"](
+          {"date": "2026-07-18", "modified": "2026-09-02",
+           "updated": "2026-12-30"}) == "2026-12-30",
+      "updated-regel: dateModified bruker updated når feltet finnes")
+
+for fname in sorted(os.listdir(POSTS_DIR)):
+    if not fname.endswith(".md") or _is_draft(os.path.join(POSTS_DIR, fname)):
+        continue
+    post = builder["parse_post"](os.path.join(POSTS_DIR, fname))
+    slug = post["slug"]
+    page = PAGES[slug]
+    jsonld_blocks = [json.loads(m.group(1)) for m in re.finditer(
+        r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', page, re.S)]
+    blogposting = next((block for block in jsonld_blocks
+                        if block.get("@type") == "BlogPosting"), None)
+    expected_modified = builder["post_date_modified"](post)
+    check(blogposting is not None
+          and blogposting.get("datePublished") == post["date"]
+          and blogposting.get("dateModified") == expected_modified,
+          f"{slug}: JSON-LD dateModified matcher {expected_modified}")
+    shows = builder["post_shows_last_updated"](post)
+    has_line = 'article-meta--updated' in page
+    if shows:
+        updated = post["updated"]
+        no_label = "OPPDATERT " + builder["format_post_date_no"](updated)
+        en_label = "UPDATED " + builder["format_post_date_en"](updated)
+        check(has_line and no_label in page and en_label in page,
+              f"{slug}: synlig Last updated {updated}")
+        check(blogposting.get("dateModified") == updated,
+              f"{slug}: JSON-LD dateModified matcher synlig updated")
+    else:
+        check(not has_line and "OPPDATERT " not in page,
+              f"{slug}: ingen Last updated uten updated etter publish date")
+
+# Synthetic render: a post with updated after date must emit the quiet line.
+for variant, renderer, escape_flag in (
+        ("index", "render_index_body", False),
+        ("vega", "render_vega_body", True)):
+    sample_post = next(
+        builder["parse_post"](os.path.join(POSTS_DIR, name))
+        for name in sorted(os.listdir(POSTS_DIR)) if name.endswith(".md")
+        and builder["parse_post"](os.path.join(POSTS_DIR, name)).get("variant", "index") == variant
+        and not _is_draft(os.path.join(POSTS_DIR, name)))
+    sample_post = dict(sample_post)
+    sample_post["updated"] = "2026-12-30"
+    rendered = builder[renderer](sample_post, sample_post)
+    check("article-meta--updated" in rendered
+          and "OPPDATERT 30. desember 2026" in rendered
+          and "UPDATED 30 December 2026" in rendered,
+          f"{variant}: updated etter date rendrer OPPDATERT / UPDATED")
+    sample_post["updated"] = sample_post["date"]
+    rendered_equal = builder[renderer](sample_post, sample_post)
+    check("article-meta--updated" not in rendered_equal,
+          f"{variant}: updated lik date rendrer ikke Last updated")
+    sample_post.pop("updated")
+    rendered_absent = builder[renderer](sample_post, sample_post)
+    check("article-meta--updated" not in rendered_absent,
+          f"{variant}: uten updated rendres ikke Last updated")
+
+published_posts = [
+    builder["parse_post"](os.path.join(POSTS_DIR, name))
+    for name in sorted(os.listdir(POSTS_DIR))
+    if name.endswith(".md") and not _is_draft(os.path.join(POSTS_DIR, name))
+]
+published_posts.sort(key=lambda item: (item["_date"], item["slug"]), reverse=True)
+latest_published = published_posts[0]
+if builder["post_shows_last_updated"](latest_published):
+    check("article-meta--updated" in PAGES["index"],
+          "forside: Last updated vises når nyeste post har updated etter date")
+else:
+    check("article-meta--updated" not in PAGES["index"],
+          "forside: ingen Last updated uten eksplisitt updated etter date")
 
 # ── resultat ───────────────────────────────────
 

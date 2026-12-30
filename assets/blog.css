@@ -228,6 +228,8 @@ main {
 /* Dato-linja under tittelen. Var inline style="margin-top: 8px;" i build.py;
    flyttet hit 2026-09-02 (AGENTS.md regel 9, fl4w #5). */
 .article-meta--date { margin-top: 8px; }
+/* Last updated: same quiet uppercase meta as the publish date. */
+.article-meta--updated { margin-top: 8px; margin-bottom: 24px; }
 
 /* object_position fra frontmatter (build.py OBJECT_POSITION_CLASSES).
    Var inline style="object-position:..." paa img/video. */
