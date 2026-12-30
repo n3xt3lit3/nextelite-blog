@@ -10,6 +10,7 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - arkiv/<år>.html    arkivside per år
   - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post
   - xrp-playbook/index.html  daglige videovalgt fra data/xrp-playbook.json
+    (`updated` styrer synlig UPDATED-stempel og JSON-LD dateModified)
   - sitemap.xml        alle poster + arkiv + boxing/medlemskap
   - feed.xml           RSS 2.0
 
@@ -121,6 +122,21 @@ def parse_post(path):
                 f"::disclosure-blokk i posten (Forbrukertilsynet-merkingsplikt)."
             )
     meta["_date"] = datetime.date.fromisoformat(meta["date"])
+    # Optional `updated` is an explicit ISO date. Visible Last updated
+    # renders only when this date is strictly after `date`. Do not infer
+    # it from `modified` or from file mtime.
+    if "updated" in meta:
+        try:
+            meta["_updated"] = datetime.date.fromisoformat(meta["updated"])
+        except ValueError:
+            sys.exit(
+                f"{path}: ugyldig updated {meta['updated']!r} "
+                "(forventet YYYY-MM-DD)"
+            )
+        if meta["_updated"] < meta["_date"]:
+            sys.exit(
+                f"{path}: updated {meta['updated']} er før date {meta['date']}"
+            )
     meta["_blocks"] = blocks
     meta["_path"] = path
     return meta
@@ -417,13 +433,13 @@ def render_index_body(post, other):
         combined_en = " · ".join(en_parts)
         html.append(f'''<div class="fade-in">
           <p class="article-meta">{bi_text(combined_no, combined_en)}</p>
-          <h1 class="article-title">{bi_text(m["title_no"], m["title_en"])}</h1>
+          <h1 class="article-title">{bi_text(m["title_no"], m["title_en"])}</h1>{post_last_updated_html(m)}
         </div>''')
     else:
         html.append(f'''<div class="fade-in">
           <p class="article-meta">{bi_text(m["kicker_no"], m["kicker_en"])}</p>
           <h1 class="article-title">{bi_text(m["title_no"], m["title_en"])}</h1>
-          <p class="article-meta article-meta--date">{bi_text(m["date_label_no"], m["date_label_en"])}</p>
+          <p class="article-meta article-meta--date">{bi_text(m["date_label_no"], m["date_label_en"])}</p>{post_last_updated_html(m)}
         </div>''')
     html.append('<div class="article-body">')
 
@@ -652,7 +668,7 @@ def render_vega_body(post, other):
     html.append(f'''<div class="fade-in">
           <p class="article-meta">{bi_esc(m["kicker_no"], m["kicker_en"])}</p>
           <h1 class="article-title">{bi_esc(m["title_no"], m["title_en"])}</h1>
-          <p class="article-meta article-meta--date">{bi_esc(m["date_label_no"], m["date_label_en"])}</p>
+          <p class="article-meta article-meta--date">{bi_esc(m["date_label_no"], m["date_label_en"])}</p>{post_last_updated_html(m, escape_all=True)}
         </div>''')
     html.append(f'''<figure class="article-header-image fade-in">
           <img src="{attr(m["header_image"])}"{op_class(None, desktop_frame_class(m.get("header_frame")))}{bi_attr("alt", m["header_image_alt_no"], m["header_image_alt_en"])} loading="eager">
@@ -727,7 +743,7 @@ def jsonld_for_post(post):
         "headline": post["title_no"],
         "author": {"@type": "Person", "name": "Neminee", "url": SITE},
         "datePublished": post["date"],
-        "dateModified": post.get("modified", post["date"]),
+        "dateModified": post_date_modified(post),
         "image": og_image_abs(post),
         "publisher": {
             "@type": "Organization",
@@ -770,6 +786,71 @@ def iso_time(date_str):
     return f"{date_str}T00:00:00{off}"
 
 
+POST_MONTHS_NO = (
+    "januar", "februar", "mars", "april", "mai", "juni",
+    "juli", "august", "september", "oktober", "november", "desember",
+)
+POST_MONTHS_EN = (
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
+
+
+def format_post_date_no(iso_date):
+    day = datetime.date.fromisoformat(iso_date)
+    return f"{day.day}. {POST_MONTHS_NO[day.month - 1]} {day.year}"
+
+
+def format_post_date_en(iso_date):
+    day = datetime.date.fromisoformat(iso_date)
+    return f"{day.day} {POST_MONTHS_EN[day.month - 1]} {day.year}"
+
+
+def post_updated_iso(post):
+    raw = str(post.get("updated", "")).strip()
+    return raw or None
+
+
+def post_shows_last_updated(post):
+    """Visible Last updated only when `updated` is strictly after `date`."""
+    updated = post_updated_iso(post)
+    if not updated:
+        return False
+    return datetime.date.fromisoformat(updated) > datetime.date.fromisoformat(post["date"])
+
+
+def post_date_modified(post):
+    """JSON-LD / OG dateModified: `updated` if set, else `modified`, else `date`."""
+    updated = post_updated_iso(post)
+    if updated:
+        return updated
+    return post.get("modified", post["date"])
+
+
+def post_lastmod(post):
+    """Sitemap lastmod: latest of date, modified, and updated."""
+    candidates = [post["date"]]
+    if post.get("modified"):
+        candidates.append(post["modified"])
+    updated = post_updated_iso(post)
+    if updated:
+        candidates.append(updated)
+    return max(candidates)
+
+
+def post_last_updated_html(post, escape_all=False):
+    if not post_shows_last_updated(post):
+        return ""
+    iso = post_updated_iso(post)
+    no = "OPPDATERT " + format_post_date_no(iso)
+    en = "UPDATED " + format_post_date_en(iso)
+    inner = bi_esc(no, en) if escape_all else bi_text(no, en)
+    return (
+        '\n          <p class="article-meta article-meta--date article-meta--updated">'
+        f"{inner}</p>"
+    )
+
+
 # ─────────────────────────────────────────────
 # Sidebygging
 # ─────────────────────────────────────────────
@@ -795,6 +876,35 @@ def sidebar_playlist_html(post):
 </aside>"""
 
 
+def sidebar_playbook_html(root="", umami_event="post-xrp-playbook"):
+    """Twin bento tile for /xrp-playbook/, matching / and /links/."""
+    image = f"{root}img/xrp-playbook-tile.jpg"
+    return f"""<aside class="sidebar-promo sidebar-promo--playbook" aria-label="xrp playbook">
+  <a class="home-playbook-card" href="/xrp-playbook/" data-umami-event="{attr(umami_event)}">
+    <div class="promo-top">
+      <span class="promo-word">xrp playbook</span>
+      <span class="promo-pill">crypto</span>
+    </div>
+    <img class="promo-img" src="{attr(image)}" alt="xrp playbook" width="630" height="630">
+  </a>
+</aside>"""
+
+
+def sidebar_socials_html(root="", umami_event="playbook-socials"):
+    """Twin bento tile for /links/, using the same avatar as the links page."""
+    image = f"{root}img/links-avatar.jpg"
+    href = f"{root}links/"
+    return f"""<aside class="sidebar-promo sidebar-promo--socials" aria-label="Nemine Steffensen">
+  <a class="home-socials-card" href="{attr(href)}" data-umami-event="{attr(umami_event)}">
+    <div class="promo-top">
+      <span class="promo-word"><span class="promo-name-line">Nemine</span> <span class="promo-name-line">Steffensen</span></span>
+      <span class="promo-pill">socials</span>
+    </div>
+    <img class="promo-img" src="{attr(image)}" alt="Nemine Steffensen" width="512" height="512">
+  </a>
+</aside>"""
+
+
 def build_post_page(post, other, tpl, latest):
     variant = post.get("variant", "index")
     if variant == "vega":
@@ -816,7 +926,7 @@ def build_post_page(post, other, tpl, latest):
         "{{OG_IMAGE}}": attr(og_image_abs(post)),
         "{{OG_IMAGE_EXTRA}}": og_image_extra(post),
         "{{PUBLISHED_TIME}}": iso_time(post["date"]),
-        "{{MODIFIED_TIME}}": iso_time(post.get("modified", post["date"])),
+        "{{MODIFIED_TIME}}": iso_time(post_date_modified(post)),
         "{{SECTION}}": attr(post.get("section", "Blog")),
         "{{JSONLD}}": jsonld_for_post(post),
         "{{BODY_CLASS}}": body_class,
@@ -824,7 +934,7 @@ def build_post_page(post, other, tpl, latest):
         "{{CONTENT}}": content,
         "{{APEX_CARD}}": read_template("apex-card.html"),
         "{{FOOTER_LABEL}}": attr(post.get("footer_label", SITE_FOOTER_LABEL)),
-        "{{SIDEBAR_PLAYLIST}}": sidebar_playlist_html(post),
+        "{{SIDEBAR_PLAYLIST}}": sidebar_playlist_html(post) + "\n" + sidebar_playbook_html(),
         "{{MARQUEE}}": marquee_html(latest),
     }
     for k, v in repl.items():
@@ -964,8 +1074,13 @@ def newsletter_thumbnail_urls(video_id):
     return f"{base}/maxresdefault.jpg", f"{base}/hqdefault.jpg"
 
 
-def load_newsletter_days():
-    """Read dated video picks. Newest date first. Fail the build on bad data."""
+def load_xrp_playbook():
+    """Read page updated date plus dated video picks. Newest day first.
+
+    `updated` is the explicit page/asset date behind the visible
+    UPDATED stamp. Hero or copy changes bump `updated` without
+    requiring a new video day.
+    """
     if not os.path.isfile(XRP_PLAYBOOK_JSON):
         sys.exit("data/xrp-playbook.json mangler")
     with open(XRP_PLAYBOOK_JSON, encoding="utf-8") as fh:
@@ -973,50 +1088,60 @@ def load_newsletter_days():
             payload = json.load(fh)
         except json.JSONDecodeError as exc:
             sys.exit(f"data/xrp-playbook.json: ugyldig JSON ({exc})")
-    if not isinstance(payload, list) or not payload:
-        sys.exit("data/xrp-playbook.json: forventet en ikke-tom liste med dager")
+    if not isinstance(payload, dict):
+        sys.exit("data/xrp-playbook.json: forventet objekt med updated og days")
+    updated = payload.get("updated")
+    day_entries = payload.get("days")
+    if not isinstance(updated, str):
+        sys.exit("data/xrp-playbook.json: mangler updated")
+    try:
+        datetime.date.fromisoformat(updated)
+    except ValueError:
+        sys.exit(f"data/xrp-playbook.json: ugyldig updated {updated!r}")
+    if not isinstance(day_entries, list) or not day_entries:
+        sys.exit("data/xrp-playbook.json: days må være en ikke-tom liste")
 
     days = []
     seen_dates = set()
-    for index, entry in enumerate(payload):
+    for index, entry in enumerate(day_entries):
         if not isinstance(entry, dict):
-            sys.exit(f"data/xrp-playbook.json[{index}]: forventet objekt")
+            sys.exit(f"data/xrp-playbook.json.days[{index}]: forventet objekt")
         iso_date = entry.get("date")
         videos = entry.get("videos")
         if not isinstance(iso_date, str):
-            sys.exit(f"data/xrp-playbook.json[{index}]: mangler date")
+            sys.exit(f"data/xrp-playbook.json.days[{index}]: mangler date")
         try:
             parsed = datetime.date.fromisoformat(iso_date)
         except ValueError:
-            sys.exit(f"data/xrp-playbook.json[{index}]: ugyldig date {iso_date!r}")
+            sys.exit(f"data/xrp-playbook.json.days[{index}]: ugyldig date {iso_date!r}")
         if iso_date in seen_dates:
             sys.exit(f"data/xrp-playbook.json: duplikat date {iso_date}")
         seen_dates.add(iso_date)
         if not isinstance(videos, list) or not videos:
-            sys.exit(f"data/xrp-playbook.json[{index}]: videos må være en ikke-tom liste")
+            sys.exit(f"data/xrp-playbook.json.days[{index}]: videos må være en ikke-tom liste")
         cleaned = []
         for video_index, video in enumerate(videos):
             if not isinstance(video, dict):
                 sys.exit(
-                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: forventet objekt"
+                    f"data/xrp-playbook.json.days[{index}].videos[{video_index}]: forventet objekt"
                 )
             title = video.get("title")
             channel = video.get("channel")
             url = video.get("url")
             if not all(isinstance(value, str) and value.strip() for value in (title, channel, url)):
                 sys.exit(
-                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
+                    f"data/xrp-playbook.json.days[{index}].videos[{video_index}]: "
                     "title, channel og url må være ikke-tom tekst"
                 )
             if not url.startswith("https://"):
                 sys.exit(
-                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
+                    f"data/xrp-playbook.json.days[{index}].videos[{video_index}]: "
                     "url må starte med https://"
                 )
             video_id = youtube_video_id(url.strip(), video.get("video_id"))
             if not video_id:
                 sys.exit(
-                    f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
+                    f"data/xrp-playbook.json.days[{index}].videos[{video_index}]: "
                     "kunne ikke lese YouTube video-id fra url"
                 )
             thumbnail = video.get("thumbnail")
@@ -1025,7 +1150,7 @@ def load_newsletter_days():
             else:
                 if not isinstance(thumbnail, str) or not thumbnail.startswith("https://"):
                     sys.exit(
-                        f"data/xrp-playbook.json[{index}].videos[{video_index}]: "
+                        f"data/xrp-playbook.json.days[{index}].videos[{video_index}]: "
                         "thumbnail må være en https-URL"
                     )
                 thumbnail = thumbnail.strip()
@@ -1041,7 +1166,12 @@ def load_newsletter_days():
         days.append({"date": parsed, "iso": iso_date, "videos": cleaned})
 
     days.sort(key=lambda item: item["date"], reverse=True)
-    return days
+    return {"updated": updated, "days": days}
+
+
+def load_newsletter_days():
+    """Backward-compatible day list. Page date lives on load_xrp_playbook()."""
+    return load_xrp_playbook()["days"]
 
 
 def newsletter_video_card(video):
@@ -1063,10 +1193,14 @@ def newsletter_video_card(video):
     )
 
 
-def newsletter_days_html(days):
+def newsletter_days_html(days, page_updated):
+    """Newest day uses the explicit page `updated` date, not the video-day date."""
     sections = []
-    for day in days:
-        heading = "UPDATED " + format_newsletter_date(day["iso"])
+    for index, day in enumerate(days):
+        if index == 0:
+            heading = "UPDATED " + format_newsletter_date(page_updated)
+        else:
+            heading = format_newsletter_date(day["iso"])
         cards = "\n".join(newsletter_video_card(video) for video in day["videos"])
         sections.append(
             f'      <section class="nl-day">\n'
@@ -1077,6 +1211,21 @@ def newsletter_days_html(days):
             f'      </section>'
         )
     return "\n".join(sections)
+
+
+def playbook_jsonld(page_updated):
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "xrp playbook",
+        "url": f"{SITE}/xrp-playbook/",
+        "dateModified": page_updated,
+    }
+    return (
+        '  <script type="application/ld+json">\n'
+        + json.dumps(payload, indent=2, ensure_ascii=False).replace("</", "<\\/")
+        + "\n  </script>"
+    )
 
 
 def newsletter_footer_html():
@@ -1153,6 +1302,7 @@ def build_xrp_playbook_page(posts):
     required = (
         "{{XRP_PLAYBOOK_CSS_HREF}}",
         "{{BLOG_CSS_HREF}}",
+        "{{PLAYBOOK_JSONLD}}",
         "{{PLAYBOOK_DAYS}}",
         "{{MARQUEE}}",
         "{{NAV}}",
@@ -1164,14 +1314,16 @@ def build_xrp_playbook_page(posts):
         if placeholder not in tpl:
             sys.exit(f"templates/xrp-playbook.html: mangler {placeholder}")
     latest = posts[0]
+    playbook = load_xrp_playbook()
     replacements = {
         "{{XRP_PLAYBOOK_CSS_HREF}}": attr(f"xrp-playbook.css?v={xrp_playbook_css_content_hash()}"),
         "{{BLOG_CSS_HREF}}": attr(f"../assets/blog.css?v={blog_css_content_hash()}"),
-        "{{PLAYBOOK_DAYS}}": newsletter_days_html(load_newsletter_days()),
+        "{{PLAYBOOK_JSONLD}}": playbook_jsonld(playbook["updated"]),
+        "{{PLAYBOOK_DAYS}}": newsletter_days_html(playbook["days"], playbook["updated"]),
         "{{MARQUEE}}": marquee_html(latest, root="../"),
         "{{NAV}}": newsletter_nav_html(),
         "{{APEX_CARD}}": newsletter_apex_card_html(),
-        "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html(),
+        "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html() + "\n" + sidebar_socials_html("../"),
         "{{FOOTER}}": newsletter_footer_html(),
     }
     out = tpl
@@ -1260,7 +1412,7 @@ def op_class(value, extra_class=""):
 
 
 def build_sitemap(posts):
-    latest_mod = max(p.get("modified", p["date"]) for p in posts)
+    latest_mod = max(post_lastmod(p) for p in posts)
     years = sorted({p["_date"].year for p in posts}, reverse=True)
     urls = []
 
@@ -1280,7 +1432,7 @@ def build_sitemap(posts):
 
     url(f"{SITE}/", latest_mod, "weekly", "1.0", hreflang=True)
     for p in posts:
-        url(canonical_url(p), p.get("modified", p["date"]), "monthly", "0.9", hreflang=True)
+        url(canonical_url(p), post_lastmod(p), "monthly", "0.9", hreflang=True)
     url(f"{SITE}/arkiv/", latest_mod, "monthly", "0.3", hreflang=True)
     for y in years:
         url(f"{SITE}/arkiv/{y}", latest_mod, "monthly", "0.3", hreflang=True)

@@ -228,6 +228,8 @@ main {
 /* Dato-linja under tittelen. Var inline style="margin-top: 8px;" i build.py;
    flyttet hit 2026-09-02 (AGENTS.md regel 9, fl4w #5). */
 .article-meta--date { margin-top: 8px; }
+/* Last updated: same quiet uppercase meta as the publish date. */
+.article-meta--updated { margin-top: 8px; margin-bottom: 24px; }
 
 /* object_position fra frontmatter (build.py OBJECT_POSITION_CLASSES).
    Var inline style="object-position:..." paa img/video. */
@@ -1884,7 +1886,8 @@ body.editorial-layout .home-bento-rail .promo-top {
   margin-bottom: 0;
 }
 body.editorial-layout .home-bento-rail .promo-word,
-body.editorial-layout .home-bento-rail .sidebar-promo--playbook .promo-word {
+body.editorial-layout .home-bento-rail .sidebar-promo--playbook .promo-word,
+body.editorial-layout .home-bento-rail .sidebar-promo--socials .promo-word {
   max-width: 100%;
   min-height: 0;
   font-size: 0.9375rem;
@@ -1922,7 +1925,8 @@ body.editorial-layout .home-bento-rail .promo-img {
     border-radius: 20px;
   }
   body.editorial-layout .home-bento-rail .promo-word,
-  body.editorial-layout .home-bento-rail .sidebar-promo--playbook .promo-word {
+  body.editorial-layout .home-bento-rail .sidebar-promo--playbook .promo-word,
+  body.editorial-layout .home-bento-rail .sidebar-promo--socials .promo-word {
     font-size: 1.0625rem;
     line-height: 1.15;
     margin: 0 0 6px;

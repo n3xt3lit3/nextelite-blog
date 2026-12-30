@@ -583,13 +583,23 @@ check(not os.path.exists(os.path.join(ROOT, "newsletter", "index.html"))
 newsletter_page = read("xrp-playbook/index.html")
 newsletter_css = read("xrp-playbook/xrp-playbook.css")
 with open(os.path.join(ROOT, "data", "xrp-playbook.json"), encoding="utf-8") as _newsletter_fh:
-    newsletter_days = json.load(_newsletter_fh)
-check(isinstance(newsletter_days, list) and newsletter_days,
-      "xrp playbook: data/xrp-playbook.json er en ikke-tom liste")
+    newsletter_payload = json.load(_newsletter_fh)
+check(isinstance(newsletter_payload, dict)
+      and isinstance(newsletter_payload.get("updated"), str)
+      and isinstance(newsletter_payload.get("days"), list)
+      and newsletter_payload["days"],
+      "xrp playbook: data/xrp-playbook.json har updated og en ikke-tom days-liste")
+newsletter_days = newsletter_payload["days"]
 newsletter_dates = [day.get("date") for day in newsletter_days]
 check(newsletter_dates == sorted(newsletter_dates, reverse=True),
       "xrp playbook: datoer står nyeste først")
-check("<title>xrp playbook — nextelite</title>" in newsletter_page
+check(newsletter_payload.get("updated") == "2026-12-30",
+      "xrp playbook: data/xrp-playbook.json updated er 2026-12-30")
+check("<title>xrp playbook</title>" in newsletter_page
+      and '<meta property="og:title" content="xrp playbook">' in newsletter_page
+      and '<meta name="twitter:title" content="xrp playbook">' in newsletter_page
+      and "— nextelite" not in newsletter_page
+      and "NextElite —" not in newsletter_page
       and ">xrp playbook</h1>" in newsletter_page
       and "Here are a few videos for today." not in newsletter_page
       and "Newsletter" not in newsletter_page
@@ -597,9 +607,15 @@ check("<title>xrp playbook — nextelite</title>" in newsletter_page
       and "/newsletter/" not in newsletter_page
       and "nextelite.no/playbook/" not in newsletter_page,
       "xrp playbook: tittel og undertittel")
-check('class="nl-day-heading">UPDATED 29 December 2026</h2>' in newsletter_page
-      and 'class="nl-day-heading">29 December 2026</h2>' not in newsletter_page,
-      "newsletter: UPDATED 29 December 2026")
+check('class="nl-day-heading">UPDATED 30 December 2026</h2>' in newsletter_page
+      and 'class="nl-day-heading">UPDATED 29 December 2026</h2>' not in newsletter_page
+      and 'class="nl-day-heading">29 December 2026</h2>' not in newsletter_page
+      and 'class="nl-day-heading">30 December 2026</h2>' not in newsletter_page,
+      "newsletter: UPDATED 30 December 2026")
+check('"dateModified": "2026-12-30"' in newsletter_page
+      and '"@type": "WebPage"' in newsletter_page
+      and "https://nextelite.no/xrp-playbook/" in newsletter_page,
+      "xrp playbook: JSON-LD dateModified 2026-12-30")
 check("SOMETHING BIG IS HAPPENING! IS XRP READY?!" in newsletter_page,
       "newsletter: SOMETHING BIG IS HAPPENING! IS XRP READY?!")
 check("Austin Hilton" in newsletter_page,
@@ -728,10 +744,21 @@ check('class="promo-word">Week 1</span>' in newsletter_page
       and 'class="promo-pill">spotify</span>' in newsletter_page
       and "https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL" in newsletter_page
       and 'src="../img/baklengs-spotify-week1.jpg"' in newsletter_page
-      and 'class="promo-rail home-bento-rail"' in newsletter_page,
-      "newsletter: week 1 spotify-kort")
-check("width: 204px" in newsletter_css
-      and "width: 153px" in newsletter_css
+      and 'class="promo-rail home-bento-rail"' in newsletter_page
+      and 'href="../links/"' in newsletter_page
+      and 'src="../img/links-avatar.jpg"' in newsletter_page
+      and 'alt="Nemine Steffensen"' in newsletter_page
+      and 'data-umami-event="playbook-socials"' in newsletter_page
+      and 'class="promo-name-line">Nemine</span>' in newsletter_page
+      and 'class="promo-name-line">Steffensen</span>' in newsletter_page
+      and 'class="promo-pill">socials</span>' in newsletter_page
+      and "text-transform: none" in newsletter_css
+      and "blog-tile.jpg" not in newsletter_page
+      and newsletter_page.find('class="promo-word">Week 1</span>') < newsletter_page.find('src="../img/links-avatar.jpg"'),
+      "newsletter: week 1 og socials i samme bento-rad")
+check("grid-template-columns: repeat(2, minmax(0, 1fr))" in newsletter_css
+      and "max-width: 316px" in newsletter_css
+      and "max-width: 420px" in newsletter_css
       and "padding: 12px" in newsletter_css
       and "padding: 10px" in newsletter_css
       and "border-radius: 20px" in newsletter_css
@@ -747,9 +774,11 @@ check("width: 204px" in newsletter_css
       and "aspect-ratio: 1 / 1" in newsletter_css
       and "border-radius: 8px" in newsletter_css
       and "height: 84px" not in newsletter_css
+      and "width: 204px" not in newsletter_css
+      and "width: 153px" not in newsletter_css
       and "affiliate-feature-name {\n  font-size: 36px;" not in newsletter_css
       and "affiliate-feature-name {\n    font-size: 32px;" not in newsletter_css,
-      "xrp playbook: week 1 matcher compact bento-proporsjoner fra / og /links/")
+      "xrp playbook: week 1 og socials matcher compact bento-proporsjoner fra / og /links/")
 check("border-left" not in newsletter_css,
       "newsletter: ingen farget venstrekant på kort")
 with open(os.path.join(ROOT, "xrp-playbook", "xrp-playbook.css"), "rb") as _newsletter_css_fh:
@@ -799,6 +828,19 @@ playbook_tangem_pos = newsletter_page.find("https://tangem.com/invite/BHDC5D")
 playbook_week_pos = newsletter_page.find('class="promo-rail home-bento-rail"')
 check(0 <= playbook_videos_pos < playbook_heading_pos < playbook_apex_pos < playbook_tangem_pos < playbook_week_pos,
       "xrp playbook: videoer, apex, tangem/nexo og week 1 i den rekkefølgen")
+check("nl-articles" not in newsletter_page
+      and "nl-article-card" not in newsletter_page
+      and "x articles" not in newsletter_page
+      and "x-artikler" not in newsletter_page
+      and "x-article-" not in newsletter_page
+      and "nl-article" not in newsletter_css
+      and not os.path.exists(os.path.join(ROOT, "img/x-article-behavior-science.jpg"))
+      and not os.path.exists(os.path.join(ROOT, "img/x-article-meme-edition.jpg")),
+      "xrp playbook: ingen x articles-seksjon eller coverfiler")
+check(not os.path.exists(os.path.join(ROOT, "img/blog-tile.jpg")),
+      "img/blog-tile.jpg er ikke en del av repoet")
+check(not os.path.exists(os.path.join(ROOT, "uploads")),
+      "uploads/ er ikke en del av repoet")
 
 # ── (f3) gjensidige krysslenker ────────────────
 
@@ -823,6 +865,16 @@ check('data-umami-event="home-xrp-playbook"' in home_page
       and ">socials</a>" in home_page
       and home_page.find('class="promo-word">Week 1</span>') < home_page.find('class="promo-word">xrp playbook</span>'),
       "forside: xrp playbook-bento erstatter apex-kortet")
+for post_name in ("snake-oil.html", "pakken-kom.html", "fotball.html", "forste-kamp.html"):
+    post_page = read(post_name)
+    check('class="promo-rail home-bento-rail"' in post_page
+          and 'class="promo-word">Week 1</span>' in post_page
+          and 'class="promo-word">xrp playbook</span>' in post_page
+          and 'href="/xrp-playbook/"' in post_page
+          and 'src="img/xrp-playbook-tile.jpg"' in post_page
+          and 'data-umami-event="post-xrp-playbook"' in post_page
+          and post_page.find('class="promo-word">Week 1</span>') < post_page.find('class="promo-word">xrp playbook</span>'),
+          f"{post_name}: week 1 og xrp playbook i samme bento-rad")
 check('href="https://nextelite.no/"' in links_page
       and 'href="https://nextelite.no/xrp-playbook/"' in links_page
       and "Newsletter" not in links_page
@@ -840,8 +892,10 @@ check('data-umami-event="home-xrp-playbook"' in home_page
       and 'data-umami-event="links-apex"' in links_page
       and 'data-umami-event="playbook-apex"' in newsletter_page
       and 'data-umami-event="playbook-tangem"' in newsletter_page
-      and 'data-umami-event="playbook-nexo"' in newsletter_page,
-      "umami: home-xrp-playbook, links-xrp-playbook, links-apex, playbook-apex, playbook-tangem, playbook-nexo")
+      and 'data-umami-event="playbook-nexo"' in newsletter_page
+      and 'data-umami-event="playbook-socials"' in newsletter_page
+      and 'data-umami-event="post-xrp-playbook"' in read("snake-oil.html"),
+      "umami: home-xrp-playbook, links-xrp-playbook, links-apex, playbook-apex, playbook-tangem, playbook-nexo, playbook-socials, post-xrp-playbook")
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 
@@ -1010,6 +1064,178 @@ for relpath in [
     raw_blue = [m for m in BROWSER_BLUE_MARKERS if m in page.lower()]
     check(not raw_blue, f"{relpath}: ingen rå nettleser-blå farge i markup",
           ", ".join(raw_blue))
+
+# ── (i) Last updated / dateModified ────────────
+# Visible Last updated is opt-in: only an explicit `updated` date strictly
+# after publish `date`. Existing `modified` values must not invent a line.
+
+print("(i) Last updated og dateModified")
+check(builder["post_shows_last_updated"]({"date": "2026-07-18"}) is False,
+      "updated-regel: manglende updated gir ingen synlig Last updated")
+check(builder["post_shows_last_updated"](
+          {"date": "2026-07-18", "updated": "2026-07-18"}) is False,
+      "updated-regel: updated lik date gir ingen synlig Last updated")
+check(builder["post_shows_last_updated"](
+          {"date": "2026-07-18", "modified": "2026-09-02"}) is False,
+      "updated-regel: modified alene gir ingen synlig Last updated")
+check(builder["post_shows_last_updated"](
+          {"date": "2026-07-18", "updated": "2026-12-30"}) is True,
+      "updated-regel: updated etter date viser Last updated")
+check(builder["post_date_modified"]({"date": "2026-07-18"}) == "2026-07-18",
+      "updated-regel: dateModified faller tilbake til date")
+check(builder["post_date_modified"](
+          {"date": "2026-07-18", "modified": "2026-09-02"}) == "2026-09-02",
+      "updated-regel: dateModified bruker modified når updated mangler")
+check(builder["post_date_modified"](
+          {"date": "2026-07-18", "modified": "2026-09-02",
+           "updated": "2026-12-30"}) == "2026-12-30",
+      "updated-regel: dateModified bruker updated når feltet finnes")
+
+for fname in sorted(os.listdir(POSTS_DIR)):
+    if not fname.endswith(".md") or _is_draft(os.path.join(POSTS_DIR, fname)):
+        continue
+    post = builder["parse_post"](os.path.join(POSTS_DIR, fname))
+    slug = post["slug"]
+    page = PAGES[slug]
+    jsonld_blocks = [json.loads(m.group(1)) for m in re.finditer(
+        r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', page, re.S)]
+    blogposting = next((block for block in jsonld_blocks
+                        if block.get("@type") == "BlogPosting"), None)
+    expected_modified = builder["post_date_modified"](post)
+    check(blogposting is not None
+          and blogposting.get("datePublished") == post["date"]
+          and blogposting.get("dateModified") == expected_modified,
+          f"{slug}: JSON-LD dateModified matcher {expected_modified}")
+    shows = builder["post_shows_last_updated"](post)
+    has_line = 'article-meta--updated' in page
+    if shows:
+        updated = post["updated"]
+        no_label = "OPPDATERT " + builder["format_post_date_no"](updated)
+        en_label = "UPDATED " + builder["format_post_date_en"](updated)
+        check(has_line and no_label in page and en_label in page,
+              f"{slug}: synlig Last updated {updated}")
+        check(blogposting.get("dateModified") == updated,
+              f"{slug}: JSON-LD dateModified matcher synlig updated")
+    else:
+        check(not has_line and "OPPDATERT " not in page,
+              f"{slug}: ingen Last updated uten updated etter publish date")
+
+# Synthetic render: a post with updated after date must emit the quiet line.
+for variant, renderer, escape_flag in (
+        ("index", "render_index_body", False),
+        ("vega", "render_vega_body", True)):
+    sample_post = next(
+        builder["parse_post"](os.path.join(POSTS_DIR, name))
+        for name in sorted(os.listdir(POSTS_DIR)) if name.endswith(".md")
+        and builder["parse_post"](os.path.join(POSTS_DIR, name)).get("variant", "index") == variant
+        and not _is_draft(os.path.join(POSTS_DIR, name)))
+    sample_post = dict(sample_post)
+    sample_post["updated"] = "2026-12-30"
+    rendered = builder[renderer](sample_post, sample_post)
+    check("article-meta--updated" in rendered
+          and "OPPDATERT 30. desember 2026" in rendered
+          and "UPDATED 30 December 2026" in rendered,
+          f"{variant}: updated etter date rendrer OPPDATERT / UPDATED")
+    sample_post["updated"] = sample_post["date"]
+    rendered_equal = builder[renderer](sample_post, sample_post)
+    check("article-meta--updated" not in rendered_equal,
+          f"{variant}: updated lik date rendrer ikke Last updated")
+    sample_post.pop("updated")
+    rendered_absent = builder[renderer](sample_post, sample_post)
+    check("article-meta--updated" not in rendered_absent,
+          f"{variant}: uten updated rendres ikke Last updated")
+
+published_posts = [
+    builder["parse_post"](os.path.join(POSTS_DIR, name))
+    for name in sorted(os.listdir(POSTS_DIR))
+    if name.endswith(".md") and not _is_draft(os.path.join(POSTS_DIR, name))
+]
+published_posts.sort(key=lambda item: (item["_date"], item["slug"]), reverse=True)
+latest_published = published_posts[0]
+if builder["post_shows_last_updated"](latest_published):
+    check("article-meta--updated" in PAGES["index"],
+          "forside: Last updated vises når nyeste post har updated etter date")
+else:
+    check("article-meta--updated" not in PAGES["index"],
+          "forside: ingen Last updated uten eksplisitt updated etter date")
+
+# ── bento: pill skal aldri gjenta heading ──────
+BENTO_PAGES = [
+    "index.html",
+    "links/index.html",
+    "xrp-playbook/index.html",
+    "snake-oil.html",
+    "pakken-kom.html",
+    "fotball.html",
+    "forste-kamp.html",
+]
+_CARD_RE = re.compile(
+    r'<aside class="sidebar-promo[^"]*"[^>]*>.*?</aside>',
+    re.DOTALL,
+)
+_LANG_RE = re.compile(
+    r'<span class="l-(?:no|en)">(.*?)</span>',
+    re.DOTALL,
+)
+
+
+def _span_inner(html, class_name):
+    start = html.find(f'<span class="{class_name}">')
+    if start < 0:
+        return None
+    i = start + len(f'<span class="{class_name}">')
+    depth = 1
+    while i < len(html) and depth:
+        next_open = html.find("<span", i)
+        next_close = html.find("</span>", i)
+        if next_close < 0:
+            return None
+        if next_open != -1 and next_open < next_close:
+            depth += 1
+            i = next_open + 5
+        else:
+            depth -= 1
+            if depth == 0:
+                return html[start + len(f'<span class="{class_name}">'):next_close]
+            i = next_close + 7
+    return None
+
+
+def _visible_texts(fragment):
+    langs = [norm(strip_tags(part)) for part in _LANG_RE.findall(fragment)]
+    if langs:
+        return [text for text in langs if text]
+    text = norm(strip_tags(fragment))
+    return [text] if text else []
+
+
+bento_repeat_hits = []
+bento_card_count = 0
+for page_name in BENTO_PAGES:
+    page_html = read(page_name)
+    for card in _CARD_RE.findall(page_html):
+        word_html = _span_inner(card, "promo-word")
+        pill_html = _span_inner(card, "promo-pill")
+        if word_html is None or pill_html is None:
+            bento_repeat_hits.append(f"{page_name}: mangler heading eller pill")
+            continue
+        bento_card_count += 1
+        headings = {text.lower() for text in _visible_texts(word_html)}
+        pills = {text.lower() for text in _visible_texts(pill_html)}
+        if headings & pills:
+            bento_repeat_hits.append(
+                f"{page_name}: pill {sorted(pills)} gjentar heading {sorted(headings)}"
+            )
+        if card.find('class="promo-word"') > card.find('class="promo-pill"'):
+            bento_repeat_hits.append(f"{page_name}: heading står ikke over pill")
+check(bento_card_count >= 14 and not bento_repeat_hits,
+      "bento: heading over pill, og ingen pill gjentar heading",
+      "; ".join(bento_repeat_hits) or f"kort={bento_card_count}")
+check("min-height: calc(1.15em * 2)" not in read("xrp-playbook/xrp-playbook.css"),
+      "xrp playbook: ingen reservert 2-linjers tittelhøyde")
+check('class="promo-name-line">Nemine</span>' in read("xrp-playbook/index.html")
+      and 'class="promo-name-line">Steffensen</span>' in read("xrp-playbook/index.html"),
+      "xrp playbook: Nemine Steffensen kan brytes ved fornavn og etternavn")
 
 # ── resultat ───────────────────────────────────
 

@@ -32,6 +32,10 @@ Repoet inneholder alltid ferdigbygd HTML — GitHub Pages serverer roten direkte
 Innholdsformat: frontmatter mellom `---`-linjer, deretter blokker som starter
 med `::paragraph`, `::image`, `::video`, `::section-label`, `::pull-quote` osv.
 `variant: vega` i frontmatter gir forste-kamp-utseendet (scopede CSS-avvik).
+Valgfritt `updated: ÅÅÅÅ-MM-DD` viser `OPPDATERT` / `UPDATED` bare når datoen
+er etter `date`. JSON-LD `dateModified` bruker `updated` når feltet finnes,
+ellers `modified` eller `date`. `/xrp-playbook/` leser sidens `updated` fra
+`data/xrp-playbook.json`, uavhengig av nyeste videodag.
 
 All blokk-tekst escapes automatisk (`<` og `>` blir ufarlig tekst). Skal en
 blokk inneholde ekte HTML (lenke, `<strong>`), legg til linja `html: true`

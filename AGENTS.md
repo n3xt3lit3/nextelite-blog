@@ -22,6 +22,7 @@ Ingen dependencies. Ren Python 3 stdlib. Node/npm brukes ikke.
 - All blokk-tekst escapes automatisk. Rå HTML krever eksplisitt `html: true` i blokken.
 - `variant: vega` i frontmatter gir forste-kamp-utseendet (scopede CSS-avvik).
 - `draft: true` = post er usynlig for nettet per draft-gate i `build.py`. Standard for pågående arbeid. Fjern eller sett `draft: false` når posten skal publiseres.
+- Valgfritt `updated: YYYY-MM-DD` i frontmatter. Synlig `OPPDATERT` / `UPDATED` vises bare når datoen er strengt etter `date`. Ikke auto-bump uendrede poster. JSON-LD `dateModified` bruker `updated` når feltet finnes.
 - Publisert / kladd / eksperiment-konvensjon: se README §Struktur.
 
 ## Stil
