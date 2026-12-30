@@ -376,7 +376,7 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-top {
 }
 
 body.xrp-playbook-page .promo-rail.home-bento-rail .promo-word,
-body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--blog .promo-word {
+body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-word {
   max-width: 100%;
   min-height: 0;
   font-size: 0.9375rem;
@@ -418,7 +418,7 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
   }
 
   body.xrp-playbook-page .promo-rail.home-bento-rail .promo-word,
-  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--blog .promo-word {
+  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-word {
     font-size: 1.0625rem;
     line-height: 1.15;
     margin: 0 0 6px;

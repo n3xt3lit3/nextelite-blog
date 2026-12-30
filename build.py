@@ -890,18 +890,17 @@ def sidebar_playbook_html(root="", umami_event="post-xrp-playbook"):
 </aside>"""
 
 
-def sidebar_blog_html(root="", umami_event="playbook-blog"):
-    """Twin bento tile for the blog home, using the Nyksund square crop."""
-    image = f"{root}img/blog-tile.jpg"
-    word = bi_text("blogg", "blog")
-    pill = bi_text("blogg", "blog")
-    return f"""<aside class="sidebar-promo sidebar-promo--blog" aria-label="blogg">
-  <a class="home-blog-card" href="/" data-umami-event="{attr(umami_event)}">
+def sidebar_socials_html(root="", umami_event="playbook-socials"):
+    """Twin bento tile for /links/, using the same avatar as the links page."""
+    image = f"{root}img/links-avatar.jpg"
+    href = f"{root}links/"
+    return f"""<aside class="sidebar-promo sidebar-promo--socials" aria-label="socials">
+  <a class="home-socials-card" href="{attr(href)}" data-umami-event="{attr(umami_event)}">
     <div class="promo-top">
-      <span class="promo-word">{word}</span>
-      <span class="promo-pill">{pill}</span>
+      <span class="promo-word">socials</span>
+      <span class="promo-pill">socials</span>
     </div>
-    <img class="promo-img" src="{attr(image)}" alt="" width="630" height="630">
+    <img class="promo-img" src="{attr(image)}" alt="Nemine Steffensen" width="512" height="512">
   </a>
 </aside>"""
 
@@ -1324,7 +1323,7 @@ def build_xrp_playbook_page(posts):
         "{{MARQUEE}}": marquee_html(latest, root="../"),
         "{{NAV}}": newsletter_nav_html(),
         "{{APEX_CARD}}": newsletter_apex_card_html(),
-        "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html() + "\n" + sidebar_blog_html("../"),
+        "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html() + "\n" + sidebar_socials_html("../"),
         "{{FOOTER}}": newsletter_footer_html(),
     }
     out = tpl
