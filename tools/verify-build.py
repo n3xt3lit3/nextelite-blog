@@ -747,6 +747,7 @@ check('class="promo-word">Week 1</span>' in newsletter_page
       and 'alt="Nemine Steffensen"' in newsletter_page
       and 'data-umami-event="playbook-socials"' in newsletter_page
       and 'class="promo-word">socials</span>' in newsletter_page
+      and 'class="promo-pill">links</span>' in newsletter_page
       and "blog-tile.jpg" not in newsletter_page
       and newsletter_page.find('class="promo-word">Week 1</span>') < newsletter_page.find('src="../img/links-avatar.jpg"'),
       "newsletter: week 1 og socials i samme bento-rad")
@@ -1190,6 +1191,77 @@ if builder["post_shows_last_updated"](latest_published):
 else:
     check("article-meta--updated" not in PAGES["index"],
           "forside: ingen Last updated uten eksplisitt updated etter date")
+
+# ── bento: pill skal aldri gjenta heading ──────
+BENTO_PAGES = [
+    "index.html",
+    "links/index.html",
+    "xrp-playbook/index.html",
+    "snake-oil.html",
+    "pakken-kom.html",
+    "fotball.html",
+    "forste-kamp.html",
+]
+_CARD_RE = re.compile(
+    r'<aside class="sidebar-promo[^"]*"[^>]*>.*?</aside>',
+    re.DOTALL,
+)
+_LANG_RE = re.compile(
+    r'<span class="l-(?:no|en)">(.*?)</span>',
+    re.DOTALL,
+)
+
+
+def _span_inner(html, class_name):
+    start = html.find(f'<span class="{class_name}">')
+    if start < 0:
+        return None
+    i = start + len(f'<span class="{class_name}">')
+    depth = 1
+    while i < len(html) and depth:
+        next_open = html.find("<span", i)
+        next_close = html.find("</span>", i)
+        if next_close < 0:
+            return None
+        if next_open != -1 and next_open < next_close:
+            depth += 1
+            i = next_open + 5
+        else:
+            depth -= 1
+            if depth == 0:
+                return html[start + len(f'<span class="{class_name}">'):next_close]
+            i = next_close + 7
+    return None
+
+
+def _visible_texts(fragment):
+    langs = [norm(strip_tags(part)) for part in _LANG_RE.findall(fragment)]
+    if langs:
+        return [text for text in langs if text]
+    text = norm(strip_tags(fragment))
+    return [text] if text else []
+
+
+bento_repeat_hits = []
+bento_card_count = 0
+for page_name in BENTO_PAGES:
+    page_html = read(page_name)
+    for card in _CARD_RE.findall(page_html):
+        word_html = _span_inner(card, "promo-word")
+        pill_html = _span_inner(card, "promo-pill")
+        if word_html is None or pill_html is None:
+            bento_repeat_hits.append(f"{page_name}: mangler heading eller pill")
+            continue
+        bento_card_count += 1
+        headings = {text.lower() for text in _visible_texts(word_html)}
+        pills = {text.lower() for text in _visible_texts(pill_html)}
+        if headings & pills:
+            bento_repeat_hits.append(
+                f"{page_name}: pill {sorted(pills)} gjentar heading {sorted(headings)}"
+            )
+check(bento_card_count >= 14 and not bento_repeat_hits,
+      "bento: ingen pill gjentar heading, case-insensitive",
+      "; ".join(bento_repeat_hits) or f"kort={bento_card_count}")
 
 # ── resultat ───────────────────────────────────
 

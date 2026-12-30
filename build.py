@@ -898,7 +898,7 @@ def sidebar_socials_html(root="", umami_event="playbook-socials"):
   <a class="home-socials-card" href="{attr(href)}" data-umami-event="{attr(umami_event)}">
     <div class="promo-top">
       <span class="promo-word">socials</span>
-      <span class="promo-pill">socials</span>
+      <span class="promo-pill">links</span>
     </div>
     <img class="promo-img" src="{attr(image)}" alt="Nemine Steffensen" width="512" height="512">
   </a>
