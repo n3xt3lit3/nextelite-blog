@@ -545,6 +545,7 @@ check('href="https://nextelite.no/xrp-playbook/"' in links_page
       and 'class="promo-word">challenges</span>' in links_page
       and 'src="../img/nextelite-logo-square.jpg"' in links_page
       and 'class="links-bento-rail"' in links_page
+      and "flex: 0 0 45%" in links_css
       and "Daily video picks" not in links_page
       and "object-fit: cover" in links_css
       and "border-left" not in links_css,
@@ -623,6 +624,8 @@ check("Ett forsøk til på nyttårsaften" in challenges_page
       and "snapchat.com/add/nemineelise" in challenges_page
       and "meme-kevin-hart-excuse-me.png" in challenges_page
       and "meme-frodo-not-today.png" in challenges_page
+      and 'meme-kevin-hart-excuse-me.png" width="800" height="800" alt="Kevin Hart: EXCUSE ME?" loading="lazy"' not in challenges_page
+      and 'meme-frodo-not-today.png" width="800" height="800" alt="Frodo Baggins: NOT TODAY" loading="lazy"' not in challenges_page
       and "Vinner du challenges, er du inne i NextElite" in challenges_page
       and "Win challenges and you are in NextElite" in challenges_page,
       "challenges: godkjent NO/EN-innhold, regler, memes og disclaimer")
@@ -644,7 +647,8 @@ check('href="../links/"' in challenges_page
       and 'href="../challenges/"' not in challenges_page,
       "challenges: tre krysslenker uten selvlenke")
 check("scroll-snap-type: x mandatory" in challenges_css
-      and "overflow-x: auto" in challenges_css,
+      and "overflow-x: auto" in challenges_css
+      and "flex: 0 0 45%" in challenges_css,
       "challenges: horisontal scroll-snap på krysslenker")
 with open(os.path.join(ROOT, "challenges", "challenges.css"), "rb") as _challenges_css_fh:
     challenges_css_hash = hashlib.sha256(_challenges_css_fh.read()).hexdigest()[:8]

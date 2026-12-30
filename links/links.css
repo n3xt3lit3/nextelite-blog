@@ -252,8 +252,8 @@ a.ps-btn,
 }
 
 .links-bento-rail .sidebar-promo {
-  flex: 0 0 calc((100% - 10px) / 2);
-  width: calc((100% - 10px) / 2);
+  flex: 0 0 45%;
+  width: 45%;
   min-width: 0;
   height: 100%;
   scroll-snap-align: start;
@@ -330,8 +330,9 @@ a.ps-btn,
   }
 
   .links-bento-rail .sidebar-promo {
-    flex-basis: calc((100% - 12px) / 2);
-    width: calc((100% - 12px) / 2);
+    flex: 0 0 45%;
+    flex-basis: 45%;
+    width: 45%;
   }
 
   .links-bento-rail .sidebar-promo a {

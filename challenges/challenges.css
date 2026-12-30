@@ -251,8 +251,8 @@ body.challenges-page .challenge-crosslinks::-webkit-scrollbar {
 
 body.editorial-layout.challenges-page .challenge-crosslinks .sidebar-promo,
 body.challenges-page.xrp-playbook-page .challenge-crosslinks .sidebar-promo {
-  flex: 0 0 calc((100% - 10px) / 2);
-  width: calc((100% - 10px) / 2);
+  flex: 0 0 45%;
+  width: 45%;
   min-width: 0;
   height: auto;
   scroll-snap-align: start;
