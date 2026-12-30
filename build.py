@@ -894,11 +894,11 @@ def sidebar_socials_html(root="", umami_event="playbook-socials"):
     """Twin bento tile for /links/, using the same avatar as the links page."""
     image = f"{root}img/links-avatar.jpg"
     href = f"{root}links/"
-    return f"""<aside class="sidebar-promo sidebar-promo--socials" aria-label="socials">
+    return f"""<aside class="sidebar-promo sidebar-promo--socials" aria-label="Nemine Steffensen">
   <a class="home-socials-card" href="{attr(href)}" data-umami-event="{attr(umami_event)}">
     <div class="promo-top">
-      <span class="promo-word">socials</span>
-      <span class="promo-pill">links</span>
+      <span class="promo-word">Nemine Steffensen</span>
+      <span class="promo-pill">socials</span>
     </div>
     <img class="promo-img" src="{attr(image)}" alt="Nemine Steffensen" width="512" height="512">
   </a>

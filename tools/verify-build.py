@@ -746,8 +746,9 @@ check('class="promo-word">Week 1</span>' in newsletter_page
       and 'src="../img/links-avatar.jpg"' in newsletter_page
       and 'alt="Nemine Steffensen"' in newsletter_page
       and 'data-umami-event="playbook-socials"' in newsletter_page
-      and 'class="promo-word">socials</span>' in newsletter_page
-      and 'class="promo-pill">links</span>' in newsletter_page
+      and 'class="promo-word">Nemine Steffensen</span>' in newsletter_page
+      and 'class="promo-pill">socials</span>' in newsletter_page
+      and "text-transform: none" in newsletter_css
       and "blog-tile.jpg" not in newsletter_page
       and newsletter_page.find('class="promo-word">Week 1</span>') < newsletter_page.find('src="../img/links-avatar.jpg"'),
       "newsletter: week 1 og socials i samme bento-rad")
