@@ -137,6 +137,10 @@ for relpath in [
     "img/baklengs-nyksund.jpg",
     "img/xrp-playbook-tile.jpg", "img/xrp-playbook-hero.jpg", "img/share-cards/xrp-playbook-og.jpg",
     "xrp-playbook/index.html", "xrp-playbook/xrp-playbook.css", "data/xrp-playbook.json",
+    "challenges/index.html", "challenges/challenges.css",
+    "img/leo-hero-16x9-glass.png", "img/meme-kevin-hart-excuse-me.png",
+    "img/meme-frodo-not-today.png", "img/myizDz0c5XA-hqdefault.jpg",
+    "img/wHx51zMqmcg-hqdefault.jpg", "img/nextelite-logo-square.jpg",
 ]:
     check(os.path.exists(os.path.join(ROOT, relpath)), f"finnes: /{relpath}")
 for d in ["img", "fonts", "share-cards"]:
@@ -426,7 +430,7 @@ check("All previews" not in links_page, "links: ingen All previews-knapp")
 check("preview-styles" not in links_page and "preview-styles" not in links_css,
       "links: ingen preview-styles-referanser")
 img_tags = re.findall(r"<img\b[^>]*>", links_page, flags=re.I)
-check(len(img_tags) == 4, "links: fire img-tag (profilavatar, nextelite.no-foto, week 1 og xrp playbook)",
+check(len(img_tags) == 5, "links: fem img-tag (profilavatar, nextelite.no-foto, challenges, week 1 og xrp playbook)",
       f"fant {len(img_tags)}")
 check(any("links-avatar." in tag and 'alt="Nemine Steffensen"' in tag
           for tag in img_tags),
@@ -439,6 +443,10 @@ check(any('src="../img/xrp-playbook-tile.jpg"' in tag
       "links: xrp playbook-kort bruker xrp-playbook-tile.jpg")
 check(any('src="../img/baklengs-spotify-week1.jpg"' in tag for tag in img_tags),
       "links: week 1-kort bruker baklengs-spotify-week1.jpg")
+check(any('src="../img/nextelite-logo-square.jpg"' in tag
+          and 'alt="Nextelite"' in tag
+          for tag in img_tags),
+      "links: challenges-kort bruker nextelite-logo-square.jpg")
 card_html = "".join(re.findall(r'<a class="ps-link-card[^"]*".*?</a>', links_page, flags=re.S))
 check('class="ps-link-card ps-link-card--blog"' in links_page
       and 'src="../img/baklengs-nyksund.jpg"' in card_html
@@ -509,6 +517,7 @@ check(f'href="../{newest_slug}.html"' in links_page
 required_links = [
     ("https://nextelite.no/", "links-blog", "nextelite.no"),
     ("https://nextelite.no/xrp-playbook/", "links-xrp-playbook", "xrp playbook"),
+    ("/challenges/", "links-challenges", "challenges"),
     ("https://www.skool.com/apex-crypto-community/about?ref=7516856c25c7465d9803f74c4ad4f589",
      "links-apex", "APEX"),
     ("https://www.youtube.com/@n3xt3lit3", "links-youtube", "YouTube"),
@@ -521,7 +530,7 @@ for href, event, label in required_links:
     check(f'href="{href}"' in links_page and f'data-umami-event="{event}"' in links_page
           and label in links_page,
           f"links: {event} → {href}")
-check(links_page.count("data-umami-event=") == 10, "links: 10 Umami-klikk-events")
+check(links_page.count("data-umami-event=") == 11, "links: 11 Umami-klikk-events")
 check(card_html.count("<svg") == 6,
       "links: inline SVG-ikoner på APEX, YouTube, X, Instagram, TikTok, Facebook")
 check('href="https://nextelite.no/xrp-playbook/"' in links_page
@@ -532,6 +541,9 @@ check('href="https://nextelite.no/xrp-playbook/"' in links_page
       and 'href="https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL"' in links_page
       and 'src="../img/baklengs-spotify-week1.jpg"' in links_page
       and 'src="../img/xrp-playbook-tile.jpg"' in links_page
+      and 'href="/challenges/"' in links_page
+      and 'class="promo-word">challenges</span>' in links_page
+      and 'src="../img/nextelite-logo-square.jpg"' in links_page
       and 'class="links-bento-rail"' in links_page
       and "Daily video picks" not in links_page
       and "object-fit: cover" in links_css
@@ -548,8 +560,9 @@ check(0 <= links_blog_pos < links_apex_pos < links_facebook_pos < links_rail_pos
       and "Crypto community · Annonselenke" in links_page
       and "tangem.com" not in links_page
       and "nexo.com" not in links_page
+      and links_page.find('class="promo-word">challenges</span>') < links_page.find('class="promo-word">Week 1</span>')
       and links_page.find('class="promo-word">Week 1</span>') < links_page.find('class="promo-word">xrp playbook</span>'),
-      "links: twin week 1 og xrp playbook under Facebook, APEX med annonselenke, uten Tangem/Nexo")
+      "links: challenges, week 1 og xrp playbook under Facebook, APEX med annonselenke, uten Tangem/Nexo")
 check("M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" in links_page,
       "links: offisiell X-logo path")
 check('fill="var(--ps-icon-skool-s, #1b36a8)"' in links_page
@@ -571,6 +584,80 @@ check('aria-label="Del lenkeside"' in links_page
       and 'role="status"' in links_page
       and 'aria-live="polite"' in links_page,
       "links: del-knapp, navigator.share og Kopiert-bekreftelse")
+
+# ── (f1) /challenges/ nyttårsaften ─────────────
+
+print("(f1) /challenges/ nyttårsaften")
+challenges_page = read("challenges/index.html")
+challenges_css = read("challenges/challenges.css")
+check("<title>challenges</title>" in challenges_page
+      and '<meta property="og:title" content="challenges">' in challenges_page
+      and '<meta name="twitter:title" content="challenges">' in challenges_page
+      and "NextElite —" not in challenges_page
+      and "— NextElite" not in challenges_page
+      and "— nextelite" not in challenges_page,
+      "challenges: tittel uten NextElite-strek")
+check('property="og:description"' not in challenges_page
+      and 'name="twitter:description"' not in challenges_page,
+      "challenges: ingen og:description eller twitter:description")
+check('property="og:image" content="https://nextelite.no/img/leo-hero-16x9-glass.png"' in challenges_page
+      and 'property="og:image:width" content="1280"' in challenges_page
+      and 'property="og:image:height" content="720"' in challenges_page
+      and 'name="twitter:card" content="summary_large_image"' in challenges_page
+      and 'name="twitter:image" content="https://nextelite.no/img/leo-hero-16x9-glass.png"' in challenges_page,
+      "challenges: og:image og twitter:image peker på 1280x720-hero")
+check('rel="canonical" href="https://nextelite.no/challenges/"' in challenges_page,
+      "challenges: canonical https://nextelite.no/challenges/")
+check("noindex" not in challenges_page.lower(), "challenges: ingen noindex")
+check("https://umami-alpha-gilt.vercel.app/script.js" in challenges_page
+      and 'data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"' in challenges_page,
+      "challenges: Umami-script")
+check("Ett forsøk til på nyttårsaften" in challenges_page
+      and "One more try on New Year's Eve" in challenges_page
+      and "31. desember 2026" in challenges_page
+      and "myizDz0c5XA" in challenges_page
+      and "wHx51zMqmcg" in challenges_page
+      and "EXTREME Tabata HIIT Workout av Caroline Girvan" in challenges_page
+      and "Super Veggie (Bryan Johnson)" in challenges_page
+      and "Null alkohol, røyk, snus eller kokain." in challenges_page
+      and "snapchat.com/add/nemineelise" in challenges_page
+      and "meme-kevin-hart-excuse-me.png" in challenges_page
+      and "meme-frodo-not-today.png" in challenges_page
+      and "Vinner du challenges, er du inne i NextElite" in challenges_page
+      and "Win challenges and you are in NextElite" in challenges_page,
+      "challenges: godkjent NO/EN-innhold, regler, memes og disclaimer")
+check('src="../img/leo-hero-16x9-glass.png"' in challenges_page
+      and 'class="challenge-blog-hero"' in challenges_page
+      and "aspect-ratio: 16 / 9" in challenges_css,
+      "challenges: 16:9 Leo-hero")
+check('href="../links/"' in challenges_page
+      and 'href="/xrp-playbook/"' in challenges_page
+      and 'href="https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL"' in challenges_page
+      and 'class="promo-word">Week 1</span>' in challenges_page
+      and 'class="promo-pill">spotify</span>' in challenges_page
+      and 'src="../img/baklengs-spotify-week1.jpg"' in challenges_page
+      and 'class="promo-pill">guide</span>' in challenges_page
+      and 'class="promo-pill">socials</span>' in challenges_page
+      and "challenge-crosslinks" in challenges_page
+      and challenges_page.count('class="sidebar-promo') == 3
+      and 'href="/challenges/"' not in challenges_page
+      and 'href="../challenges/"' not in challenges_page,
+      "challenges: tre krysslenker uten selvlenke")
+check("scroll-snap-type: x mandatory" in challenges_css
+      and "overflow-x: auto" in challenges_css,
+      "challenges: horisontal scroll-snap på krysslenker")
+with open(os.path.join(ROOT, "challenges", "challenges.css"), "rb") as _challenges_css_fh:
+    challenges_css_hash = hashlib.sha256(_challenges_css_fh.read()).hexdigest()[:8]
+check(f'<link rel="stylesheet" href="challenges.css?v={challenges_css_hash}">' in challenges_page,
+      f"challenges: stylesheet cache-bust challenges.css?v={challenges_css_hash}")
+check('class="marquee"' in challenges_page
+      and 'data-lang-btn="no"' in challenges_page
+      and 'data-lang-btn="en"' in challenges_page
+      and "mobile-back" in challenges_page
+      and '© 2026 NEMINEE STEFFENSEN ENK' in challenges_page,
+      "challenges: marquee, språkbryter, mobil-tilbake og magasin-footer")
+check("grok" not in challenges_page.lower() and "grok bot" not in challenges_page.lower(),
+      "challenges: ingen Grok-ord")
 
 # ── (f2) /xrp-playbook/ daglige videovalgt ────
 
@@ -933,6 +1020,7 @@ blog_pages = [
     ("snake-oil.html", "assets/blog.css"),
     ("arkiv/index.html", "../assets/blog.css"),
     ("arkiv/2026.html", "../assets/blog.css"),
+    ("challenges/index.html", "../assets/blog.css"),
 ]
 legal_line_1 = '<span class="footer-legal-line">© 2026 NEMINEE STEFFENSEN ENK</span>'
 legal_line_2 = '<span class="footer-legal-line">ORG.NR. <span class="footer-orgnr">926 490 486</span> · VESTERÅLEN</span>'
@@ -984,6 +1072,7 @@ FOOTER_PAGES = [
     "arkiv/index.html",
     "arkiv/2026.html",
     "xrp-playbook/index.html",
+    "challenges/index.html",
 ]
 
 
@@ -1082,6 +1171,7 @@ for relpath in [
     "index.html", "forste-kamp.html", "fotball.html", "pakken-kom.html",
     "snake-oil.html", "arkiv/index.html", "arkiv/2026.html",
     "xrp-playbook/index.html", "links/index.html",
+    "challenges/index.html",
 ]:
     page = read(relpath)
     raw_blue = [m for m in BROWSER_BLUE_MARKERS if m in page.lower()]
@@ -1193,6 +1283,7 @@ BENTO_PAGES = [
     "index.html",
     "links/index.html",
     "xrp-playbook/index.html",
+    "challenges/index.html",
     "snake-oil.html",
     "pakken-kom.html",
     "fotball.html",
@@ -1257,7 +1348,7 @@ for page_name in BENTO_PAGES:
             )
         if card.find('class="promo-word"') > card.find('class="promo-pill"'):
             bento_repeat_hits.append(f"{page_name}: heading står ikke over pill")
-check(bento_card_count >= 14 and not bento_repeat_hits,
+check(bento_card_count >= 18 and not bento_repeat_hits,
       "bento: heading over pill, og ingen pill gjentar heading",
       "; ".join(bento_repeat_hits) or f"kort={bento_card_count}")
 check("min-height: calc(1.15em * 2)" not in read("xrp-playbook/xrp-playbook.css"),

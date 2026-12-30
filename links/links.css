@@ -35,6 +35,7 @@
 
 html {
   background: var(--ps-bg);
+  overflow-x: hidden;
 }
 
 body {
@@ -46,6 +47,7 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 a {
@@ -230,18 +232,31 @@ a.ps-btn,
   --links-pill-bg: #67645d;
   --links-pill-text: #ffffff;
   --links-cover-outline: rgba(0, 0, 0, 0.06);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: nowrap;
   align-items: stretch;
   gap: 10px;
   width: 100%;
   max-width: 316px;
   margin: 20px auto 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.links-bento-rail::-webkit-scrollbar {
+  display: none;
 }
 
 .links-bento-rail .sidebar-promo {
+  flex: 0 0 calc((100% - 10px) / 2);
+  width: calc((100% - 10px) / 2);
   min-width: 0;
   height: 100%;
+  scroll-snap-align: start;
 }
 
 .links-bento-rail .sidebar-promo a {
@@ -312,6 +327,11 @@ a.ps-btn,
     margin-top: 24px;
     margin-left: calc((100% - 420px) / 2);
     margin-right: calc((100% - 420px) / 2);
+  }
+
+  .links-bento-rail .sidebar-promo {
+    flex-basis: calc((100% - 12px) / 2);
+    width: calc((100% - 12px) / 2);
   }
 
   .links-bento-rail .sidebar-promo a {

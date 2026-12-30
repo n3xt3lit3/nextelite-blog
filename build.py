@@ -11,6 +11,7 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post
   - xrp-playbook/index.html  daglige videovalgt fra data/xrp-playbook.json
     (`updated` styrer synlig UPDATED-stempel og JSON-LD dateModified)
+  - challenges/index.html  nyttårsaften-challenge med 16:9-hero og bento-krysslenker
   - sitemap.xml        alle poster + arkiv + boxing/medlemskap
   - feed.xml           RSS 2.0
 
@@ -1295,6 +1296,66 @@ def newsletter_playlist_html():
     return playlist.replace('src="img/', 'src="../img/')
 
 
+def challenges_css_content_hash():
+    """Short deterministic SHA-256 of challenges/challenges.css for cache-busting."""
+    css_path = os.path.join(ROOT, "challenges", "challenges.css")
+    with open(css_path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:8]
+
+
+def challenges_nav_html():
+    """Challenges nav: desktop BLOGG/SOCIALS, mobile back + SOCIALS."""
+    return '''<nav>
+  <div class="nav-left">
+    <a href="/" class="nav-link mobile-back" aria-label="Tilbake til nextelite.no" data-aria-no="Tilbake til nextelite.no" data-aria-en="Back to nextelite.no"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="20"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg></a>
+    <a href="/" class="nav-link" data-no="blogg" data-en="blog">blogg</a>
+    <a href="../links/" class="nav-link" data-no="socials" data-en="socials">socials</a>
+  </div>
+  <a href="/" class="nav-logo">nextelite</a>
+  <div class="nav-right">
+    <div class="lang-toggle desktop-lang">
+      <button class="lang-btn active" data-lang-btn="no">NO</button>
+      <span class="lang-sep">/</span>
+      <button class="lang-btn" data-lang-btn="en">EN</button>
+    </div>
+  </div>
+  <div class="lang-toggle mobile-lang">
+    <button class="lang-btn active" data-lang-btn="no">NO</button>
+    <span class="lang-sep">/</span>
+    <button class="lang-btn" data-lang-btn="en">EN</button>
+  </div>
+</nav>'''
+
+
+def build_challenges_page(posts):
+    """Approved /challenges/ page. Marquee follows the newest published post."""
+    tpl = read_template("challenges.html")
+    required = (
+        "{{CHALLENGES_CSS_HREF}}",
+        "{{BLOG_CSS_HREF}}",
+        "{{MARQUEE}}",
+        "{{NAV}}",
+        "{{FOOTER}}",
+    )
+    for placeholder in required:
+        if placeholder not in tpl:
+            sys.exit(f"templates/challenges.html: mangler {placeholder}")
+    latest = posts[0]
+    replacements = {
+        "{{CHALLENGES_CSS_HREF}}": attr(
+            f"challenges.css?v={challenges_css_content_hash()}"
+        ),
+        "{{BLOG_CSS_HREF}}": attr(f"../assets/blog.css?v={blog_css_content_hash()}"),
+        "{{MARQUEE}}": marquee_html(latest, root="../"),
+        "{{NAV}}": challenges_nav_html(),
+        "{{FOOTER}}": newsletter_footer_html(),
+    }
+    out = tpl
+    for placeholder, value in replacements.items():
+        out = out.replace(placeholder, value)
+    write_out(os.path.join("challenges", "index.html"), out)
+
+
 def build_xrp_playbook_page(posts):
     """Daily video picks. Cards and dates come from data/xrp-playbook.json."""
     tpl = read_template("xrp-playbook.html")
@@ -1541,6 +1602,7 @@ def main():
     build_arkiv_pages(posts, arkiv_tpl)
     build_links_page(posts)
     build_xrp_playbook_page(posts)
+    build_challenges_page(posts)
     build_sitemap(posts)
     build_feed(posts)
     print("build.py: OK")
