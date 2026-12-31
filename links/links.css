@@ -485,3 +485,7 @@ a.ps-btn,
     right: 24px;
   }
 }
+
+/* Bilingual pill spans (matches assets/blog.css lang toggle). */
+body[data-lang="no"] .l-en { display: none; }
+body[data-lang="en"] .l-no { display: none; }

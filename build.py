@@ -890,6 +890,14 @@ def sidebar_playlist_html(post):
 </aside>"""
 
 
+PLAYBOOK_PROMO_PILL = (
+    '<span class="promo-pill">'
+    '<span class="l-no" lang="no">krypto</span>'
+    '<span class="l-en" lang="en">crypto</span>'
+    '</span>'
+)
+
+
 def sidebar_playbook_html(root="", umami_event="post-xrp-playbook"):
     """Twin bento tile for /xrp-playbook/, matching / and /links/."""
     image = f"{root}img/xrp-playbook-tile.jpg"
@@ -897,7 +905,7 @@ def sidebar_playbook_html(root="", umami_event="post-xrp-playbook"):
   <a class="home-playbook-card" href="/xrp-playbook/" data-umami-event="{attr(umami_event)}">
     <div class="promo-top">
       <span class="promo-word">xrp playbook</span>
-      <span class="promo-pill">crypto</span>
+      {PLAYBOOK_PROMO_PILL}
     </div>
     <img class="promo-img" src="{attr(image)}" alt="xrp playbook" width="630" height="630">
   </a>
