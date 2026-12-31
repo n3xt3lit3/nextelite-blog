@@ -1349,6 +1349,7 @@ def build_challenges_page(posts):
         "{{MARQUEE}}",
         "{{NAV}}",
         "{{FOOTER}}",
+        "{{POST_NAV}}",
     )
     for placeholder in required:
         if placeholder not in tpl:
@@ -1362,6 +1363,7 @@ def build_challenges_page(posts):
         "{{MARQUEE}}": marquee_html(latest, root="../"),
         "{{NAV}}": challenges_nav_html(),
         "{{FOOTER}}": newsletter_footer_html(),
+        "{{POST_NAV}}": post_nav_html(latest, root="../"),
     }
     out = tpl
     for placeholder, value in replacements.items():
