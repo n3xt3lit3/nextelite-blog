@@ -664,6 +664,21 @@ check('class="marquee"' in challenges_page
       "challenges: marquee, språkbryter, mobil-tilbake og magasin-footer")
 check("grok" not in challenges_page.lower() and "grok bot" not in challenges_page.lower(),
       "challenges: ingen Grok-ord")
+check('class="post-nav fade-in"' in challenges_page
+      and 'href="../snake-oil.html" class="post-nav-link"' in challenges_page
+      and '<span class="l-no">les også</span><span class="l-en">also read</span>' in challenges_page
+      and "jeg har kjøpt snake oil. bokstavelig talt." in challenges_page
+      and "i bought snake oil. literally." in challenges_page
+      and '<span class="l-no">Juli 2026</span><span class="l-en">July 2026</span>' in challenges_page
+      and challenges_page.find("challenge-disclaimer") < challenges_page.find('class="post-nav fade-in"')
+      and challenges_page.find('class="post-nav fade-in"') < challenges_page.find("challenge-crosslinks"),
+      "challenges: les også peker på nyeste post under disclaimer")
+check(".post-nav {" in read("assets/blog.css")
+      and ".post-nav-label {" in read("assets/blog.css")
+      and ":where(body.editorial-layout) .post-nav" in read("assets/blog.css")
+      and "editorial-layout" in challenges_page
+      and 'href="../assets/blog.css?' in challenges_page,
+      "challenges: les også bruker bloggens post-nav CSS")
 
 # ── (f2) /xrp-playbook/ daglige videovalgt ────
 
