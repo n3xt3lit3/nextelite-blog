@@ -1324,6 +1324,13 @@ def challenges_css_content_hash():
         return hashlib.sha256(fh.read()).hexdigest()[:8]
 
 
+def highlighter_marks_css_content_hash():
+    """Short deterministic SHA-256 of assets/highlighter-marks.css for cache-busting."""
+    css_path = os.path.join(ROOT, "assets", "highlighter-marks.css")
+    with open(css_path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:8]
+
+
 def challenges_nav_html():
     """Challenges nav: desktop BLOGG/SOCIALS, mobile back + SOCIALS."""
     return '''<nav>
@@ -1353,6 +1360,7 @@ def build_challenges_page(posts):
     tpl = read_template("challenges.html")
     required = (
         "{{CHALLENGES_CSS_HREF}}",
+        "{{HIGHLIGHTER_MARKS_CSS_HREF}}",
         "{{BLOG_CSS_HREF}}",
         "{{MARQUEE}}",
         "{{NAV}}",
@@ -1366,6 +1374,9 @@ def build_challenges_page(posts):
     replacements = {
         "{{CHALLENGES_CSS_HREF}}": attr(
             f"challenges.css?v={challenges_css_content_hash()}"
+        ),
+        "{{HIGHLIGHTER_MARKS_CSS_HREF}}": attr(
+            f"../assets/highlighter-marks.css?v={highlighter_marks_css_content_hash()}"
         ),
         "{{BLOG_CSS_HREF}}": attr(f"../assets/blog.css?v={blog_css_content_hash()}"),
         "{{MARQUEE}}": marquee_html(latest, root="../"),
