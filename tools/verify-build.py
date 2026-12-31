@@ -698,6 +698,44 @@ check('class="post-nav fade-in"' in challenges_page
       and challenges_page.find("challenge-disclaimer") < challenges_page.find('class="post-nav fade-in"')
       and challenges_page.find('class="post-nav fade-in"') < challenges_page.find("challenge-crosslinks"),
       "challenges: les også peker på nyeste post under disclaimer")
+check('class="challenge-sponsors"' in challenges_page
+      and 'id="challenge-sponsors-heading"' in challenges_page
+      and "Våre challenges er sponset av:" in challenges_page
+      and "Our challenges are sponsored by:" in challenges_page
+      and "Vil du bli vår sponsor? Velg din plass" in challenges_page
+      and "Want to be our sponsor? Choose your spot" in challenges_page
+      and 'class="challenge-sponsor-marquee"' in challenges_page
+      and 'class="challenge-sponsor-marquee__viewport"' in challenges_page
+      and 'class="challenge-sponsor-marquee__track"' in challenges_page
+      and challenges_page.count('class="challenge-sponsor-slot"') == 10
+      and challenges_page.count('class="challenge-sponsor-marquee__group"') == 2
+      and 'Plass 01' in challenges_page
+      and 'Plass 02' in challenges_page
+      and 'Plass 03' in challenges_page
+      and 'Plass 04' in challenges_page
+      and 'Plass 05' in challenges_page
+      and 'Spot 01' in challenges_page
+      and 'Spot 02' in challenges_page
+      and 'Spot 03' in challenges_page
+      and 'Spot 04' in challenges_page
+      and 'Spot 05' in challenges_page
+      and challenges_page.count(">Ledig<") == 10
+      and challenges_page.count(">Open<") == 10
+      and 'mailto:nemine@nextelite.no?subject=Sponsor%20%E2%80%94%20NextElite%20Challenges%20(Spot%2001)' in challenges_page
+      and 'mailto:nemine@nextelite.no?subject=Sponsor%20%E2%80%94%20NextElite%20Challenges%20(Spot%2005)' in challenges_page
+      and 'mailto:nemine@nextelite.no?subject=Sponsor%20%E2%80%94%20NextElite%20Challenges"' in challenges_page
+      and challenges_page.count('tabindex="-1" aria-hidden="true"') >= 5
+      and challenges_page.find("challenge-disclaimer") < challenges_page.find('class="challenge-sponsors"')
+      and challenges_page.find('class="challenge-sponsors"') < challenges_page.find('class="post-nav fade-in"')
+      and '"dateModified": "2026-12-31"' in challenges_page
+      and "challenge-sponsor-scroll" in challenges_css
+      and "translateX(-50%)" in challenges_css
+      and "prefers-reduced-motion: reduce" in challenges_css
+      and "animation-play-state: paused" in challenges_css
+      and "mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)" in challenges_css
+      and "-webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)" in challenges_css
+      and "1px dashed rgba(0, 0, 0, 0.16)" in challenges_css,
+      "challenges: sponsor-marquee med NO/EN-copy og fem åpne plasser")
 check(".post-nav {" in read("assets/blog.css")
       and ".post-nav-label {" in read("assets/blog.css")
       and ":where(body.editorial-layout) .post-nav" in read("assets/blog.css")
