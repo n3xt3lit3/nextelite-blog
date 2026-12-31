@@ -144,7 +144,7 @@ for relpath in [
     "img/baklengs-nyksund.jpg",
     "img/xrp-playbook-tile.jpg", "img/xrp-playbook-hero.jpg", "img/share-cards/xrp-playbook-og.jpg",
     "xrp-playbook/index.html", "xrp-playbook/xrp-playbook.css", "data/xrp-playbook.json",
-    "challenges/index.html", "challenges/challenges.css",
+    "challenges/index.html", "challenges/challenges.css", "assets/highlighter-marks.css",
     "img/leo-hero-16x9-glass.png", "img/leo-hero-16x9-glass-clean.png",
     "img/meme-kevin-hart-excuse-me.png",
     "img/meme-frodo-not-today.png", "img/myizDz0c5XA-hqdefault.jpg",
@@ -629,7 +629,7 @@ check("Ett forsøk til<br>på nyttårsaften" in challenges_page
       and "wHx51zMqmcg" in challenges_page
       and "EXTREME Tabata HIIT Workout av Caroline Girvan" in challenges_page
       and "Super Veggie (Bryan Johnson)" in challenges_page
-      and "Null alkohol, røyk, snus eller kokain." in challenges_page
+      and '<span class="hl-underline hl-yellow">Null alkohol, røyk, snus eller kokain</span>.' in challenges_page
       and "snapchat.com/add/nemineelise" in challenges_page
       and "meme-kevin-hart-excuse-me.png" in challenges_page
       and "meme-frodo-not-today.png" in challenges_page
@@ -664,6 +664,21 @@ with open(os.path.join(ROOT, "challenges", "challenges.css"), "rb") as _challeng
     challenges_css_hash = hashlib.sha256(_challenges_css_fh.read()).hexdigest()[:8]
 check(f'<link rel="stylesheet" href="challenges.css?v={challenges_css_hash}">' in challenges_page,
       f"challenges: stylesheet cache-bust challenges.css?v={challenges_css_hash}")
+highlighter_marks_css = read("assets/highlighter-marks.css")
+with open(os.path.join(ROOT, "assets", "highlighter-marks.css"), "rb") as _hl_css_fh:
+    hl_css_hash = hashlib.sha256(_hl_css_fh.read()).hexdigest()[:8]
+check(f'<link rel="stylesheet" href="../assets/highlighter-marks.css?v={hl_css_hash}">' in challenges_page,
+      f"challenges: highlighter-marks.css cache-bust ?v={hl_css_hash}")
+check(".hl-squared" not in highlighter_marks_css,
+      "highlighter-marks.css: ingen .hl-squared (kun v1 tre farger)")
+check('class="hl-underline hl-pink">Siste måltid</span>' in challenges_page
+      and 'class="hl-underline hl-pink">Last meal</span>' in challenges_page
+      and 'class="hl-circle hl-cyan">Vannfaste fra kl. 18:30.</span>' in challenges_page
+      and 'class="hl-circle hl-cyan">Water fast from 18:30.</span>' in challenges_page
+      and 'class="hl-underline hl-yellow">No alcohol, smoking, snus, or cocaine</span>.' in challenges_page
+      and ".hl-underline" in highlighter_marks_css
+      and ".hl-circle" in highlighter_marks_css,
+      "challenges: godkjente v1 highlighter-merker NO/EN")
 check('class="marquee"' in challenges_page
       and 'data-lang-btn="no"' in challenges_page
       and 'data-lang-btn="en"' in challenges_page
