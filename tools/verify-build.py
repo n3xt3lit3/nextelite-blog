@@ -146,6 +146,7 @@ for relpath in [
     "xrp-playbook/index.html", "xrp-playbook/xrp-playbook.css", "data/xrp-playbook.json",
     "challenges/index.html", "challenges/challenges.css", "assets/highlighter-marks.css",
     "img/leo-hero-16x9-glass.png", "img/leo-hero-16x9-glass-clean.png",
+    "img/challenges-hero-mural-v8.jpg",
     "img/meme-kevin-hart-excuse-me.png",
     "img/meme-frodo-not-today.png", "img/myizDz0c5XA-hqdefault.jpg",
     "img/wHx51zMqmcg-hqdefault.jpg", "img/nextelite-logo-square.jpg",
@@ -610,12 +611,12 @@ check("<title>challenges</title>" in challenges_page
 check('property="og:description"' not in challenges_page
       and 'name="twitter:description"' not in challenges_page,
       "challenges: ingen og:description eller twitter:description")
-check('property="og:image" content="https://nextelite.no/img/leo-hero-16x9-glass-clean.png"' in challenges_page
-      and 'property="og:image:width" content="1280"' in challenges_page
-      and 'property="og:image:height" content="720"' in challenges_page
+check('property="og:image" content="https://nextelite.no/img/challenges-hero-mural-v8.jpg"' in challenges_page
+      and 'property="og:image:width" content="1600"' in challenges_page
+      and 'property="og:image:height" content="900"' in challenges_page
       and 'name="twitter:card" content="summary_large_image"' in challenges_page
-      and 'name="twitter:image" content="https://nextelite.no/img/leo-hero-16x9-glass-clean.png"' in challenges_page,
-      "challenges: og:image og twitter:image peker på 1280x720-hero")
+      and 'name="twitter:image" content="https://nextelite.no/img/challenges-hero-mural-v8.jpg"' in challenges_page,
+      "challenges: og:image og twitter:image peker på 1600x900-mural")
 check('rel="canonical" href="https://nextelite.no/challenges/"' in challenges_page,
       "challenges: canonical https://nextelite.no/challenges/")
 check("noindex" not in challenges_page.lower(), "challenges: ingen noindex")
@@ -638,10 +639,11 @@ check("Ett forsøk til<br>på nyttårsaften" in challenges_page
       and "Vinner du challenges, er du inne i NextElite" in challenges_page
       and "Win challenges and you are in NextElite" in challenges_page,
       "challenges: godkjent NO/EN-innhold, regler, memes og disclaimer")
-check('src="../img/leo-hero-16x9-glass-clean.png"' in challenges_page
+check('src="../img/challenges-hero-mural-v8.jpg"' in challenges_page
+      and 'width="1600" height="900"' in challenges_page
       and 'class="challenge-blog-hero"' in challenges_page
       and "aspect-ratio: 16 / 9" in challenges_css,
-      "challenges: 16:9 Leo-hero")
+      "challenges: 16:9 mural-hero")
 check('href="../links/"' in challenges_page
       and 'href="/xrp-playbook/"' in challenges_page
       and 'href="https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL"' in challenges_page
