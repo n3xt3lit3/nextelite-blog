@@ -25,6 +25,13 @@ import runpy
 import subprocess
 import sys
 
+PLAYBOOK_PROMO_PILL = (
+    '<span class="promo-pill">'
+    '<span class="l-no" lang="no">krypto</span>'
+    '<span class="l-en" lang="en">crypto</span>'
+    '</span>'
+)
+
 # Enkelte homebrew-Python-bygg har ødelagt pyexpat (dylib-mismatch).
 # XML-sjekkene (d)+(e) krever expat — fall tilbake til system-Python.
 try:
@@ -537,7 +544,7 @@ check(card_html.count("<svg") == 6,
       "links: inline SVG-ikoner på APEX, YouTube, X, Instagram, TikTok, Facebook")
 check('href="https://nextelite.no/xrp-playbook/"' in links_page
       and 'class="promo-word">xrp playbook</span>' in links_page
-      and 'class="promo-pill">crypto</span>' in links_page
+      and PLAYBOOK_PROMO_PILL in links_page
       and 'class="promo-word">Week 1</span>' in links_page
       and 'class="promo-pill">spotify</span>' in links_page
       and 'href="https://open.spotify.com/playlist/1bag4cb83tQ1TxEwUqUJOL"' in links_page
@@ -641,7 +648,8 @@ check('href="../links/"' in challenges_page
       and 'class="promo-word">Week 1</span>' in challenges_page
       and 'class="promo-pill">spotify</span>' in challenges_page
       and 'src="../img/baklengs-spotify-week1.jpg"' in challenges_page
-      and 'class="promo-pill">guide</span>' in challenges_page
+      and PLAYBOOK_PROMO_PILL in challenges_page
+      and 'promo-pill">guide</span>' not in challenges_page
       and 'class="promo-pill">socials</span>' in challenges_page
       and "challenge-crosslinks" in challenges_page
       and challenges_page.count('class="sidebar-promo') == 3
@@ -963,7 +971,7 @@ check('data-umami-event="home-xrp-playbook"' in home_page
       and 'class="home-playbook-card"' in home_page
       and 'href="/xrp-playbook/"' in home_page
       and 'class="promo-word">xrp playbook</span>' in home_page
-      and 'class="promo-pill">crypto</span>' in home_page
+      and PLAYBOOK_PROMO_PILL in home_page
       and 'src="img/xrp-playbook-tile.jpg"' in home_page
       and 'class="promo-rail home-bento-rail blog-challenges-rail"' in home_page
       and "Daglige XRP-videotips · Ikke finansråd" not in home_page
@@ -998,6 +1006,8 @@ for post_name in ("snake-oil.html", "pakken-kom.html", "fotball.html", "forste-k
           and 'href="/xrp-playbook/"' in post_page
           and 'src="img/xrp-playbook-tile.jpg"' in post_page
           and 'data-umami-event="post-xrp-playbook"' in post_page
+          and PLAYBOOK_PROMO_PILL in post_page
+          and 'promo-pill">guide</span>' not in post_page
           and post_page.find('class="promo-word">challenges</span>') < post_page.find('class="promo-word">Week 1</span>')
           and post_page.find('class="promo-word">Week 1</span>') < post_page.find('class="promo-word">xrp playbook</span>'),
           f"{post_name}: challenges, week 1 og xrp playbook i samme bento-rad")
