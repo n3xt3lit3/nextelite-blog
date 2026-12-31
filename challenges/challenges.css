@@ -86,6 +86,10 @@ body.editorial-layout .challenges-main .challenge-content h1#challenge-title {
   overflow-wrap: break-word;
 }
 
+.challenges-main .challenge-rules > li:last-child {
+  border-bottom: 0;
+}
+
 body.challenges-page .challenges-main .challenge-rules a,
 body.challenges-page .challenges-main .challenge-rules a:visited,
 body.challenges-page .challenges-main .challenge-dm a,
