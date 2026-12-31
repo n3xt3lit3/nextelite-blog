@@ -622,8 +622,8 @@ check("noindex" not in challenges_page.lower(), "challenges: ingen noindex")
 check("https://umami-alpha-gilt.vercel.app/script.js" in challenges_page
       and 'data-website-id="71ca9de2-6862-426f-8db6-310c55b662bc"' in challenges_page,
       "challenges: Umami-script")
-check("Ett forsøk til på nyttårsaften" in challenges_page
-      and "One more try on New Year's Eve" in challenges_page
+check("Ett forsøk til<br>på nyttårsaften" in challenges_page
+      and "One more try<br>on New Year's Eve" in challenges_page
       and "31. desember 2026" in challenges_page
       and "myizDz0c5XA" in challenges_page
       and "wHx51zMqmcg" in challenges_page
