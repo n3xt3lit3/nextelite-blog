@@ -1005,16 +1005,19 @@ check('class="promo-rail home-bento-rail blog-challenges-rail"' in home_page
       and 'class="promo-word">challenges</span>' in home_page
       and 'class="l-no" lang="no">31. des</span>' in home_page
       and 'class="l-en" lang="en">Dec 31</span>' in home_page
-      and 'src="img/leo-square-glass-text.png"' in home_page
-      and 'width="800" height="800"' in home_page
+      and 'src="img/nextelite-logo-square.jpg"' in home_page
+      and 'alt="Nextelite"' in home_page
+      and 'width="1000" height="1000"' in home_page
       and "flex: 0 0 45%" in read("assets/blog.css"),
-      "forside: challenges-kort med 31. des og leo-square-glass-text.png")
+      "forside: challenges-kort med 31. des og nextelite-logo-square.jpg")
 for post_name in ("snake-oil.html", "pakken-kom.html", "fotball.html", "forste-kamp.html"):
     post_page = read(post_name)
     check('class="promo-rail home-bento-rail blog-challenges-rail"' in post_page
           and 'class="promo-word">challenges</span>' in post_page
           and 'href="/challenges/"' in post_page
-          and 'src="img/leo-square-glass-text.png"' in post_page
+          and 'src="img/nextelite-logo-square.jpg"' in post_page
+          and 'alt="Nextelite"' in post_page
+          and 'width="1000" height="1000"' in post_page
           and 'data-umami-event="post-challenges"' in post_page
           and 'class="l-no" lang="no">31. des</span>' in post_page
           and 'class="l-en" lang="en">Dec 31</span>' in post_page
