@@ -1965,8 +1965,8 @@ body.editorial-layout .home-bento-rail .promo-img {
 }
 
 /* Homepage and blog posts: 3-card challenges / week 1 / xrp playbook scroll row.
-   /xrp-playbook/ keeps the 2-column home-bento-rail. /links/ and /challenges/
-   keep their own rails. */
+   /xrp-playbook/ uses a 3-column challenges / week 1 / socials rail. /links/
+   and /challenges/ keep their own rails. */
 body.editorial-layout .home-bento-rail.blog-challenges-rail,
 body.editorial-layout .home-bento-rail.blog-challenges-rail.promo-rail {
   position: static;

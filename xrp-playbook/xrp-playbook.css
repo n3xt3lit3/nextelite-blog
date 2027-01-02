@@ -1,6 +1,11 @@
 /* /xrp-playbook/ — compact daily video picks in the nextelite.no bento system.
    Tokens, marquee, nav, apex, playlist, and footer come from assets/blog.css. */
 
+html,
+body.xrp-playbook-page {
+  overflow-x: hidden;
+}
+
 body.xrp-playbook-page {
   --ps-icon-skool-s: #1b36a8;
   --ps-icon-skool-k: #e13521;
@@ -316,7 +321,7 @@ body.xrp-playbook-page .apex-bottom-section h2 {
 }
 
 /* Apex keeps the nextelite.no homepage card width.
-   Week 1 and blog share the same 2-column home-bento-rail as / and /links/. */
+   challenges, week 1, and socials share a 3-column home-bento-rail. */
 body.xrp-playbook-page .apex-bottom-section {
   width: calc(100% - 48px);
   max-width: 520px;
@@ -333,12 +338,12 @@ body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail {
   position: static;
   inset: auto;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-content: stretch;
   align-items: stretch;
   gap: 10px;
   width: calc(100% - 48px);
-  max-width: 316px;
+  max-width: 520px;
   margin: 0 auto 20px;
   padding: 0;
   transform: none;
@@ -383,10 +388,14 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .prom
   overflow-wrap: normal;
 }
 body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-word {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   text-transform: none;
+  white-space: normal;
 }
 body.xrp-playbook-page .promo-rail.home-bento-rail .promo-name-line {
-  display: inline;
+  display: block;
 }
 
 body.xrp-playbook-page .promo-rail.home-bento-rail .promo-pill {
@@ -412,7 +421,7 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
   body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail {
     gap: 12px;
     width: calc(100% - 48px);
-    max-width: 420px;
+    max-width: 520px;
     margin: 0 auto 20px;
   }
 
@@ -439,20 +448,16 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
 
 @media (max-width: 639px) {
   body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-top {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "first pill"
-      "last last";
-    align-items: center;
-    column-gap: 6px;
-    row-gap: 5px;
-    margin: 0 0 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0;
   }
 
   body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-word {
-    display: contents;
-    margin: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 5px;
     white-space: normal;
   }
 
@@ -466,21 +471,6 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
     text-transform: none;
     white-space: nowrap;
   }
-
-  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-name-line:first-child {
-    grid-area: first;
-  }
-
-  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-name-line:last-child {
-    grid-area: last;
-  }
-
-  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-pill {
-    grid-area: pill;
-    margin: 0;
-    justify-self: end;
-    align-self: center;
-  }
 }
 
 @media (min-width: 1200px) {
@@ -488,9 +478,9 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
     position: static;
     inset: auto;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: calc(100% - 48px);
-    max-width: 420px;
+    max-width: 520px;
     margin: 0 auto 20px;
     padding: 0;
     max-height: none;
@@ -508,9 +498,9 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
     position: static;
     inset: auto;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: calc(100% - 48px);
-    max-width: 420px;
+    max-width: 520px;
     margin: 0 auto 20px;
     padding: 0;
     max-height: none;
@@ -526,7 +516,7 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
 @media (max-width: 639px) {
   body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail {
     width: calc(100% - 48px);
-    max-width: 316px;
+    max-width: 520px;
     margin: 0 auto 20px;
     padding: 0;
     gap: 10px;
@@ -541,7 +531,7 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
 
   body.xrp-playbook-page .promo-rail.home-bento-rail {
     width: calc(100% - 40px);
-    max-width: 316px;
+    max-width: 520px;
   }
 }
 
@@ -553,7 +543,7 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
 
   body.xrp-playbook-page .promo-rail.home-bento-rail {
     width: calc(100% - 2 * var(--layout-gutter));
-    max-width: 316px;
+    max-width: 520px;
   }
 
   .nl-ref-card {
@@ -593,10 +583,26 @@ body.xrp-playbook-page .promo-rail.home-bento-rail .promo-img {
   body.xrp-playbook-page .promo-rail.home-bento-rail,
   body.xrp-playbook-page.editorial-layout .promo-rail.home-bento-rail {
     width: calc(100% - 2 * var(--layout-gutter));
-    max-width: 316px;
+    max-width: 520px;
     margin: 0 auto 20px;
     padding: 0;
-    gap: 10px;
+    gap: 8px;
+  }
+
+  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo a {
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  body.xrp-playbook-page .promo-rail.home-bento-rail .promo-word,
+  body.xrp-playbook-page .promo-rail.home-bento-rail .sidebar-promo--socials .promo-word {
+    font-size: 0.8125rem;
+    white-space: normal;
+  }
+
+  body.xrp-playbook-page .promo-rail.home-bento-rail .promo-pill {
+    font-size: 10px;
+    padding: 2px 7px;
   }
 
   body.xrp-playbook-page .promo-rail.home-bento-rail .promo-top {

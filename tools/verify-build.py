@@ -400,8 +400,17 @@ for required in [
     f"{SITE}/", f"{SITE}/forste-kamp", f"{SITE}/pakken-kom", f"{SITE}/fotball",
     f"{SITE}/arkiv/", f"{SITE}/arkiv/2026",
     f"{SITE}/boxing/", f"{SITE}/medlemskap/",
+    f"{SITE}/challenges/", f"{SITE}/links/", f"{SITE}/xrp-playbook/",
 ]:
     check(required in locs, f"sitemap: {required}")
+sitemap_lastmods = {
+    el.find("s:loc", ns).text: (el.find("s:lastmod", ns).text if el.find("s:lastmod", ns) is not None else None)
+    for el in sm.getroot().findall("s:url", ns)
+}
+check(sitemap_lastmods.get(f"{SITE}/challenges/") == "2027-01-02",
+      "sitemap: /challenges/ lastmod 2027-01-02")
+check(sitemap_lastmods.get(f"{SITE}/xrp-playbook/") == "2027-01-02",
+      "sitemap: /xrp-playbook/ lastmod 2027-01-02")
 
 # ── (e) feed ───────────────────────────────────
 
@@ -625,7 +634,8 @@ check("https://umami-alpha-gilt.vercel.app/script.js" in challenges_page
       "challenges: Umami-script")
 check("Ett forsøk til<br>på nyttårsaften" in challenges_page
       and "One more try<br>on New Year's Eve" in challenges_page
-      and "31. desember 2026" in challenges_page
+      and "31. DES 2026" in challenges_page
+      and "31 DEC 2026" in challenges_page
       and "myizDz0c5XA" in challenges_page
       and "wHx51zMqmcg" in challenges_page
       and "EXTREME Tabata HIIT Workout av Caroline Girvan" in challenges_page
@@ -704,6 +714,27 @@ check(".post-nav {" in read("assets/blog.css")
       and "editorial-layout" in challenges_page
       and 'href="../assets/blog.css?' in challenges_page,
       "challenges: les også bruker bloggens post-nav CSS")
+check("Challenge-historikk" in challenges_page
+      and "Challenge History" in challenges_page
+      and "LOCKED IN" in challenges_page
+      and '"dateModified": "2027-01-02"' in challenges_page
+      and "OPPDATERT 2. JAN 2027" in challenges_page
+      and "UPDATED 2 JAN 2027" in challenges_page
+      and "Neste challenge kommer snart." in challenges_page
+      and "Next challenge coming soon." in challenges_page
+      and challenges_page.find("challenges-page-header") < challenges_page.find("Challenge-historikk")
+      and challenges_page.find("Challenge-historikk") < challenges_page.find("Ett forsøk til<br>på nyttårsaften")
+      and challenges_page.find("LOCKED IN") < challenges_page.find("Ett forsøk til<br>på nyttårsaften")
+      and 'src="../img/challenges-hero-mural-v8.jpg"' in challenges_page
+      and challenges_page.count("<li") >= 6
+      and 'class="hl-underline hl-pink">Siste måltid</span>' in challenges_page
+      and 'class="hl-circle hl-cyan">Vannfaste fra kl. 18:30.</span>' in challenges_page
+      and 'class="hl-underline hl-yellow">Null alkohol, røyk, snus eller kokain</span>.' in challenges_page
+      and "background: var(--challenge-locked-bg)" in challenges_css
+      and "--challenge-locked-bg: #111111" in challenges_css
+      and "--challenge-locked-text: #ffffff" in challenges_css
+      and "border-left" not in challenges_css,
+      "challenges: historikk, LOCKED IN, 2027-01-02, mural og seks NYE-regler")
 
 # ── (f2) /xrp-playbook/ daglige videovalgt ────
 
@@ -726,8 +757,8 @@ newsletter_days = newsletter_payload["days"]
 newsletter_dates = [day.get("date") for day in newsletter_days]
 check(newsletter_dates == sorted(newsletter_dates, reverse=True),
       "xrp playbook: datoer står nyeste først")
-check(newsletter_payload.get("updated") == "2026-12-30",
-      "xrp playbook: data/xrp-playbook.json updated er 2026-12-30")
+check(newsletter_payload.get("updated") == "2027-01-02",
+      "xrp playbook: data/xrp-playbook.json updated er 2027-01-02")
 check("<title>xrp playbook</title>" in newsletter_page
       and '<meta property="og:title" content="xrp playbook">' in newsletter_page
       and '<meta name="twitter:title" content="xrp playbook">' in newsletter_page
@@ -740,15 +771,16 @@ check("<title>xrp playbook</title>" in newsletter_page
       and "/newsletter/" not in newsletter_page
       and "nextelite.no/playbook/" not in newsletter_page,
       "xrp playbook: tittel og undertittel")
-check('class="nl-day-heading">UPDATED 30 December 2026</h2>' in newsletter_page
+check('class="nl-day-heading">UPDATED 2 January 2027</h2>' in newsletter_page
+      and 'class="nl-day-heading">UPDATED 30 December 2026</h2>' not in newsletter_page
       and 'class="nl-day-heading">UPDATED 29 December 2026</h2>' not in newsletter_page
       and 'class="nl-day-heading">29 December 2026</h2>' not in newsletter_page
       and 'class="nl-day-heading">30 December 2026</h2>' not in newsletter_page,
-      "newsletter: UPDATED 30 December 2026")
-check('"dateModified": "2026-12-30"' in newsletter_page
+      "newsletter: UPDATED 2 January 2027")
+check('"dateModified": "2027-01-02"' in newsletter_page
       and '"@type": "WebPage"' in newsletter_page
       and "https://nextelite.no/xrp-playbook/" in newsletter_page,
-      "xrp playbook: JSON-LD dateModified 2026-12-30")
+      "xrp playbook: JSON-LD dateModified 2027-01-02")
 check("SOMETHING BIG IS HAPPENING! IS XRP READY?!" in newsletter_page,
       "newsletter: SOMETHING BIG IS HAPPENING! IS XRP READY?!")
 check("Austin Hilton" in newsletter_page,
@@ -887,11 +919,20 @@ check('class="promo-word">Week 1</span>' in newsletter_page
       and 'class="promo-pill">socials</span>' in newsletter_page
       and "text-transform: none" in newsletter_css
       and "blog-tile.jpg" not in newsletter_page
-      and newsletter_page.find('class="promo-word">Week 1</span>') < newsletter_page.find('src="../img/links-avatar.jpg"'),
-      "newsletter: week 1 og socials i samme bento-rad")
-check("grid-template-columns: repeat(2, minmax(0, 1fr))" in newsletter_css
-      and "max-width: 316px" in newsletter_css
-      and "max-width: 420px" in newsletter_css
+      and newsletter_page.find('class="promo-word">challenges</span>') < newsletter_page.find('class="promo-word">Week 1</span>')
+      and newsletter_page.find('class="promo-word">Week 1</span>') < newsletter_page.find('src="../img/links-avatar.jpg"')
+      and 'href="/challenges/"' in newsletter_page
+      and 'src="../img/nextelite-logo-square.jpg"' in newsletter_page
+      and 'alt="Nextelite"' in newsletter_page
+      and 'width="1000" height="1000"' in newsletter_page
+      and 'class="l-no" lang="no">31. des</span>' in newsletter_page
+      and 'class="l-en" lang="en">Dec 31</span>' in newsletter_page
+      and 'data-umami-event="playbook-challenges"' in newsletter_page
+      and newsletter_page.count('class="sidebar-promo') == 3,
+      "newsletter: challenges, week 1 og socials i samme bento-rad")
+check("grid-template-columns: repeat(3, minmax(0, 1fr))" in newsletter_css
+      and "max-width: 520px" in newsletter_css
+      and "repeat(2, minmax(0, 1fr))" not in newsletter_css
       and "padding: 12px" in newsletter_css
       and "padding: 10px" in newsletter_css
       and "border-radius: 20px" in newsletter_css
@@ -911,7 +952,7 @@ check("grid-template-columns: repeat(2, minmax(0, 1fr))" in newsletter_css
       and "width: 153px" not in newsletter_css
       and "affiliate-feature-name {\n  font-size: 36px;" not in newsletter_css
       and "affiliate-feature-name {\n    font-size: 32px;" not in newsletter_css,
-      "xrp playbook: week 1 og socials matcher compact bento-proporsjoner fra / og /links/")
+      "xrp playbook: challenges, week 1 og socials matcher compact 3-kolonne bento")
 check("border-left" not in newsletter_css,
       "newsletter: ingen farget venstrekant på kort")
 with open(os.path.join(ROOT, "xrp-playbook", "xrp-playbook.css"), "rb") as _newsletter_css_fh:
@@ -1073,8 +1114,9 @@ check('data-umami-event="home-xrp-playbook"' in home_page
       and 'data-umami-event="playbook-tangem"' in newsletter_page
       and 'data-umami-event="playbook-nexo"' in newsletter_page
       and 'data-umami-event="playbook-socials"' in newsletter_page
+      and 'data-umami-event="playbook-challenges"' in newsletter_page
       and 'data-umami-event="post-xrp-playbook"' in read("snake-oil.html"),
-      "umami: home-xrp-playbook, links-xrp-playbook, links-apex, playbook-apex, playbook-tangem, playbook-nexo, playbook-socials, post-xrp-playbook")
+      "umami: home-xrp-playbook, links-xrp-playbook, links-apex, playbook-apex, playbook-tangem, playbook-nexo, playbook-socials, playbook-challenges, post-xrp-playbook")
 
 # ── (g) Alt 2 footer + blog.css cache-bust ─────
 

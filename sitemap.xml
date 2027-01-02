@@ -67,6 +67,32 @@
   </url>
 
   <url>
+    <loc>https://nextelite.no/challenges/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://nextelite.no/challenges/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextelite.no/challenges/"/>
+  </url>
+
+  <url>
+    <loc>https://nextelite.no/links/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://nextelite.no/links/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextelite.no/links/"/>
+  </url>
+
+  <url>
+    <loc>https://nextelite.no/xrp-playbook/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://nextelite.no/xrp-playbook/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextelite.no/xrp-playbook/"/>
+  </url>
+
+  <url>
     <loc>https://nextelite.no/boxing/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
