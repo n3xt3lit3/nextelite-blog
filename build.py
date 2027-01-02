@@ -11,8 +11,8 @@ Leser content/posts/YYYY-MM-DD-slug.md (NO+EN i samme fil) og genererer:
   - links/index.html   foto-fri lenkeside; Nyeste innlegg peker på nyeste post
   - xrp-playbook/index.html  daglige videovalgt fra data/xrp-playbook.json
     (`updated` styrer synlig UPDATED-stempel og JSON-LD dateModified)
-  - challenges/index.html  nyttårsaften-challenge med 16:9-hero og bento-krysslenker
-  - sitemap.xml        alle poster + arkiv + boxing/medlemskap
+  - challenges/index.html  challenge-historikk med nyttårsaften-arkiv og bento-krysslenker
+  - sitemap.xml        alle poster + arkiv + challenges/links/xrp-playbook + boxing/medlemskap
   - feed.xml           RSS 2.0
 
 To markup-varianter, bevart 1:1 fra de to originale JS-rendererne:
@@ -856,15 +856,16 @@ def post_last_updated_html(post, escape_all=False):
 # Sidebygging
 # ─────────────────────────────────────────────
 
-def sidebar_challenges_html(umami_event="post-challenges"):
-    """Square challenges tile for the homepage and blog-post bento row."""
+def sidebar_challenges_html(umami_event="post-challenges", root=""):
+    """Square challenges tile for the homepage, blog posts, and /xrp-playbook/."""
+    image = f"{root}img/nextelite-logo-square.jpg"
     return f"""<aside class="sidebar-promo sidebar-promo--challenges" aria-label="challenges">
   <a href="/challenges/" data-umami-event="{attr(umami_event)}">
     <div class="promo-top">
       <span class="promo-word">challenges</span>
       <span class="promo-pill"><span class="l-no" lang="no">31. des</span><span class="l-en" lang="en">Dec 31</span></span>
     </div>
-    <img class="promo-img" src="img/nextelite-logo-square.jpg" alt="Nextelite" width="1000" height="1000">
+    <img class="promo-img" src="{attr(image)}" alt="Nextelite" width="1000" height="1000">
   </a>
 </aside>"""
 
@@ -1417,7 +1418,13 @@ def build_xrp_playbook_page(posts):
         "{{MARQUEE}}": marquee_html(latest, root="../"),
         "{{NAV}}": newsletter_nav_html(),
         "{{APEX_CARD}}": newsletter_apex_card_html(),
-        "{{SIDEBAR_PLAYLIST}}": newsletter_playlist_html() + "\n" + sidebar_socials_html("../"),
+        "{{SIDEBAR_PLAYLIST}}": (
+            sidebar_challenges_html("playbook-challenges", root="../")
+            + "\n"
+            + newsletter_playlist_html()
+            + "\n"
+            + sidebar_socials_html("../")
+        ),
         "{{FOOTER}}": newsletter_footer_html(),
     }
     out = tpl
@@ -1530,6 +1537,9 @@ def build_sitemap(posts):
     url(f"{SITE}/arkiv/", latest_mod, "monthly", "0.3", hreflang=True)
     for y in years:
         url(f"{SITE}/arkiv/{y}", latest_mod, "monthly", "0.3", hreflang=True)
+    url(f"{SITE}/challenges/", "2027-01-02", "monthly", "0.8", hreflang=True)
+    url(f"{SITE}/links/", None, "monthly", "0.6", hreflang=True)
+    url(f"{SITE}/xrp-playbook/", "2027-01-02", "weekly", "0.8", hreflang=True)
     for path in STATIC_SECTIONS:
         url(f"{SITE}{path}", None, "monthly", "0.5")
 
